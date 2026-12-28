@@ -96,3 +96,26 @@ def build(count: int = COUNT, seed: int = SEED) -> list[dict]:
         loans.append({"id": rec.id, "category": kind, "split": "stress",
                       "record": rec.line()})
     return loans
+
+
+def run(candidate: Path, cobol: Path, count: int = COUNT) -> dict:
+    loans = build(count)
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        inp = tmp / "stress.txt"
+        inp.write_text("".join(l["record"] + "\n" for l in loans), encoding="ascii")
+        run_cobol(cobol, inp, tmp / "cobol.out")
+        run_info = run_candidate(candidate, inp, tmp / "python.out", DEFAULT_TIMEOUT * 5)
+        actual = (tmp / "python.out").read_bytes() if (tmp / "python.out").exists() else b""
+        result = compare_outputs((tmp / "cobol.out").read_bytes(), actual, loans)
+        input_sha = sha256(inp)
+        statuses: dict[str, int] = {}
+        for line in (tmp / "cobol.out").read_text(encoding="ascii").splitlines():
+            if line.startswith("H"):
+                statuses[line[7:9]] = statuses.get(line[7:9], 0) + 1
+    del result["loans"]                     # keep the committed file small
+    return {"seed": SEED, "count": count, "candidate": candidate.as_posix(),
+            "candidate_sha256": sha256(candidate), "input_sha256": input_sha,
+            "kinds": {k: sum(1 for l in loans if l["category"] == k)
+                      for k in ("random", "edge", "corrupted")},
+            "cobol_status_counts": dict(sorted(statuses.items())), "run": run_info, **result}
