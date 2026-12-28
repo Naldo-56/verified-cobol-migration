@@ -23,7 +23,7 @@ from collections import OrderedDict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from records import D_AMOUNTS, H_AMOUNTS, parse_output_line  # noqa: E402
+from records import D_AMOUNTS, H_AMOUNTS, parse_output_line
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_TIMEOUT = 120

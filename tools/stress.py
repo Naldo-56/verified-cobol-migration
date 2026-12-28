@@ -17,9 +17,9 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from compare import (DEFAULT_TIMEOUT, compare_outputs, run_candidate,  # noqa: E402
+from compare import (DEFAULT_TIMEOUT, compare_outputs, run_candidate,
                      run_cobol, sha256)
-from records import InputRecord  # noqa: E402
+from records import InputRecord
 
 SEED = 19590528
 COUNT = 5000

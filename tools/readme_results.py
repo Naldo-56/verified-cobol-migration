@@ -44,7 +44,7 @@ def facts() -> dict:
 
 def summary_block(f: dict, lang: str) -> str:
     t, s = f["last"]["total"], f["stress"]["total"]
-    n = lambda x: num(x, lang)  # noqa: E731
+    n = lambda x: num(x, lang)
     all_match = t["loans_matching"] == t["loans"]
     if lang == "fr":
         when = "dès son premier essai" if f["rounds"] == 1 else f"après {f['rounds']} tours"
@@ -65,9 +65,9 @@ def summary_block(f: dict, lang: str) -> str:
 
 def results_block(f: dict, lang: str) -> str:
     first, last, stress = f["first"], f["last"], f["stress"]
-    n = lambda x: num(x, lang)  # noqa: E731
+    n = lambda x: num(x, lang)
     labels = {c["key"]: c["label"][lang] for c in f["loans"]["categories"]}
-    sc = lambda s: f"{n(s['loans_matching'])} / {n(s['loans'])}"  # noqa: E731
+    sc = lambda s: f"{n(s['loans_matching'])} / {n(s['loans'])}"
     fr = lang == "fr"
     rows = [("| Catégorie | Prêts | Premier essai | Version finale | Plus grand écart |" if fr else
              "| Category | Loans | First attempt | Final version | Largest gap |"),

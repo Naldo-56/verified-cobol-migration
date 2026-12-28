@@ -21,8 +21,8 @@ from decimal import Decimal
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from compare import compare_outputs, run_candidate, run_cobol  # noqa: E402
-from records import InputRecord, parse_output_line  # noqa: E402
+from compare import compare_outputs, run_candidate, run_cobol
+from records import InputRecord, parse_output_line
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://data-api.ecb.europa.eu/service/data"

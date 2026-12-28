@@ -18,8 +18,8 @@ from decimal import ROUND_HALF_EVEN, ROUND_HALF_UP, Decimal, getcontext
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from compare import build_report, run_candidate, run_cobol  # noqa: E402
-from records import parse_output_line  # noqa: E402
+from compare import build_report, run_candidate, run_cobol
+from records import parse_output_line
 
 getcontext().prec = 50
 ROOT = Path(__file__).resolve().parent.parent

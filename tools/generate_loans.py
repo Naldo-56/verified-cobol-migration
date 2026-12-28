@@ -18,7 +18,7 @@ from decimal import Decimal, getcontext
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from records import InputRecord  # noqa: E402
+from records import InputRecord
 
 SEED = 20261228
 VISIBLE_TOTAL = 200
