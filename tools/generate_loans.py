@@ -266,3 +266,43 @@ def limits(rng, count):
         loan(2_500_000_00, 10_0000, 180, 0, 2_5000, note="half of every limit"),
     ]
     return out[:count]
+
+
+def rejected(rng, count):
+    out = [
+        # 10: non-numeric fields
+        raw("amount contains letters", amount="ABCDEFGHIJK"),
+        raw("rate contains a space", rate="03 500"),
+        raw("term contains a letter", term="12O"),
+        raw("insurance rate has a decimal point", ins_rate="0.300"),
+        raw("date has dashes", start="2027-1-1"),
+        # 20: amount out of range
+        raw("amount 99.99", amount=fmt_amount(99_99)),
+        raw("amount zero", amount=fmt_amount(0)),
+        raw("amount 5,000,000.01", amount=fmt_amount(5_000_000_01)),
+        # 25: rate too high
+        raw("rate 20.0001%", rate=fmt_rate(20_0001)),
+        raw("insurance rate 5.0001%", ins_rate=fmt_ins(5_0001)),
+        raw("rate 99.9999%", rate=fmt_rate(99_9999)),
+        # 30: term out of range
+        raw("term 0", term="000"),
+        raw("term 361", term="361"),
+        raw("term 999", term="999", defer="99"),
+        # 40: deferral too long
+        raw("deferral equals the term", term="012", defer="12"),
+        raw("deferral longer than the term", term="006", defer="07"),
+        # 50: date
+        raw("month 13", start="20271301"),
+        raw("day 0", start="20270100"),
+        raw("29 February in a non-leap year", start="20270229"),
+        raw("year 1949", start="19491231"),
+        raw("29 February 2100, not a leap year", start="21000229"),
+        # several errors: the first check wins
+        raw("letters in the rate and an invalid date", rate="ABCDEF", start="20271345"),
+        raw("amount too small and rate too high", amount=fmt_amount(50_00),
+            rate=fmt_rate(25_0000)),
+        raw("rate too high, term 0 and deferral too long", rate=fmt_rate(30_0000),
+            term="000", defer="05"),
+        raw("deferral too long and 31 April", term="010", defer="10", start="20270431"),
+    ]
+    return out[:count]
