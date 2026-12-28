@@ -109,3 +109,10 @@ def correction_prompt(previous: Path, report: dict) -> tuple[str, list[dict]]:
             f"   COBOL:  {d['expected'] or '(none)'}\n"
             f"   Python: {d['actual'] or '(none)'}\n")
     return "\n".join(parts), diffs
+
+
+def extract_code(answer: str) -> str | None:
+    blocks = re.findall(r"```(?:python|py)?[ \t]*\n(.*?)```", answer, flags=re.S)
+    if not blocks:
+        return None
+    return max(blocks, key=len)
