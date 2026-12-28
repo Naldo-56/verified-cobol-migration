@@ -376,3 +376,38 @@ def visible_quota(counts: dict[str, int]) -> dict[str, int]:
     for k in sorted(exact, key=lambda k: (exact[k] - quota[k], k), reverse=True)[:leftover]:
         quota[k] += 1
     return quota
+
+
+def build():
+    rng = random.Random(SEED)
+    pool = []
+    for key, count, _, _ in CATEGORIES:
+        items = BUILDERS[key](rng, count)
+        if len(items) != count:
+            raise SystemExit(f"{key}: built {len(items)} loans, expected {count}")
+        for item in items:
+            item["category"] = key
+        pool.extend(items)
+
+    quota = visible_quota({k: c for k, c, _, _ in CATEGORIES})
+    for key, _, _, _ in CATEGORIES:
+        members = [p for p in pool if p["category"] == key]
+        order = list(range(len(members)))
+        rng.shuffle(order)
+        for rank, idx in enumerate(order):
+            members[idx]["split"] = "visible" if rank < quota[key] else "hidden"
+
+    rng.shuffle(pool)
+    loans = []
+    for n, item in enumerate(pool, start=1):
+        rec = InputRecord(id=f"L{n:05d}", **item["fields"])
+        loans.append({
+            "id": rec.id,
+            "category": item["category"],
+            "split": item["split"],
+            "record": rec.line(),
+            "note": item["note"],
+            "description": {"en": describe(item["fields"], "en"),
+                            "fr": describe(item["fields"], "fr")},
+        })
+    return loans
