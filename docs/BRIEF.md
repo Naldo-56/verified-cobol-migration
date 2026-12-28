@@ -3,7 +3,7 @@
 > This is the original brief for version 1, kept for reference. The public overview is in the [README](../README.md).
 >
 > **Changes from the original brief, decided during the project:**
-> - The model that made the translation is described as "a large language model". Its exact id is kept locally and not published (sections 2, 6 and 10).
+> - The model that made the translation is named by its id, read from `attempts/01/meta.json`. The command used is kept locally and not published (section 4).
 > - Section 14, "Notes for posts", was removed.
 > - The appendix is replaced by a link to [`cobol/LOANCALC.cbl`](../cobol/LOANCALC.cbl), which is an exact copy of it.
 

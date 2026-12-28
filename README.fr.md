@@ -5,7 +5,7 @@
 **Une IA peut-elle moderniser un vieux programme sans changer ses résultats, et comment le prouver ?**
 
 <!-- generated:summary -->
-**300 prêts sur 300 identiques au centime près** : dès son premier essai, un grand modèle de langage a traduit un calculateur de prêts COBOL en Python qui donne les mêmes 42 283 lignes de sortie que l'original, et les mêmes résultats sur 5 000 des 5 000 prêts aléatoires d'un test de charge supplémentaire.
+**300 prêts sur 300 identiques au centime près** : dès son premier essai, le grand modèle de langage `claude-opus-5-5` a traduit un calculateur de prêts COBOL en Python qui donne les mêmes 42 283 lignes de sortie que l'original, et les mêmes résultats sur 5 000 des 5 000 prêts aléatoires d'un test de charge supplémentaire.
 <!-- /generated:summary -->
 
 [![La page de résultats](docs/screenshot.png)](https://naldo-56.github.io/verified-cobol-migration/)

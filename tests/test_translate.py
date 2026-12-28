@@ -1,6 +1,8 @@
-"""Correction prompts never show hidden loans and stay within 10 differences."""
+"""Correction prompts never show hidden loans, and the model id comes from the command."""
 
 import json
+
+import pytest
 
 import translate
 from conftest import ROOT
@@ -41,3 +43,21 @@ def test_first_prompt_is_the_brief_prompt_plus_cobol_only():
 def test_extract_code():
     assert translate.extract_code("```python\nx = 1\n```") == "x = 1\n"
     assert translate.extract_code("no code here") is None
+
+
+def test_model_id_comes_from_the_command():
+    assert translate.model_id(["cli", "-p", "--model", "m-1", "--json"]) == "m-1"
+    assert translate.model_id(["cli", "--model=m-2"]) == "m-2"
+
+
+def test_missing_model_id_fails_clearly():
+    with pytest.raises(SystemExit, match="--model ID"):
+        translate.model_id(["cli", "-p"])
+
+
+def test_model_id_must_match_the_model_that_answered():
+    usage = {"modelUsage": {"small": {"outputTokens": 24}, "m-1": {"outputTokens": 14979}}}
+    translate.check_model_id("m-1", usage)
+    translate.check_model_id("m-1", None)
+    with pytest.raises(SystemExit, match="not 'small'"):
+        translate.check_model_id("small", usage)
