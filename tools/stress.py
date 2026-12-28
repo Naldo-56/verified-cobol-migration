@@ -1,0 +1,46 @@
+"""Extra stress run: thousands of random loans from a second fixed seed.
+
+The model never saw these loans in any round. The input is regenerated from
+the seed each time, so only the summary report is kept in the repository.
+
+    python3 tools/stress.py [--count 5000] [--candidate python/loancalc.py]
+"""
+
+from __future__ import annotations
+
+import argparse
+import calendar
+import json
+import random
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from compare import (DEFAULT_TIMEOUT, compare_outputs, run_candidate,  # noqa: E402
+                     run_cobol, sha256)
+from records import InputRecord  # noqa: E402
+
+SEED = 19590528
+COUNT = 5000
+ROOT = Path(__file__).resolve().parent.parent
+REPORT = ROOT / "results" / "stress.json"
+
+EDGE_AMOUNTS = [100_00, 100_01, 4_999_999_99, 5_000_000_00, 1_00_00, 99_999]
+EDGE_RATES = [0, 1, 2, 11, 12, 13, 1199, 1200, 1201, 199_999, 200_000]
+EDGE_INS = [0, 1, 49_999, 50_000]
+EDGE_TERMS = [1, 2, 99, 100, 359, 360]
+
+
+def random_valid(rng: random.Random) -> dict:
+    amount = int(10 ** rng.uniform(4, 8.699))                 # 100.00 to 5,000,000.00
+    amount = min(max(amount, 100_00), 5_000_000_00)
+    r = rng.random()
+    rate = 0 if r < 0.08 else rng.randint(1, 1000) if r < 0.16 else rng.randint(1, 200_000)
+    term = rng.randint(1, 360)
+    defer = rng.randint(0, min(99, term - 1)) if rng.random() < 0.3 else 0
+    ins = 0 if rng.random() < 0.3 else rng.randint(1, 50_000)
+    y, m = rng.randint(1950, 2099), rng.randint(1, 12)
+    last = calendar.monthrange(y, m)[1]
+    d = rng.randint(28, last) if rng.random() < 0.4 else rng.randint(1, last)
+    return dict(amount=amount, rate=rate, term=term, defer=defer, ins=ins, start=(y, m, d))
