@@ -132,7 +132,7 @@ Use this list to design tests and explain errors. **Never include it in the prom
 
 - The monthly rate is truncated to 8 decimals, not rounded.
 - The compound factor is truncated to 9 decimals at every step of the loop.
-- Payment, interest and insurance are rounded half away from zero. Python's `round()` and the default `decimal` mode round half to even.
+- Payment, interest and insurance are rounded half away from zero. Python's `Decimal` type rounds half to even by default.
 - The last instalment repays the whole remaining balance, so its principal can differ from the others.
 - The due day comes from the original start day. A loan started on the 31st goes 28 or 29 February, then back to 31 March.
 - A very low rate can become zero once truncated, which selects the zero-rate branch.
