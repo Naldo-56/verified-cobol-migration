@@ -8,6 +8,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # The reference results come from GnuCOBOL 3.1.2 in Ubuntu 24.04;
+      # another Ubuntu release changes the compiler.
+      - dependency-name: ubuntu
   - package-ecosystem: pip
     directory: /
     schedule:
