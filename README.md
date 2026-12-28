@@ -5,7 +5,7 @@
 **Can AI modernise an old program without changing its results, and how would you prove it?**
 
 <!-- generated:summary -->
-**300 of 300 loans identical to the cent.** On its first attempt, a large language model translated a COBOL loan calculator into Python that writes the same 42,283 output lines as the original, and matches on 5,000 of 5,000 random loans in an extra stress run.
+**300 of 300 loans identical to the cent.** On its first attempt, the large language model `claude-opus-5-5` translated a COBOL loan calculator into Python that writes the same 42,283 output lines as the original, and matches on 5,000 of 5,000 random loans in an extra stress run.
 <!-- /generated:summary -->
 
 [![The result page](docs/screenshot.png)](https://naldo-56.github.io/verified-cobol-migration/)

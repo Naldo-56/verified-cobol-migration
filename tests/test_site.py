@@ -1,4 +1,4 @@
-"""The page data is built from the reports, not typed in."""
+"""The page data, model name included, is built from the reports and attempt metadata."""
 
 import json
 from decimal import Decimal
@@ -17,7 +17,8 @@ def test_site_data_matches_reports(cobol_bin, monkeypatch):
     stress = json.loads((ROOT / "results" / "stress.json").read_text(encoding="utf-8"))
     assert summary["first"]["total"] == first["total"]
     assert summary["stress"]["total"] == stress["total"]
-    assert summary["model"] == "a large language model"
+    meta = json.loads((ROOT / "attempts" / "01" / "meta.json").read_text(encoding="utf-8"))
+    assert summary["model"] == meta["model"]
     assert summary["rounds"] == len([p for p in (ROOT / "attempts").iterdir() if p.is_dir()])
 
 

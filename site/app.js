@@ -64,7 +64,7 @@ const T = {
     d_insurance: "Insurance", d_balance: "Balance",
     how_title: "How it works",
     how1_t: "One blind attempt.",
-    how1: "A large language model received the COBOL source and a five-line instruction, with no tools and no other context. Its answer was saved unedited.",
+    how1: "The large language model {model} received the COBOL source and a five-line instruction, with no tools and no other context. Its answer was saved unedited.",
     how2_t: "Run both on the same loans.",
     how2: "{total} test loans, built from a fixed seed, go through the original COBOL program and the Python translation inside the same container.",
     how3_t: "Compare every line.",
@@ -146,7 +146,7 @@ const T = {
     d_insurance: "Assurance", d_balance: "Restant dû",
     how_title: "Comment ça marche",
     how1_t: "Un seul essai, à l'aveugle.",
-    how1: "Un grand modèle de langage a reçu le source COBOL et une consigne de cinq lignes, sans outils ni autre contexte. Sa réponse a été conservée sans retouche.",
+    how1: "Le grand modèle de langage {model} a reçu le source COBOL et une consigne de cinq lignes, sans outils ni autre contexte. Sa réponse a été conservée sans retouche.",
     how2_t: "Les deux programmes, sur les mêmes prêts.",
     how2: "{total} prêts de test, générés à partir d'une graine fixe, passent dans le programme COBOL d'origine et dans la traduction Python, dans le même conteneur.",
     how3_t: "Comparer chaque ligne.",
@@ -215,7 +215,8 @@ function renderStatic() {
   document.querySelectorAll("[data-i18n]").forEach((node) => {
     const key = node.dataset.i18n;
     node.textContent = t(key, { cobol: fmtInt(state.summary.cobol_lines),
-                                total: fmtInt(state.summary.final.total.loans) });
+                                total: fmtInt(state.summary.final.total.loans),
+                                model: state.summary.model });
   });
   document.querySelectorAll(".lang button").forEach((b) =>
     b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));

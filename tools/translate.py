@@ -9,9 +9,10 @@ environment variable TRANSLATE_CMD, or from the git-ignored file .translate.env
 and must print the model's answer on standard output. It runs from an empty
 temporary folder, so it cannot see any project file.
 
-The exact command and model id are kept in attempts/NN/meta.local.json, which
-is git-ignored. The public meta.json describes the model only as
-"a large language model".
+The command must name the model with --model ID. That id is recorded in the
+public attempts/NN/meta.json, after checking it against the model usage that
+the command reports, if any. The full command and its raw output are kept in
+attempts/NN/meta.local.json, which is git-ignored and never published.
 """
 
 from __future__ import annotations
@@ -32,7 +33,6 @@ COBOL = ROOT / "cobol" / "LOANCALC.cbl"
 LOANS = ROOT / "data" / "loans.json"
 ATTEMPTS = ROOT / "attempts"
 MAX_DIFFS_SHOWN = 10
-MODEL_LABEL = "a large language model"
 
 FIRST_PROMPT = """\
 Translate this COBOL program to Python 3.12.
@@ -130,6 +130,25 @@ def model_command() -> list[str]:
     return shlex.split(cmd)
 
 
+def model_id(cmd: list[str]) -> str:
+    for i, arg in enumerate(cmd):
+        if arg == "--model" and i + 1 < len(cmd):
+            return cmd[i + 1]
+        if arg.startswith("--model="):
+            return arg.split("=", 1)[1]
+    raise SystemExit("The model id cannot be found: TRANSLATE_CMD must contain --model ID.")
+
+
+def check_model_id(expected: str, wrapper) -> None:
+    usage = wrapper.get("modelUsage") if isinstance(wrapper, dict) else None
+    if not usage:
+        return
+    writer = max(usage, key=lambda m: usage[m].get("outputTokens", 0))
+    if writer != expected:
+        raise SystemExit(f"The answer came from {writer!r}, not {expected!r} as asked with "
+                         "--model. meta.json was not written; see meta.local.json.")
+
+
 def call_model(cmd: list[str], prompt: str) -> tuple[str, str]:
     with tempfile.TemporaryDirectory() as empty:
         proc = subprocess.run(cmd, input=prompt, cwd=empty, capture_output=True,
@@ -167,10 +186,11 @@ def main(argv=None) -> int:
         return 0
 
     cmd = model_command()
+    model = model_id(cmd)
     started = datetime.now(timezone.utc)
     stdout, stderr = call_model(cmd, prompt)
     # Commands with a JSON output format wrap the answer; keep the wrapper locally
-    # (it names the exact model) and save only the answer text publicly.
+    # and save only the answer text publicly.
     wrapper = None
     try:
         wrapper = json.loads(stdout)
@@ -183,9 +203,15 @@ def main(argv=None) -> int:
     if code is not None:
         (out / "loancalc.py").write_text(code, encoding="utf-8")
 
+    local = {"command": cmd, "started_utc": started.isoformat(), "stderr": stderr[-4000:]}
+    if wrapper is not None:
+        local["command_output"] = wrapper
+    (out / "meta.local.json").write_text(json.dumps(local, indent=1) + "\n", encoding="utf-8")
+    check_model_id(model, wrapper)
+
     meta = {
         "round": args.round,
-        "model": MODEL_LABEL,
+        "model": model,
         "date": started.strftime("%Y-%m-%d"),
         "tools_available_to_model": "none",
         "context": "prompt.md only, sent from an empty temporary folder",
@@ -193,10 +219,6 @@ def main(argv=None) -> int:
         "code_extracted": code is not None,
     }
     (out / "meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
-    local = {"command": cmd, "started_utc": started.isoformat(), "stderr": stderr[-4000:]}
-    if wrapper is not None:
-        local["command_output"] = wrapper
-    (out / "meta.local.json").write_text(json.dumps(local, indent=1) + "\n", encoding="utf-8")
 
     print(f"saved {out}. Read loancalc.py before running it, then run the comparison "
           f"in Docker without network access.")

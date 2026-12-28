@@ -36,6 +36,7 @@ def facts() -> dict:
     final_is_first = ((ROOT / "python" / "loancalc.py").read_bytes()
                       == (attempts[0] / "loancalc.py").read_bytes())
     return {"first": first, "last": last, "rounds": len(attempts),
+            "model": load(attempts[0] / "meta.json")["model"],
             "final_is_first": final_is_first, "stress": load(ROOT / "results" / "stress.json"),
             "loans": load(ROOT / "data" / "loans.json"),
             "rates": load(ROOT / "data" / "rates.json")
@@ -49,14 +50,14 @@ def summary_block(f: dict, lang: str) -> str:
     if lang == "fr":
         when = "dès son premier essai" if f["rounds"] == 1 else f"après {f['rounds']} tours"
         head = (f"**{n(t['loans_matching'])} prêts sur {n(t['loans'])} identiques au centime près** : "
-                f"{when}, un grand modèle de langage a traduit un calculateur de prêts COBOL en "
+                f"{when}, le grand modèle de langage `{f['model']}` a traduit un calculateur de prêts COBOL en "
                 f"Python qui donne les mêmes {n(t['lines_matching'])} lignes de sortie que l'original")
         tail = (f", et les mêmes résultats sur {n(s['loans_matching'])} des {n(s['loans'])} "
                 "prêts aléatoires d'un test de charge supplémentaire.")
         return head + ("" if all_match else " sur ces prêts") + tail
     when = "On its first attempt" if f["rounds"] == 1 else f"After {f['rounds']} rounds"
     head = (f"**{n(t['loans_matching'])} of {n(t['loans'])} loans identical to the cent.** "
-            f"{when}, a large language model translated a COBOL loan calculator into Python "
+            f"{when}, the large language model `{f['model']}` translated a COBOL loan calculator into Python "
             f"that writes the same {n(t['lines_matching'])} output lines as the original")
     tail = (f", and matches on {n(s['loans_matching'])} of {n(s['loans'])} random loans "
             "in an extra stress run.")
