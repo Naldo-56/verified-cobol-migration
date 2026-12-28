@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: write   # commit the new rate
-      actions: write    # keep this scheduled workflow enabled
+      actions: write    # start CI and keep this scheduled workflow enabled
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
       sha: ${{ steps.commit.outputs.sha }}
@@ -57,10 +57,33 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/rates.json README.md README.fr.md
             git commit -m "Update euro-area mortgage rate to ${month}"
-            git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "branch=rates/${month}" >> "$GITHUB_OUTPUT"
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Run CI on the new commit, then fast-forward main
+        # main requires the CI test check, so the commit goes through a side
+        # branch first; pushing it to main is allowed once the check has passed.
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.commit.outputs.branch }}
+          SHA: ${{ steps.commit.outputs.sha }}
+        run: |
+          git push --force origin "HEAD:refs/heads/${BRANCH}"
+          gh workflow run ci.yml --ref "${BRANCH}"
+          run_id=""
+          for _ in $(seq 30); do
+            sleep 10
+            run_id=$(gh run list --workflow ci.yml --branch "${BRANCH}" --event workflow_dispatch \
+              --json databaseId,headSha --jq ".[] | select(.headSha == \"${SHA}\") | .databaseId" | head -n 1)
+            [ -n "${run_id}" ] && break
+          done
+          [ -n "${run_id}" ] || { echo "CI run did not start"; exit 1; }
+          gh run watch "${run_id}" --exit-status
+          git push origin "HEAD:main"
+          git push origin --delete "${BRANCH}"
 
       - name: Keep the schedule enabled in months without a new rate
         # GitHub disables scheduled workflows after 60 days without repository
