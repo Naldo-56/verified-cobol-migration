@@ -1,6 +1,7 @@
 """The page data is built from the reports, not typed in."""
 
 import json
+from decimal import Decimal
 
 import build_site
 from conftest import ROOT
@@ -37,3 +38,7 @@ def test_trap_examples_point_at_real_code_and_loans(cobol_bin):
         for ex in trap["cobol"] + trap["python"]:
             lines = (ROOT / ex["file"]).read_text().splitlines()
             assert ex["code"].splitlines()[0].strip() == lines[ex["line"] - 1].strip()
+
+
+def test_decimal_default_rounding_is_half_to_even():
+    assert Decimal("0.765").quantize(Decimal("0.01")) == Decimal("0.76")

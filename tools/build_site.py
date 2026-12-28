@@ -129,7 +129,7 @@ def find_traps(loans: list[dict], out: dict[str, list[str]], py_src: Path) -> li
                    "cobol": f"{paid:.2f}", "diff_cents": int(gap * 100)},
     })
 
-    # 3. Half a cent rounds away from zero, where round() would round to even.
+    # 3. Half a cent rounds away from zero, where Decimal's default rounding goes to even.
     for l in accepted:
         f = fields(l["record"])
         exact = f["amount"] * f["ins"] / 1200
