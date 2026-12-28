@@ -37,8 +37,6 @@ CATEGORIES = [
 getcontext().prec = 60
 
 
-# ---------------------------------------------------------------- helpers
-
 def fmt_amount(cents: int) -> str:
     return f"{cents:011d}"
 
@@ -90,8 +88,6 @@ def monthly_rate_units(rate: int) -> int:
 def random_date(rng, y0=2015, y1=2030, max_day=28):
     return (rng.randint(y0, y1), rng.randint(1, 12), rng.randint(1, max_day))
 
-
-# ---------------------------------------------------------------- categories
 
 def ordinary(rng, count):
     out = []
@@ -314,8 +310,6 @@ BUILDERS = {
 }
 
 
-# ---------------------------------------------------------------- descriptions
-
 MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July",
              "August", "September", "October", "November", "December"]
 MONTHS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
@@ -364,8 +358,6 @@ def describe(f: dict[str, str], lang: str) -> str | None:
         text += f", insurance {_pct(ins, lang)}"
     return text + f", starts {start}"
 
-
-# ---------------------------------------------------------------- main
 
 def visible_quota(counts: dict[str, int]) -> dict[str, int]:
     """Split each category in the same proportion, totalling VISIBLE_TOTAL."""

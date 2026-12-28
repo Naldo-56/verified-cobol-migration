@@ -31,8 +31,6 @@ REPO_URL = os.environ.get("REPO_URL", "https://github.com/Naldo-56/verified-cobo
 CENT = Decimal("0.01")
 
 
-# ---------------------------------------------------------------- inputs
-
 def load_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -63,8 +61,6 @@ def by_loan(lines: list[str]) -> dict[str, list[str]]:
     return groups
 
 
-# ---------------------------------------------------------------- code excerpts
-
 def excerpt(path: Path, needle: str, count: int) -> dict:
     """The `count` lines starting at the first line containing `needle`."""
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -76,8 +72,6 @@ def excerpt(path: Path, needle: str, count: int) -> dict:
                     "code": "\n".join(l[indent:] for l in chunk)}
     raise SystemExit(f"{needle!r} not found in {path}: update the trap excerpts")
 
-
-# ---------------------------------------------------------------- traps
 
 def money(cents_text: str) -> str:
     return f"{Decimal(int(cents_text)) / 100:.2f}"
@@ -205,8 +199,6 @@ def find_traps(loans: list[dict], out: dict[str, list[str]], py_src: Path) -> li
             break
     return traps
 
-
-# ---------------------------------------------------------------- main
 
 def main() -> int:
     if not COBOL_BIN.exists():

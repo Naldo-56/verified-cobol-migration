@@ -31,8 +31,6 @@ MAX_DIFFS_PER_LOAN = 5
 MAX_DIFFS_TOTAL = 1000
 
 
-# ---------------------------------------------------------------- running
-
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -63,8 +61,6 @@ def run_candidate(script: Path, input_path: Path, output_path: Path,
     return {"outcome": outcome, "returncode": returncode,
             "stderr_tail": stderr[-2000:], "timeout_s": timeout}
 
-
-# ---------------------------------------------------------------- comparing
 
 def read_lines(data: bytes) -> list[str]:
     text = data.decode("latin-1")
@@ -172,8 +168,6 @@ def compare_outputs(expected: bytes, actual: bytes, loans: list[dict]) -> dict:
         "differences_truncated": len(differences) >= MAX_DIFFS_TOTAL,
     }
 
-
-# ---------------------------------------------------------------- main
 
 def load_loans(path: Path) -> list[dict]:
     data = json.loads(path.read_text(encoding="utf-8"))
