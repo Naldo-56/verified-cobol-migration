@@ -94,3 +94,80 @@ def field_diffs(expected: str, actual: str) -> tuple[list[dict], int | None]:
             worst = max(worst or 0, abs(item["diff_cents"]))
         diffs.append(item)
     return diffs, worst
+
+
+def empty_score() -> dict:
+    return {"loans": 0, "loans_matching": 0, "lines": 0, "lines_matching": 0,
+            "max_diff_cents": 0}
+
+
+def compare_outputs(expected: bytes, actual: bytes, loans: list[dict]) -> dict:
+    """Compare two output files. `loans` lists id, category and split in input order."""
+    exp_groups = group_by_loan(read_lines(expected))
+    act_lines = read_lines(actual)
+    act_groups = group_by_loan(act_lines)
+    known = {l["id"] for l in loans}
+
+    total = empty_score()
+    by_category: dict[str, dict] = {}
+    by_split: dict[str, dict] = {}
+    per_loan, differences = [], []
+    missing_lines = extra_lines = 0
+
+    for meta in loans:
+        exp = exp_groups.get(meta["id"], [])
+        act = act_groups.get(meta["id"], [])
+        same = sum(1 for e, a in zip(exp, act) if e == a)
+        loan_worst = 0
+        diffs = []
+        for i in range(max(len(exp), len(act))):
+            e = exp[i] if i < len(exp) else None
+            a = act[i] if i < len(act) else None
+            if e == a:
+                continue
+            if a is None:
+                kind, fields, worst = "missing", [], None
+                missing_lines += 1
+            elif e is None:
+                kind, fields, worst = "extra", [], None
+                extra_lines += 1
+            else:
+                kind = "changed"
+                fields, worst = field_diffs(e, a)
+                loan_worst = max(loan_worst, worst or 0)
+            diffs.append({"loan": meta["id"], "category": meta["category"],
+                          "split": meta["split"], "line": i + 1, "kind": kind,
+                          "expected": e, "actual": a, "fields": fields})
+        matching = exp == act
+        per_loan.append({"id": meta["id"], "match": matching, "lines": len(exp),
+                         "lines_matching": same, "max_diff_cents": loan_worst})
+        for score in (total,
+                      by_category.setdefault(meta["category"], empty_score()),
+                      by_split.setdefault(meta["split"], empty_score())):
+            score["loans"] += 1
+            score["loans_matching"] += matching
+            score["lines"] += len(exp)
+            score["lines_matching"] += same
+            score["max_diff_cents"] = max(score["max_diff_cents"], loan_worst)
+        if len(differences) < MAX_DIFFS_TOTAL:
+            differences.extend(diffs[:MAX_DIFFS_PER_LOAN][:MAX_DIFFS_TOTAL - len(differences)])
+
+    unknown = [line for line in act_lines if line[1:7] not in known]
+    extra_lines += len(unknown)
+    for line in unknown[:MAX_DIFFS_PER_LOAN]:
+        if len(differences) < MAX_DIFFS_TOTAL:
+            differences.append({"loan": None, "category": None, "split": None,
+                                "line": None, "kind": "extra", "expected": None,
+                                "actual": line, "fields": []})
+
+    return {
+        "identical_bytes": expected == actual,
+        "total": total,
+        "missing_lines": missing_lines,
+        "extra_lines": extra_lines,
+        "by_category": by_category,
+        "by_split": by_split,
+        "loans": per_loan,
+        "differences": differences,
+        "differences_truncated": len(differences) >= MAX_DIFFS_TOTAL,
+    }
