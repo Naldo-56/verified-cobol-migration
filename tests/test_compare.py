@@ -50,3 +50,10 @@ def test_detects_missing_line():
     assert r["missing_lines"] == 1
     assert r["total"]["loans_matching"] == 10
     assert any(d["kind"] == "missing" for d in r["differences"])
+
+
+def test_detects_extra_line():
+    r = compare_outputs(encode(OUTPUT), encode(OUTPUT + [OUTPUT[-1]]), LOANS)
+    assert r["extra_lines"] == 1
+    assert not r["identical_bytes"]
+    assert any(d["kind"] == "extra" for d in r["differences"])
