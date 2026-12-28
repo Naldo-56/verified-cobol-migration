@@ -17,3 +17,9 @@ SAMPLE = (
 
 def test_parse_takes_the_latest_month():
     assert ecb_rates.parse_csv(SAMPLE) == ("2026-10", Decimal("3.71"), "Cost of borrowing")
+
+
+@pytest.mark.parametrize("text", ["KEY,TIME_PERIOD,OBS_VALUE\n", SAMPLE.replace("3.71", "45")])
+def test_parse_rejects_empty_or_implausible_answers(text):
+    with pytest.raises(ValueError):
+        ecb_rates.parse_csv(text)
