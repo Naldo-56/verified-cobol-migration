@@ -61,3 +61,17 @@ def by_loan(lines: list[str]) -> dict[str, list[str]]:
     for line in lines:
         groups.setdefault(line[1:7], []).append(line)
     return groups
+
+
+# ---------------------------------------------------------------- code excerpts
+
+def excerpt(path: Path, needle: str, count: int) -> dict:
+    """The `count` lines starting at the first line containing `needle`."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    for i, line in enumerate(lines):
+        if needle in line:
+            chunk = lines[i:i + count]
+            indent = min(len(l) - len(l.lstrip()) for l in chunk if l.strip())
+            return {"file": path.relative_to(ROOT).as_posix(), "line": i + 1,
+                    "code": "\n".join(l[indent:] for l in chunk)}
+    raise SystemExit(f"{needle!r} not found in {path}: update the trap excerpts")
