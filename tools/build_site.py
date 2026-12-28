@@ -185,3 +185,22 @@ def find_traps(loans: list[dict], out: dict[str, list[str]], py_src: Path) -> li
                 "values": {"start": l["record"][33:41], "dates": [d["date"] for d in details]},
             })
             break
+
+    # 6. A zero rate takes a separate branch, with its own rounding.
+    for l in accepted:
+        f = fields(l["record"])
+        n = f["term"] - f["defer"]
+        if f["rate"] == 0 and (f["amount"] / n * 100) % 1 == Decimal("0.5"):
+            head = parse_output_line(out[l["id"]][0])
+            exact = f["amount"] / n
+            traps.append({
+                "key": "zero_rate", "loan": l["id"],
+                "cobol": [excerpt(COBOL_SRC, "IF WS-MONTH-RATE = ZERO", 2)],
+                "python": [excerpt(py_src, "if mr == 0:", 2)],
+                "values": {"exact": f"{exact.normalize():f}", "cobol": money(head["payment"]),
+                           "half_even": f"{exact.quantize(CENT, ROUND_HALF_EVEN)}",
+                           "diff_cents": int((exact.quantize(CENT, ROUND_HALF_UP)
+                                              - exact.quantize(CENT, ROUND_HALF_EVEN)) * 100)},
+            })
+            break
+    return traps
