@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verified COBOL migration</title>
+<meta name="description" content="A large language model translated a COBOL loan calculator to Python. A test suite compared every output line with the original.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <span class="brand" data-i18n="brand">Verified COBOL migration</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="result-title">
+    <p class="eyebrow" data-i18n="question">Can AI modernise an old program without changing its results, and how would you prove it?</p>
+    <h1 id="result-title"><span id="result-sentence">…</span></h1>
+    <div class="scoreline">
+      <div class="score"><span class="big" id="score-final">…</span><span class="label" data-i18n="score_label">loans identical to the COBOL output</span></div>
+      <div class="score"><span class="big" id="score-lines">…</span><span class="label" data-i18n="lines_label">output lines compared</span></div>
+      <div class="score"><span class="big" id="score-stress">…</span><span class="label" data-i18n="stress_label">extra random loans, also identical</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cat-title">
+    <h2 id="cat-title" data-i18n="cat_title">First attempt against final version</h2>
+    <p class="lead" id="cat-lead"></p>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="cat-title">
+      <table class="cats">
+        <thead><tr>
+          <th scope="col" data-i18n="col_category">Category</th>
+          <th scope="col" class="num" data-i18n="col_loans">Loans</th>
+          <th scope="col" class="num" data-i18n="col_first">First attempt</th>
+          <th scope="col" class="num" data-i18n="col_final">Final version</th>
+          <th scope="col" class="num" data-i18n="col_maxdiff">Largest gap</th>
+        </tr></thead>
+        <tbody id="cat-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="traps-title">
+    <h2 id="traps-title" data-i18n="traps_title">What went wrong</h2>
+    <p class="lead" id="traps-lead"></p>
+    <div class="cards" id="traps"></div>
+  </section>
+
+  <section aria-labelledby="try-title">
+    <h2 id="try-title" data-i18n="try_title">Try a loan</h2>
+    <p class="lead" data-i18n="try_lead">Pick one of the test loans to see the schedule from each program, side by side. Any difference is highlighted. Results are precomputed.</p>
+    <div class="picker">
+      <label for="loan-select" data-i18n="pick">Loan</label>
+      <select id="loan-select"></select>
+    </div>
+    <div id="loan-view" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="how-title">
+    <h2 id="how-title" data-i18n="how_title">How it works</h2>
+    <ol class="steps">
+      <li><strong data-i18n="how1_t">One blind attempt.</strong> <span data-i18n="how1">A large language model received the COBOL source and a five-line instruction, with no tools and no other context. Its answer was saved unedited.</span></li>
+      <li><strong data-i18n="how2_t">Run both on the same loans.</strong> <span data-i18n="how2">Test loans, built from a fixed seed, go through the original COBOL program and the Python translation inside the same container.</span></li>
+      <li><strong data-i18n="how3_t">Compare every line.</strong> <span data-i18n="how3">A comparator checks each output line, byte for byte. Any gap is reported in cents, per category, and separately for loans the model could never be shown.</span></li>
+    </ol>
+    <p><a id="repo-link" class="button" href="#" data-i18n="repo">See the code and the raw results</a></p>
+    <div id="rates"></div>
+  </section>
+
+  <section aria-labelledby="limits-title">
+    <h2 id="limits-title" data-i18n="limits_title">Limits</h2>
+    <ul class="limits">
+      <li data-i18n="lim1">One small program (<span class="n-cobol"></span> lines of COBOL), written for this project. It is not taken from a real bank.</li>
+      <li data-i18n="lim2">One model and one run. Another run could give a different translation.</li>
+      <li data-i18n="lim3">Passing these tests shows equal results on these inputs, not on every possible input.</li>
+      <li data-i18n="lim4">This does not prove that AI can migrate a full banking system, with its files, databases, screens and decades of changes.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p data-i18n="foot">Fictional data only. Every number on this page is read from generated result files.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
