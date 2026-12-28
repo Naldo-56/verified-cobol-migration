@@ -104,3 +104,14 @@ def test_records_a_timeout(cobol_bin, tmp_path):
     script.write_text("import time\ntime.sleep(30)\n")
     r = build_report(script, REF / "input.txt", _write_loans(tmp_path), cobol_bin, timeout=1)
     assert r["run"]["outcome"] == "timeout"
+
+
+def test_perfect_candidate_scores_full(cobol_bin, tmp_path):
+    """A candidate that copies the COBOL output exactly is scored as a full match."""
+    script = tmp_path / "copy.py"
+    script.write_text(
+        "import os, subprocess\n"
+        f"subprocess.run([{str(cobol_bin)!r}], check=True)\n")
+    r = build_report(script, REF / "input.txt", _write_loans(tmp_path), cobol_bin)
+    assert r["run"]["outcome"] == "ok"
+    assert r["identical_bytes"]
