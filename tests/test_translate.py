@@ -21,3 +21,12 @@ def test_only_visible_loans_and_at_most_ten():
     assert len(chosen) == 10
     assert all(LOANS[d["loan"]]["split"] == "visible" for d in chosen)
     assert len({d["category"] for d in chosen}) == 7      # spread over categories
+
+
+def test_prompt_contains_no_hidden_record(tmp_path):
+    prev = tmp_path / "loancalc.py"
+    prev.write_text("print('hello')\n")
+    prompt, shown = translate.correction_prompt(prev, fake_report())
+    for loan in LOANS.values():
+        if loan["split"] == "hidden":
+            assert loan["record"] not in prompt
