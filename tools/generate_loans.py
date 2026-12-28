@@ -312,3 +312,54 @@ BUILDERS = {
     "ordinary": ordinary, "rounding": rounding, "zero_rate": zero_rate,
     "deferral": deferral, "dates": dates, "limits": limits, "rejected": rejected,
 }
+
+
+# ---------------------------------------------------------------- descriptions
+
+MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July",
+             "August", "September", "October", "November", "December"]
+MONTHS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
+             "août", "septembre", "octobre", "novembre", "décembre"]
+
+
+def _num(text: str, decimals: int) -> Decimal | None:
+    return Decimal(int(text)) / (10 ** decimals) if text.isdigit() else None
+
+
+def _money(value: Decimal, lang: str) -> str:
+    s = f"{value:,.2f}"
+    if lang == "fr":
+        s = s.replace(",", " ").replace(".", ",")
+        return f"{s} €"
+    return f"€{s}"
+
+
+def _pct(value: Decimal, lang: str) -> str:
+    s = format(value.normalize(), "f") if value else "0"
+    return (s.replace(".", ",") + " %") if lang == "fr" else s + "%"
+
+
+def describe(f: dict[str, str], lang: str) -> str | None:
+    amount, rate = _num(f["amount"], 2), _num(f["rate"], 4)
+    ins = _num(f["ins_rate"], 4)
+    if None in (amount, rate, ins) or not (f["term"].isdigit() and f["defer"].isdigit()
+                                           and f["start"].isdigit()):
+        return None
+    term, defer = int(f["term"]), int(f["defer"])
+    y, m, d = int(f["start"][:4]), int(f["start"][4:6]), int(f["start"][6:])
+    month_ok = 1 <= m <= 12
+    if lang == "fr":
+        start = f"{d} {MONTHS_FR[m - 1]} {y}" if month_ok else f["start"]
+        text = f"{_money(amount, lang)} sur {term} mois à {_pct(rate, lang)}"
+        if defer:
+            text += f", {defer} mois de différé"
+        if ins:
+            text += f", assurance {_pct(ins, lang)}"
+        return text + f", début le {start}"
+    start = f"{d} {MONTHS_EN[m - 1]} {y}" if month_ok else f["start"]
+    text = f"{_money(amount, lang)} over {term} months at {_pct(rate, lang)}"
+    if defer:
+        text += f", {defer} months interest-only"
+    if ins:
+        text += f", insurance {_pct(ins, lang)}"
+    return text + f", starts {start}"
