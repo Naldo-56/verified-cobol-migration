@@ -72,3 +72,12 @@ def test_detects_trailing_space_and_order():
     swapped = OUTPUT[5:] + OUTPUT[:5]
     r = compare_outputs(encode(OUTPUT), encode(swapped), LOANS)
     assert r["total"]["loans_matching"] == 11 and not r["identical_bytes"]
+
+
+def test_scores_split_by_category_and_visibility():
+    changed = list(OUTPUT)
+    changed[0] = changed[0][:-1] + "9"
+    r = compare_outputs(encode(OUTPUT), encode(changed), LOANS)
+    assert r["by_category"]["ordinary"]["loans_matching"] == 4
+    assert r["by_category"]["rejected"]["loans_matching"] == 6
+    assert r["by_split"]["hidden"]["loans_matching"] == r["by_split"]["hidden"]["loans"] - 1
