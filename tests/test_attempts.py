@@ -29,3 +29,12 @@ def test_first_attempt_is_saved_with_its_prompt():
         assert (first / name).exists(), name
     meta = json.loads((first / "meta.json").read_text(encoding="utf-8"))
     assert meta["round"] == 1 and meta["differences_shown"] == []
+
+
+def test_final_python_matches_cobol_on_all_loans(cobol_bin, monkeypatch):
+    monkeypatch.chdir(ROOT)
+    report = build_report(ROOT / "python" / "loancalc.py", ROOT / "data" / "loans.txt",
+                          ROOT / "data" / "loans.json", cobol_bin)
+    assert report["run"]["outcome"] == "ok"
+    assert report["identical_bytes"], report["total"]
+    assert report["total"]["loans_matching"] == 300
