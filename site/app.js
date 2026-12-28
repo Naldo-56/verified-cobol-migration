@@ -164,3 +164,44 @@ const T = {
     },
   },
 };
+
+const state = { lang: "en", summary: null, loans: [], loanCache: new Map(), current: null };
+
+function store(key, value) {
+  try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); }
+  catch (e) { return null; }
+  return null;
+}
+
+function t(key, vars = {}) {
+  const s = (T[state.lang][key] ?? T.en[key] ?? key);
+  return s.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : `{${k}}`));
+}
+
+const locale = () => (state.lang === "fr" ? "fr-FR" : "en-GB");
+const fmtInt = (n) => new Intl.NumberFormat(locale()).format(n);
+const fmtMoney = (cents) => new Intl.NumberFormat(locale(), { style: "currency", currency: "EUR" })
+  .format(Number(cents) / 100);
+const fmtEuro = (text) => new Intl.NumberFormat(locale(), { style: "currency", currency: "EUR", maximumFractionDigits: 10 })
+  .format(Number(text));
+const fmtDec = (text) => (state.lang === "fr" ? String(text).replace(".", ",") : String(text));
+function fmtDate(yyyymmdd) {
+  const y = +yyyymmdd.slice(0, 4), m = +yyyymmdd.slice(4, 6), d = +yyyymmdd.slice(6, 8);
+  return new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
+    .format(new Date(Date.UTC(y, m - 1, d)));
+}
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") node.className = v; else if (k === "text") node.textContent = v;
+    else node.setAttribute(k, v);
+  }
+  for (const c of children) if (c != null) node.append(c);
+  return node;
+}
+
+const catLabel = (key) => {
+  const c = state.summary.categories.find((x) => x.key === key);
+  return c ? c.label[state.lang] : key;
+};
