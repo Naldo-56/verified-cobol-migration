@@ -63,3 +63,12 @@ def test_detects_line_with_unknown_loan():
     r = compare_outputs(encode(OUTPUT), encode(OUTPUT + ["HZZZZZZ" + "0" * 56]), LOANS)
     assert r["extra_lines"] == 1
     assert r["total"]["loans_matching"] == 11
+
+
+def test_detects_trailing_space_and_order():
+    spaced = [OUTPUT[0] + " "] + OUTPUT[1:]
+    r = compare_outputs(encode(OUTPUT), encode(spaced), LOANS)
+    assert r["total"]["loans_matching"] == 10
+    swapped = OUTPUT[5:] + OUTPUT[:5]
+    r = compare_outputs(encode(OUTPUT), encode(swapped), LOANS)
+    assert r["total"]["loans_matching"] == 11 and not r["identical_bytes"]
