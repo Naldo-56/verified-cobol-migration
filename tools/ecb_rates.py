@@ -71,3 +71,26 @@ def typical_loans(rate: Decimal, month: str) -> list[InputRecord]:
             term=f"{term:03d}", defer=f"{defer:02d}",
             ins_rate=f"{int(Decimal(ins) * 10_000):05d}", start=f"{y:04d}{m:02d}01"))
     return loans
+
+
+def check(rate: Decimal, month: str, cobol: Path, candidate: Path) -> dict:
+    loans = typical_loans(rate, month)
+    meta = [{"id": l.id, "category": "typical", "split": "rates"} for l in loans]
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        inp = tmp / "rates.txt"
+        inp.write_text("".join(l.line() + "\n" for l in loans), encoding="ascii")
+        run_cobol(cobol, inp, tmp / "cobol.out")
+        run = run_candidate(candidate, inp, tmp / "python.out")
+        expected = (tmp / "cobol.out").read_bytes()
+        actual = (tmp / "python.out").read_bytes() if (tmp / "python.out").exists() else b""
+    result = compare_outputs(expected, actual, meta)
+    heads = [parse_output_line(l) for l in expected.decode("ascii").splitlines()
+             if l.startswith("H")]
+    return {
+        "loans": len(loans), "agree": result["total"]["loans_matching"],
+        "identical_bytes": result["identical_bytes"], "run": run["outcome"],
+        "examples": [{"id": l.id, "amount": int(l.amount) // 100, "term": int(l.term),
+                      "defer": int(l.defer), "payment_cents": int(h["payment"])}
+                     for l, h in zip(loans, heads)],
+    }
