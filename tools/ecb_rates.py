@@ -16,6 +16,7 @@ import io
 import json
 import sys
 import tempfile
+import time
 import urllib.request
 from decimal import Decimal
 from pathlib import Path
@@ -51,12 +52,19 @@ def parse_csv(text: str) -> tuple[str, Decimal, str]:
     return last["TIME_PERIOD"], rate, last.get("TITLE", "")
 
 
-def fetch(timeout: int = 60) -> tuple[str, Decimal, str]:
+def fetch(timeout: int = 120, tries: int = 3) -> tuple[str, Decimal, str]:
     url = f"{API}/{SERIES}?lastNObservations=1&format=csvdata"
     req = urllib.request.Request(url, headers={"Accept": "text/csv",
                                                "User-Agent": "verified-cobol-migration"})
-    with urllib.request.urlopen(req, timeout=timeout) as res:
-        return parse_csv(res.read().decode("utf-8"))
+    for attempt in range(1, tries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as res:
+                return parse_csv(res.read().decode("utf-8"))
+        except OSError as exc:
+            if attempt == tries:
+                raise
+            print(f"ECB API try {attempt} failed ({exc}), retrying", file=sys.stderr)
+            time.sleep(30)
 
 
 def typical_loans(rate: Decimal, month: str) -> list[InputRecord]:
