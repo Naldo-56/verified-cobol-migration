@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build the container
+        run: docker build -t verified-cobol-migration .
+
+      - name: Compile the COBOL, run all tests and build the page, without network
+        run: docker run --rm --network none verified-cobol-migration make all
+
+      - name: Check that the READMEs match the results
+        run: docker run --rm --network none verified-cobol-migration python3 tools/readme_results.py --check
