@@ -158,3 +158,26 @@ def rounding(rng, count):
                         rng.randint(1, 18), 0, rng.choice([0, 3700, 9999]),
                         random_date(rng), note="small amount"))
     return out
+
+
+def zero_rate(rng, count):
+    out = [
+        loan(100_001, 0, 2, note="zero rate, payment is exactly half a cent"),
+        loan(1_234_565, 0, 10, note="zero rate, payment is exactly half a cent"),
+        loan(5_000_000_00, 0, 360, note="zero rate, largest amount"),
+        loan(99_999, 0, 7, start=(2028, 1, 31), note="zero rate, odd division"),
+        loan(30_000_00, 0, 24, 6, 2500, note="zero rate with deferral"),
+        loan(10_000, 0, 1, note="zero rate, one month"),
+        loan(25_000_00, 0, 3, 0, 4000, note="zero rate with insurance"),
+        loan(77_777_77, 0, 36, note="zero rate, repeating digits"),
+    ]
+    tiny = [1, 2, 11, 12, 13, 25, 99, 100, 101, 600, 1199, 1200, 1201, 5000, 9999,
+            150, 333]
+    for rate in tiny:
+        if len(out) >= count:
+            break
+        out.append(loan(rng.randint(100_00, 900_000_00), rate,
+                        rng.choice([12, 60, 120, 240, 360, rng.randint(2, 360)]),
+                        0, rng.choice([0, 0, 2000]), random_date(rng),
+                        note=f"tiny rate {Decimal(rate) / 10000}%"))
+    return out[:count]
