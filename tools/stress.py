@@ -119,3 +119,24 @@ def run(candidate: Path, cobol: Path, count: int = COUNT) -> dict:
             "kinds": {k: sum(1 for l in loans if l["category"] == k)
                       for k in ("random", "edge", "corrupted")},
             "cobol_status_counts": dict(sorted(statuses.items())), "run": run_info, **result}
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--count", type=int, default=COUNT)
+    parser.add_argument("--candidate", type=Path, default=Path("python/loancalc.py"))
+    parser.add_argument("--cobol", type=Path, default=Path("build/loancalc"))
+    parser.add_argument("--report", type=Path, default=REPORT)
+    args = parser.parse_args(argv)
+    report = run(args.candidate, args.cobol, args.count)
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.report.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    t = report["total"]
+    print(f"stress: {t['loans_matching']}/{t['loans']} loans, "
+          f"{t['lines_matching']}/{t['lines']} lines, max {t['max_diff_cents']} cents, "
+          f"run {report['run']['outcome']}")
+    return 0 if report["identical_bytes"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
