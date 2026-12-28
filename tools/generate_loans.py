@@ -89,3 +89,22 @@ def monthly_rate_units(rate: int) -> int:
 
 def random_date(rng, y0=2015, y1=2030, max_day=28):
     return (rng.randint(y0, y1), rng.randint(1, 12), rng.randint(1, max_day))
+
+
+# ---------------------------------------------------------------- categories
+
+def ordinary(rng, count):
+    out = []
+    terms = [60, 84, 120, 180, 240, 300, 360]
+    while len(out) < count:
+        amount = int(10 ** rng.uniform(4, 5.8)) * 100           # 10k to 630k euros
+        if rng.random() < 0.3:
+            amount += rng.randint(1, 99)                         # odd cents
+        rate = rng.randint(80, 750) * 100                        # 0.80% to 7.50%
+        if rng.random() < 0.25:
+            rate += rng.randint(1, 99)                           # 3 to 4 decimals
+        term = rng.choice(terms) if rng.random() < 0.8 else rng.randint(12, 360)
+        defer = 0 if rng.random() < 0.85 else rng.randint(1, min(12, term - 1))
+        ins = 0 if rng.random() < 0.3 else rng.randint(5, 40) * 100
+        out.append(loan(amount, rate, term, defer, ins, random_date(rng)))
+    return out
