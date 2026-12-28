@@ -61,3 +61,55 @@ def summary_block(f: dict, lang: str) -> str:
     tail = (f", and matches on {n(s['loans_matching'])} of {n(s['loans'])} random loans "
             "in an extra stress run.")
     return head + ("" if all_match else " for those loans") + tail
+
+
+def results_block(f: dict, lang: str) -> str:
+    first, last, stress = f["first"], f["last"], f["stress"]
+    n = lambda x: num(x, lang)  # noqa: E731
+    labels = {c["key"]: c["label"][lang] for c in f["loans"]["categories"]}
+    sc = lambda s: f"{n(s['loans_matching'])} / {n(s['loans'])}"  # noqa: E731
+    fr = lang == "fr"
+    rows = [("| Catégorie | Prêts | Premier essai | Version finale | Plus grand écart |" if fr else
+             "| Category | Loans | First attempt | Final version | Largest gap |"),
+            "| --- | ---: | ---: | ---: | ---: |"]
+    for key, label in labels.items():
+        a, b = first["by_category"][key], last["by_category"][key]
+        rows.append(f"| {label} | {n(b['loans'])} | {sc(a)} | {sc(b)} | "
+                    f"{n(b['max_diff_cents'])} {'ct' if fr else '¢'} |")
+    for split, en_label, fr_label in (("visible", "Visible loans", "Prêts visibles"),
+                                      ("hidden", "Hidden loans (never shown to the model)",
+                                       "Prêts cachés (jamais montrés au modèle)")):
+        a, b = first["by_split"][split], last["by_split"][split]
+        rows.append(f"| {fr_label if fr else en_label} | {n(b['loans'])} | {sc(a)} | {sc(b)} | "
+                    f"{n(b['max_diff_cents'])} {'ct' if fr else '¢'} |")
+    a, b = first["total"], last["total"]
+    rows.append(f"| **Total** | **{n(b['loans'])}** | **{sc(a)}** | **{sc(b)}** | "
+                f"**{n(b['max_diff_cents'])} {'ct' if fr else '¢'}** |")
+    lines_note = (f"Lignes de sortie identiques : {n(b['lines_matching'])} sur {n(b['lines'])}"
+                  f" (fichier identique octet par octet : {'oui' if last['identical_bytes'] else 'non'})."
+                  if fr else
+                  f"Output lines identical: {n(b['lines_matching'])} of {n(b['lines'])}"
+                  f" (byte-identical file: {'yes' if last['identical_bytes'] else 'no'}).")
+    rounds = (f"Tours au total : {n(f['rounds'])}. Version finale identique au premier essai : "
+              f"{'oui' if f['final_is_first'] else 'non'}." if fr else
+              f"Rounds in total: {n(f['rounds'])}. Final version identical to the first attempt: "
+              f"{'yes' if f['final_is_first'] else 'no'}.")
+    st = stress["total"]
+    k = stress["kinds"]
+    stress_line = (f"Test de charge (graine {stress['seed']}) : {sc(st)} prêts, "
+                   f"{n(st['lines_matching'])} / {n(st['lines'])} lignes identiques "
+                   f"({n(k['random'])} aléatoires, {n(k['edge'])} aux limites, "
+                   f"{n(k['corrupted'])} corrompus)." if fr else
+                   f"Stress run (seed {stress['seed']}): {sc(st)} loans, "
+                   f"{n(st['lines_matching'])} / {n(st['lines'])} lines identical "
+                   f"({n(k['random'])} random, {n(k['edge'])} at edge values, "
+                   f"{n(k['corrupted'])} corrupted).")
+    parts = ["\n".join(rows), lines_note, rounds, stress_line]
+    r = f["rates"]
+    if r:
+        rate = r["rate"].replace(".", ",") if fr else r["rate"]
+        parts.append(f"Taux BCE le plus récent ({r['month']}) : {rate} %, les deux programmes "
+                     f"concordent sur {n(r['agree'])} des {n(r['loans'])} prêts types." if fr else
+                     f"Latest ECB rate ({r['month']}): {rate}%, both programs agree on "
+                     f"{n(r['agree'])} of {n(r['loans'])} typical loans.")
+    return "\n\n".join(parts)
