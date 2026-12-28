@@ -1,0 +1,9 @@
+{
+ "round": 1,
+ "model": "a large language model",
+ "date": "2026-12-28",
+ "tools_available_to_model": "none",
+ "context": "prompt.md only, sent from an empty temporary folder",
+ "differences_shown": [],
+ "code_extracted": true
+}
