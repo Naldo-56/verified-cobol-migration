@@ -1,0 +1,8 @@
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+# local-only settings (translation command, exact model id)
+.translate.env
+attempts/*/meta.local.json
