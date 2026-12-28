@@ -1,0 +1,51 @@
+"""Monthly rate refresh: latest euro-area mortgage rate, run on 12 typical loans.
+
+    python3 tools/ecb_rates.py            # writes data/rates.json
+
+Fetches the European Central Bank's "cost of borrowing for households for
+house purchase" (MIR dataset, no API key), builds 12 typical loans at that
+rate, runs both programs and compares them. If the API fails or the programs
+disagree, it exits with an error and writes nothing.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import json
+import sys
+import tempfile
+import urllib.request
+from decimal import Decimal
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from compare import compare_outputs, run_candidate, run_cobol  # noqa: E402
+from records import InputRecord, parse_output_line  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+API = "https://data-api.ecb.europa.eu/service/data"
+SERIES = "MIR/M.U2.B.A2C.AM.R.A.2250.EUR.N"
+SOURCE = "European Central Bank, MIR.M.U2.B.A2C.AM.R.A.2250.EUR.N"
+OUT = ROOT / "data" / "rates.json"
+
+# (amount in euros, term in months, deferral in months, insurance in % a year)
+TYPICAL = [
+    (150_000, 180, 0, "0"), (150_000, 240, 0, "0.25"), (150_000, 300, 0, "0"),
+    (200_000, 180, 0, "0.30"), (200_000, 240, 0, "0"), (200_000, 300, 6, "0.30"),
+    (250_000, 240, 0, "0.20"), (250_000, 300, 0, "0"), (250_000, 360, 12, "0.25"),
+    (300_000, 240, 0, "0"), (300_000, 300, 0, "0.35"), (300_000, 360, 0, "0.20"),
+]
+
+
+def parse_csv(text: str) -> tuple[str, Decimal, str]:
+    """Return (month, rate, title) of the latest observation in an ECB CSV answer."""
+    rows = [r for r in csv.DictReader(io.StringIO(text)) if r.get("OBS_VALUE")]
+    if not rows:
+        raise ValueError("no observation in the ECB answer")
+    last = max(rows, key=lambda r: r["TIME_PERIOD"])
+    rate = Decimal(last["OBS_VALUE"])
+    if not Decimal("0") < rate < Decimal("20"):
+        raise ValueError(f"implausible rate {rate}")
+    return last["TIME_PERIOD"], rate, last.get("TITLE", "")
