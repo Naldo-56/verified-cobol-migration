@@ -62,3 +62,17 @@ def run_candidate(script: Path, input_path: Path, output_path: Path,
                 else (exc.stderr or "")
     return {"outcome": outcome, "returncode": returncode,
             "stderr_tail": stderr[-2000:], "timeout_s": timeout}
+
+
+# ---------------------------------------------------------------- comparing
+
+def read_lines(data: bytes) -> list[str]:
+    text = data.decode("latin-1")
+    return text.split("\n")[:-1] if text.endswith("\n") else text.split("\n") if text else []
+
+
+def group_by_loan(lines: list[str]) -> "OrderedDict[str, list[str]]":
+    groups: OrderedDict[str, list[str]] = OrderedDict()
+    for line in lines:
+        groups.setdefault(line[1:7], []).append(line)
+    return groups
