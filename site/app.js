@@ -316,3 +316,100 @@ function renderTraps() {
   }
   if (firstClean) box.append(el("p", { class: "lead", text: t("traps_note") }));
 }
+
+/* ------------------------------------------------------------ try a loan */
+
+function loanLabel(l) {
+  const d = l.description[state.lang];
+  return `${l.id} · ${d ?? `${t("rejected_desc")} (${l.status})`}`;
+}
+
+function renderPicker() {
+  const select = document.getElementById("loan-select");
+  const keep = state.current;
+  select.replaceChildren();
+  for (const c of state.summary.categories) {
+    const group = el("optgroup", { label: catLabel(c.key) });
+    for (const l of state.loans.filter((x) => x.category === c.key)) {
+      group.append(el("option", { value: l.id, text: loanLabel(l) }));
+    }
+    select.append(group);
+  }
+  if (keep) select.value = keep;
+}
+
+async function loadLoan(id) {
+  if (!state.loanCache.has(id)) {
+    const res = await fetch(`data/loan/${id}.json`);
+    state.loanCache.set(id, await res.json());
+  }
+  return state.loanCache.get(id);
+}
+
+const D_COLS = [["d_n", 7, 10], ["d_date", 10, 18], ["d_interest", 18, 29], ["d_principal", 29, 40],
+                ["d_insurance", 40, 49], ["d_balance", 49, 60]];
+
+function cellText(col, raw) {
+  if (col === "d_n") return String(Number(raw));
+  if (col === "d_date") return fmtDate(raw);
+  return /^\d+$/.test(raw) ? fmtMoney(raw) : raw;
+}
+
+function scheduleTable(title, lines, other) {
+  const head = el("tr", {}, ...D_COLS.map(([k]) => el("th", { scope: "col", class: k === "d_date" || k === "d_n" ? "" : "num", text: t(k) })));
+  const body = el("tbody");
+  lines.forEach((line, i) => {
+    if (!line.startsWith("D")) return;
+    const twin = other[i] ?? "";
+    body.append(el("tr", {}, ...D_COLS.map(([k, a, b]) => {
+      const raw = line.slice(a, b);
+      const differs = twin.slice(a, b) !== raw || twin.length !== line.length;
+      return el("td", { class: `${k === "d_date" || k === "d_n" ? "" : "num"}${differs ? " diff" : ""}`, text: cellText(k, raw) });
+    })));
+  });
+  return el("div", {}, el("h3", { text: title }),
+    el("div", { class: "table-scroll", tabindex: "0", role: "region", "aria-label": title },
+      el("table", {}, el("thead", {}, head), body)));
+}
+
+function headSummary(line) {
+  if (!line) return "(none)";
+  return [`${t("h_payment")}: ${fmtMoney(line.slice(9, 20))}`, `${t("h_insurance")}: ${fmtMoney(line.slice(20, 29))}`,
+          `${t("h_interest")}: ${fmtMoney(line.slice(29, 40))}`, `${t("h_paid")}: ${fmtMoney(line.slice(51, 63))}`].join(" · ");
+}
+
+async function renderLoan() {
+  const id = state.current;
+  const view = document.getElementById("loan-view");
+  const meta = state.loans.find((l) => l.id === id);
+  const data = await loadLoan(id);
+  if (state.current !== id) return;
+  const n = Math.max(data.cobol.length, data.python.length);
+  let diffs = 0;
+  for (let i = 0; i < n; i++) if (data.cobol[i] !== data.python[i]) diffs++;
+  const st = meta.status;
+  const head = el("div", { class: "loan-head" },
+    el("p", { class: "verdict " + (diffs ? "ko" : "ok"),
+      text: diffs ? t("different", { d: fmtInt(diffs), n: fmtInt(n) }) : t("identical", { n: fmtInt(n) }) }),
+    el("p", { text: `${catLabel(meta.category)} · ${meta.description[state.lang] ?? t("rejected_desc")}` }),
+    el("p", { text: t("status", { code: st, text: T[state.lang].status_text[st] }) }),
+    el("p", { class: "record", text: `${t("record")}: ${data.record}` }));
+  if (st === "00") {
+    head.append(el("p", { text: `COBOL · ${headSummary(data.cobol[0])}` }),
+                el("p", { text: `Python · ${headSummary(data.python[0])}` }));
+  } else {
+    head.append(el("pre", {}, el("code", { text: `COBOL:  ${data.cobol[0] ?? "(none)"}\nPython: ${data.python[0] ?? "(none)"}` })));
+  }
+  view.replaceChildren(head);
+  if (st === "00") {
+    view.append(el("div", { class: "side" },
+      scheduleTable(t("cobol_side"), data.cobol, data.python),
+      scheduleTable(t("python_side"), data.python, data.cobol)));
+  }
+}
+
+function selectLoan(id) {
+  state.current = id;
+  document.getElementById("loan-select").value = id;
+  renderLoan();
+}
