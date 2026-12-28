@@ -30,3 +30,20 @@ def test_status_matches_category(cobol_output):
             assert status != "00", loan
         else:
             assert status == "00", loan
+
+
+def test_ordinary_payment_close_to_exact_annuity(cobol_output):
+    groups = by_loan(cobol_output)
+    checked = 0
+    for loan in LOANS:
+        if loan["category"] != "ordinary":
+            continue
+        rec = loan["record"]
+        amount = Decimal(int(rec[6:17])) / 100
+        r = Decimal(int(rec[17:23])) / 10_000 / 1200
+        n = int(rec[23:26]) - int(rec[26:28])
+        exact = amount * r / (1 - (1 + r) ** -n)
+        payment = Decimal(int(groups[loan["id"]][0]["payment"])) / 100
+        assert abs(payment - exact) <= Decimal("0.01"), (loan["id"], payment, exact)
+        checked += 1
+    assert checked == 120
