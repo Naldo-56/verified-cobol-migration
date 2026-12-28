@@ -26,3 +26,14 @@ def test_every_loan_has_both_schedules(cobol_bin):
     for loan in loans:
         detail = json.loads((DATA / "loan" / f"{loan['id']}.json").read_text(encoding="utf-8"))
         assert detail["cobol"] and detail["cobol"][0][1:7] == loan["id"]
+
+
+def test_trap_examples_point_at_real_code_and_loans(cobol_bin):
+    summary = json.loads((DATA / "summary.json").read_text(encoding="utf-8"))
+    ids = {l["id"] for l in json.loads((DATA / "loans.json").read_text(encoding="utf-8"))}
+    assert len(summary["traps"]) == 6
+    for trap in summary["traps"]:
+        assert trap["loan"] in ids
+        for ex in trap["cobol"] + trap["python"]:
+            lines = (ROOT / ex["file"]).read_text().splitlines()
+            assert ex["code"].splitlines()[0].strip() == lines[ex["line"] - 1].strip()
