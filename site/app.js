@@ -205,3 +205,82 @@ const catLabel = (key) => {
   const c = state.summary.categories.find((x) => x.key === key);
   return c ? c.label[state.lang] : key;
 };
+
+/* ------------------------------------------------------------ sections */
+
+function renderStatic() {
+  document.documentElement.lang = state.lang;
+  document.querySelectorAll("[data-i18n]").forEach((node) => {
+    const key = node.dataset.i18n;
+    node.textContent = t(key, { cobol: fmtInt(state.summary.cobol_lines),
+                                total: fmtInt(state.summary.final.total.loans) });
+  });
+  document.querySelectorAll(".lang button").forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
+  document.getElementById("repo-link").href = state.summary.repo_url;
+}
+
+function renderHero() {
+  const s = state.summary, f = s.final.total;
+  const vars = { final: fmtInt(f.loans_matching), total: fmtInt(f.loans), rounds: fmtInt(s.rounds) };
+  const all = f.loans_matching === f.loans;
+  const key = all ? (s.rounds === 1 ? "result_first" : "result_rounds") : "result_partial";
+  document.getElementById("result-sentence").textContent = t(key, vars);
+  document.getElementById("score-final").textContent = `${fmtInt(f.loans_matching)} / ${fmtInt(f.loans)}`;
+  document.getElementById("score-lines").textContent = fmtInt(all ? f.lines : f.lines_matching);
+  document.querySelector('[data-i18n="lines_label"]').textContent =
+    t(f.lines_matching === f.lines ? "lines_label" : "lines_label_partial");
+  const st = s.stress.total;
+  document.getElementById("score-stress").textContent =
+    st.loans_matching === st.loans ? fmtInt(st.loans) : `${fmtInt(st.loans_matching)} / ${fmtInt(st.loans)}`;
+  document.querySelector('[data-i18n="stress_label"]').textContent =
+    t(st.loans_matching === st.loans ? "stress_label" : "stress_label_partial");
+}
+
+function scoreCell(score) {
+  const all = score.loans_matching === score.loans;
+  return el("td", { class: `num ${all ? "ok" : "ko"}`, text: `${fmtInt(score.loans_matching)} / ${fmtInt(score.loans)}` });
+}
+
+function renderCategories() {
+  const s = state.summary;
+  document.getElementById("cat-lead").textContent =
+    s.final_is_first_attempt ? t("cat_lead_same") : t("cat_lead_rounds", { rounds: fmtInt(s.rounds) });
+  const body = document.getElementById("cat-body");
+  body.replaceChildren();
+  const row = (label, first, final, strong) => {
+    const tr = el("tr", {}, el(strong ? "th" : "td", strong ? { scope: "row" } : {}, label),
+      el("td", { class: "num", text: fmtInt(final.loans) }), scoreCell(first), scoreCell(final),
+      el("td", { class: "num", text: t("cents", { n: fmtInt(final.max_diff_cents) }) }));
+    body.append(tr);
+  };
+  for (const c of s.categories) row(catLabel(c.key), s.first.by_category[c.key], s.final.by_category[c.key]);
+  row(t("visible"), s.first.by_split.visible, s.final.by_split.visible);
+  row(t("hidden"), s.first.by_split.hidden, s.final.by_split.hidden);
+  row(t("total"), s.first.total, s.final.total, true);
+}
+
+function codeBlock(label, ex) {
+  return [el("div", { class: "code-label", text: t(label, { line: ex.line }) }),
+          el("pre", {}, el("code", { text: ex.code }))];
+}
+
+function trapExample(trap) {
+  const v = trap.values, loan = trap.loan;
+  const m = (x) => fmtEuro(x);
+  switch (trap.key) {
+    case "rate_truncated":
+      return t("rate_truncated_e", { loan, rate: fmtDec(v.rate), exact: fmtDec(v.exact), stored: fmtDec(v.stored), rounded: fmtDec(v.rounded) });
+    case "factor_truncated":
+      return t("factor_truncated_e", { loan, exact: m(v.exact), exact_rounded: m(v.exact_rounded), cobol: m(v.cobol), diff_cents: fmtInt(v.diff_cents) });
+    case "half_away":
+      return t("half_away_e", { loan, exact: m(v.exact), cobol: m(v.cobol), half_even: m(v.half_even), diff_cents: fmtInt(v.diff_cents), months: fmtInt(v.months) });
+    case "last_instalment":
+      return t("last_instalment_e", { loan, payment: m(v.payment), last_interest: m(v.last_interest), last_principal: m(v.last_principal), abs_diff: fmtInt(Math.abs(v.diff_cents)) });
+    case "due_day":
+      return t("due_day_e", { loan, start: fmtDate(v.start), d1: fmtDate(v.dates[0]), d2: fmtDate(v.dates[1]), d3: fmtDate(v.dates[2]) });
+    case "zero_rate":
+      return t("zero_rate_e", { loan, exact: m(v.exact), cobol: m(v.cobol), half_even: m(v.half_even) });
+    default: return "";
+  }
+}
