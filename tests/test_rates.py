@@ -23,3 +23,9 @@ def test_parse_takes_the_latest_month():
 def test_parse_rejects_empty_or_implausible_answers(text):
     with pytest.raises(ValueError):
         ecb_rates.parse_csv(text)
+
+
+def test_typical_loans_are_valid_records():
+    loans = ecb_rates.typical_loans(Decimal("3.71"), "2026-12")
+    assert len(loans) == 12
+    assert all(l.rate == "037100" and l.start == "20270101" for l in loans)
