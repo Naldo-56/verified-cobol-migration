@@ -54,3 +54,20 @@ STATUS_TEXT = {
     "40": "Deferral is not shorter than the term",
     "50": "Invalid date, or year outside 1950 to 2099",
 }
+
+
+def split_fields(line: str, layout) -> dict[str, str]:
+    return {name: line[start:start + length] for name, start, length in layout}
+
+
+def parse_output_line(line: str) -> dict[str, str] | None:
+    """Return the fields of an H or D line, or None if it is not one."""
+    if line.startswith("H") and len(line) == H_LENGTH:
+        return split_fields(line, H_FIELDS)
+    if line.startswith("D") and len(line) == D_LENGTH:
+        return split_fields(line, D_FIELDS)
+    return None
+
+
+def cents(text: str) -> int | None:
+    return int(text) if text.isdigit() else None
