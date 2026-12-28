@@ -47,3 +47,16 @@ def test_ordinary_payment_close_to_exact_annuity(cobol_output):
         assert abs(payment - exact) <= Decimal("0.01"), (loan["id"], payment, exact)
         checked += 1
     assert checked == 120
+
+
+def test_principal_adds_up_and_balance_ends_at_zero(cobol_output):
+    groups = by_loan(cobol_output)
+    for loan in LOANS:
+        lines = groups[loan["id"]]
+        if lines[0]["status"] != "00":
+            assert len(lines) == 1
+            continue
+        details = lines[1:]
+        assert len(details) == int(loan["record"][23:26])
+        assert sum(int(d["principal"]) for d in details) == int(loan["record"][6:17])
+        assert details[-1]["balance"] == "0" * 11
