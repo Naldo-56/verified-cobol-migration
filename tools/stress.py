@@ -67,3 +67,16 @@ def as_record(n: int, f: dict) -> InputRecord:
                        rate=f"{f['rate']:06d}", term=f"{f['term']:03d}",
                        defer=f"{f['defer']:02d}", ins_rate=f"{f['ins']:05d}",
                        start=f"{y:04d}{m:02d}{d:02d}")
+
+
+def random_corrupted(rng: random.Random, n: int) -> InputRecord:
+    rec = as_record(n, random_valid(rng))
+    field = rng.choice(["amount", "rate", "term", "defer", "ins_rate", "start"])
+    value = list(getattr(rec, field))
+    kind = rng.random()
+    if kind < 0.4:                                            # a non-digit character
+        value[rng.randrange(len(value))] = rng.choice(" -.AZx/")
+    else:                                                     # random digits, any range
+        value = [rng.choice("0123456789") for _ in value]
+    setattr(rec, field, "".join(value))
+    return rec
