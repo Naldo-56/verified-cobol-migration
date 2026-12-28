@@ -411,3 +411,28 @@ def build():
                             "fr": describe(item["fields"], "fr")},
         })
     return loans
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--out", default="data", help="output folder")
+    args = parser.parse_args(argv)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+
+    loans = build()
+    (out / "loans.txt").write_text("".join(l["record"] + "\n" for l in loans),
+                                   encoding="ascii")
+    meta = {
+        "seed": SEED,
+        "categories": [{"key": k, "count": c, "label": {"en": en, "fr": fr}}
+                       for k, c, en, fr in CATEGORIES],
+        "loans": loans,
+    }
+    (out / "loans.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False) + "\n",
+                                    encoding="utf-8")
+    print(f"wrote {len(loans)} loans to {out}/loans.txt and {out}/loans.json")
+
+
+if __name__ == "__main__":
+    main()
