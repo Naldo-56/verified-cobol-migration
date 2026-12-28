@@ -181,3 +181,21 @@ def zero_rate(rng, count):
                         0, rng.choice([0, 0, 2000]), random_date(rng),
                         note=f"tiny rate {Decimal(rate) / 10000}%"))
     return out[:count]
+
+
+def deferral(rng, count):
+    out = [
+        loan(10_000_00, 3_0000, 2, 1, note="deferral of term minus 1"),
+        loan(50_000_00, 4_5000, 13, 12, 3000, note="deferral of term minus 1"),
+        loan(250_000_00, 3_8000, 100, 99, 2000, note="deferral of term minus 1"),
+        loan(400_000_00, 2_9000, 360, 99, 3600, note="longest deferral"),
+        loan(80_000_00, 0, 60, 12, note="deferral with zero rate"),
+        loan(500_00, 19_9999, 25, 24, note="small loan, deferral of term minus 1"),
+    ]
+    while len(out) < count:
+        term = rng.choice([24, 60, 120, 180, 240, 300, rng.randint(3, 360)])
+        defer = rng.randint(1, min(99, term - 1))
+        out.append(loan(rng.randint(5_000_00, 700_000_00), rng.randint(50, 900) * 100,
+                        term, defer, rng.choice([0, 1500, 3000, 4500]),
+                        random_date(rng)))
+    return out
