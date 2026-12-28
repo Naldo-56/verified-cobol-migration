@@ -1,0 +1,71 @@
+{
+ "seed": 19590528,
+ "count": 5000,
+ "candidate": "python/loancalc.py",
+ "candidate_sha256": "72656a1902250b5e7f256934014686ed9958f4883f51051b7a184576c0079934",
+ "input_sha256": "05515d2e20fab745171a061c0a720d29e65f9ab3a9a0503fcc97b4fa4325ef7f",
+ "kinds": {
+  "random": 3506,
+  "edge": 767,
+  "corrupted": 727
+ },
+ "cobol_status_counts": {
+  "00": 4418,
+  "10": 279,
+  "20": 74,
+  "25": 116,
+  "30": 41,
+  "40": 8,
+  "50": 64
+ },
+ "run": {
+  "outcome": "ok",
+  "returncode": 0,
+  "stderr_tail": "",
+  "timeout_s": 600
+ },
+ "identical_bytes": true,
+ "total": {
+  "loans": 5000,
+  "loans_matching": 5000,
+  "lines": 770817,
+  "lines_matching": 770817,
+  "max_diff_cents": 0
+ },
+ "missing_lines": 0,
+ "extra_lines": 0,
+ "by_category": {
+  "random": {
+   "loans": 3506,
+   "loans_matching": 3506,
+   "lines": 629609,
+   "lines_matching": 629609,
+   "max_diff_cents": 0
+  },
+  "corrupted": {
+   "loans": 727,
+   "loans_matching": 727,
+   "lines": 28418,
+   "lines_matching": 28418,
+   "max_diff_cents": 0
+  },
+  "edge": {
+   "loans": 767,
+   "loans_matching": 767,
+   "lines": 112790,
+   "lines_matching": 112790,
+   "max_diff_cents": 0
+  }
+ },
+ "by_split": {
+  "stress": {
+   "loans": 5000,
+   "loans_matching": 5000,
+   "lines": 770817,
+   "lines_matching": 770817,
+   "max_diff_cents": 0
+  }
+ },
+ "differences": [],
+ "differences_truncated": false
+}
