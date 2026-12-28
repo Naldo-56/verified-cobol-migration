@@ -1,6 +1,6 @@
 # Ubuntu 24.04 ships GnuCOBOL 3.1.2 (the version the reference results were
 # produced with) and Python 3.12.
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONDONTWRITEBYTECODE=1 \
