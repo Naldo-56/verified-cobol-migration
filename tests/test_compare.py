@@ -81,3 +81,19 @@ def test_scores_split_by_category_and_visibility():
     assert r["by_category"]["ordinary"]["loans_matching"] == 4
     assert r["by_category"]["rejected"]["loans_matching"] == 6
     assert r["by_split"]["hidden"]["loans_matching"] == r["by_split"]["hidden"]["loans"] - 1
+
+
+def _write_loans(tmp_path):
+    path = tmp_path / "loans.json"
+    path.write_text(json.dumps({"loans": LOANS}))
+    return path
+
+
+def test_records_a_crash(cobol_bin, tmp_path):
+    script = tmp_path / "crash.py"
+    script.write_text("raise RuntimeError('boom')\n")
+    r = build_report(script, REF / "input.txt", _write_loans(tmp_path), cobol_bin)
+    assert r["run"]["outcome"] == "crashed"
+    assert "boom" in r["run"]["stderr_tail"]
+    assert r["total"]["loans_matching"] == 0
+    assert r["missing_lines"] == r["total"]["lines"]
