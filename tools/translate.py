@@ -1,0 +1,68 @@
+"""Ask a large language model to translate the COBOL program. Run by hand only.
+
+    python3 tools/translate.py --round 1          # first attempt
+    python3 tools/translate.py --round 2          # correction round, uses attempts/01
+
+The model command is not stored in the repository. It is read from the
+environment variable TRANSLATE_CMD, or from the git-ignored file .translate.env
+(one line: TRANSLATE_CMD=...). The command receives the prompt on standard input
+and must print the model's answer on standard output. It runs from an empty
+temporary folder, so it cannot see any project file.
+
+The exact command and model id are kept in attempts/NN/meta.local.json, which
+is git-ignored. The public meta.json describes the model only as
+"a large language model".
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shlex
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+COBOL = ROOT / "cobol" / "LOANCALC.cbl"
+LOANS = ROOT / "data" / "loans.json"
+ATTEMPTS = ROOT / "attempts"
+MAX_DIFFS_SHOWN = 10
+MODEL_LABEL = "a large language model"
+
+FIRST_PROMPT = """\
+Translate this COBOL program to Python 3.12.
+The Python program must produce exactly the same output file, byte for byte,
+for any input file. Use only the standard library.
+Read the input path from the environment variable LOANIN and the output path
+from LOANOUT. Reply with one Python code block and nothing else.
+"""
+
+CORRECTION_PROMPT = """\
+Below are a COBOL program and a Python translation of it.
+The Python program must produce exactly the same output file as the COBOL
+program, byte for byte, for any input file. Use only the standard library.
+Read the input path from the environment variable LOANIN and the output path
+from LOANOUT.
+
+When both programs were run on the same input file, their outputs differed.
+Some of the differences are listed after the code. For each one you get the
+input record, the line the COBOL program wrote and the line the Python program
+wrote ("(none)" means no line).
+
+Fix the Python program so that it matches the COBOL program on every input,
+not only on these examples. Reply with the complete corrected program in one
+Python code block and nothing else.
+"""
+
+
+def attempt_dir(n: int) -> Path:
+    return ATTEMPTS / f"{n:02d}"
+
+
+def first_prompt() -> str:
+    return FIRST_PROMPT + "\n" + COBOL.read_text(encoding="ascii")
