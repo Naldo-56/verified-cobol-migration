@@ -113,3 +113,39 @@ def results_block(f: dict, lang: str) -> str:
                      f"Latest ECB rate ({r['month']}): {rate}%, both programs agree on "
                      f"{n(r['agree'])} of {n(r['loans'])} typical loans.")
     return "\n\n".join(parts)
+
+
+BLOCKS = {"summary": summary_block, "results": results_block}
+
+
+def render(text: str, f: dict, lang: str) -> str:
+    for name, fn in BLOCKS.items():
+        pattern = re.compile(rf"(<!-- generated:{name} -->\n)(?:.*?\n)?(<!-- /generated:{name} -->)", re.S)
+        if not pattern.search(text):
+            raise SystemExit(f"missing generated:{name} block")
+        text = pattern.sub(lambda m: m.group(1) + fn(f, lang) + "\n" + m.group(2), text)
+    return text
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args(argv)
+    f = facts()
+    stale = []
+    for lang, path in READMES.items():
+        old = path.read_text(encoding="utf-8")
+        new = render(old, f, lang)
+        if new != old:
+            stale.append(path.name)
+            if not args.check:
+                path.write_text(new, encoding="utf-8")
+    if args.check and stale:
+        print("out of date: " + ", ".join(stale) + " (run tools/readme_results.py)")
+        return 1
+    print("READMEs up to date" if args.check else "READMEs written")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
