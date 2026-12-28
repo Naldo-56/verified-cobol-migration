@@ -57,3 +57,9 @@ def test_detects_extra_line():
     assert r["extra_lines"] == 1
     assert not r["identical_bytes"]
     assert any(d["kind"] == "extra" for d in r["differences"])
+
+
+def test_detects_line_with_unknown_loan():
+    r = compare_outputs(encode(OUTPUT), encode(OUTPUT + ["HZZZZZZ" + "0" * 56]), LOANS)
+    assert r["extra_lines"] == 1
+    assert r["total"]["loans_matching"] == 11
