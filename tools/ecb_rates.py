@@ -49,3 +49,11 @@ def parse_csv(text: str) -> tuple[str, Decimal, str]:
     if not Decimal("0") < rate < Decimal("20"):
         raise ValueError(f"implausible rate {rate}")
     return last["TIME_PERIOD"], rate, last.get("TITLE", "")
+
+
+def fetch(timeout: int = 60) -> tuple[str, Decimal, str]:
+    url = f"{API}/{SERIES}?lastNObservations=1&format=csvdata"
+    req = urllib.request.Request(url, headers={"Accept": "text/csv",
+                                               "User-Agent": "verified-cobol-migration"})
+    with urllib.request.urlopen(req, timeout=timeout) as res:
+        return parse_csv(res.read().decode("utf-8"))
