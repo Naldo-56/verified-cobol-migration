@@ -199,3 +199,43 @@ def deferral(rng, count):
                         term, defer, rng.choice([0, 1500, 3000, 4500]),
                         random_date(rng)))
     return out
+
+
+def dates(rng, count):
+    fixed = [
+        ((2028, 1, 31), 14, "starts on the 31st, goes through 29 February 2028"),
+        ((2027, 1, 31), 14, "starts on the 31st, goes through 28 February 2027"),
+        ((2027, 1, 30), 3, "starts on the 30th"),
+        ((2027, 1, 29), 3, "starts on the 29th, February 2027 has 28 days"),
+        ((2028, 1, 29), 3, "starts on the 29th in a leap year"),
+        ((2024, 2, 29), 24, "starts on 29 February"),
+        ((2000, 2, 29), 48, "29 February 2000, divisible by 400"),
+        ((1996, 2, 29), 12, "29 February 1996"),
+        ((2099, 12, 31), 3, "crosses into 2100, which is not a leap year"),
+        ((2099, 1, 31), 360, "runs from 2099 to 2129"),
+        ((2099, 11, 29), 6, "29th, February 2100 has 28 days"),
+        ((1950, 1, 1), 12, "earliest accepted year"),
+        ((2027, 12, 15), 2, "year change on the first instalment"),
+        ((2027, 11, 30), 4, "30th across a year change and February"),
+        ((2026, 8, 31), 24, "31st with many short months"),
+        ((2095, 3, 31), 120, "crosses 2096 (leap) and 2100 (not leap)"),
+        ((1999, 12, 31), 3, "crosses into 2000"),
+        ((2027, 4, 30), 12, "starts on the last day of a 30-day month"),
+        ((2027, 2, 28), 12, "starts on 28 February"),
+        ((2031, 10, 31), 6, "31st, every second month is short"),
+    ]
+    out = []
+    for start, term, note in fixed:
+        out.append(loan(rng.randint(2_000_00, 300_000_00), rng.randint(100, 600) * 100,
+                        term, 0, rng.choice([0, 2000]), start, note=note))
+    while len(out) < count:
+        y = rng.randint(1950, 2099)
+        m = rng.randint(1, 12)
+        d = rng.choice([29, 30, 31])
+        d = min(d, calendar.monthrange(y, m)[1])
+        term = rng.randint(2, 360)
+        out.append(loan(rng.randint(2_000_00, 300_000_00), rng.randint(100, 600) * 100,
+                        term, rng.choice([0, 0, rng.randint(1, min(99, term - 1))]),
+                        rng.choice([0, 2000]), (y, m, d),
+                        note="starts at the end of a month"))
+    return out
