@@ -116,3 +116,24 @@ def extract_code(answer: str) -> str | None:
     if not blocks:
         return None
     return max(blocks, key=len)
+
+
+def model_command() -> list[str]:
+    cmd = os.environ.get("TRANSLATE_CMD")
+    env_file = ROOT / ".translate.env"
+    if not cmd and env_file.exists():
+        for line in env_file.read_text().splitlines():
+            if line.startswith("TRANSLATE_CMD="):
+                cmd = line.split("=", 1)[1].strip()
+    if not cmd:
+        raise SystemExit("Set TRANSLATE_CMD or create .translate.env (see the docstring).")
+    return shlex.split(cmd)
+
+
+def call_model(cmd: list[str], prompt: str) -> tuple[str, str]:
+    with tempfile.TemporaryDirectory() as empty:
+        proc = subprocess.run(cmd, input=prompt, cwd=empty, capture_output=True,
+                              text=True, timeout=1800)
+    if proc.returncode != 0:
+        raise SystemExit(f"model command failed ({proc.returncode}):\n{proc.stderr[-2000:]}")
+    return proc.stdout, proc.stderr
