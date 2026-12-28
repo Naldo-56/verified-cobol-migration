@@ -18,3 +18,11 @@ def test_site_data_matches_reports(cobol_bin, monkeypatch):
     assert summary["stress"]["total"] == stress["total"]
     assert summary["model"] == "a large language model"
     assert summary["rounds"] == len([p for p in (ROOT / "attempts").iterdir() if p.is_dir()])
+
+
+def test_every_loan_has_both_schedules(cobol_bin):
+    loans = json.loads((DATA / "loans.json").read_text(encoding="utf-8"))
+    assert len(loans) == 300
+    for loan in loans:
+        detail = json.loads((DATA / "loan" / f"{loan['id']}.json").read_text(encoding="utf-8"))
+        assert detail["cobol"] and detail["cobol"][0][1:7] == loan["id"]
