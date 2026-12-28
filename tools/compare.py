@@ -76,3 +76,21 @@ def group_by_loan(lines: list[str]) -> "OrderedDict[str, list[str]]":
     for line in lines:
         groups.setdefault(line[1:7], []).append(line)
     return groups
+
+
+def field_diffs(expected: str, actual: str) -> tuple[list[dict], int | None]:
+    """Differing fields of two lines, and the largest money difference in cents."""
+    e, a = parse_output_line(expected), parse_output_line(actual)
+    if e is None or a is None or e["type"] != a["type"]:
+        return [{"name": "line", "expected": expected, "actual": actual}], None
+    amounts = H_AMOUNTS if e["type"] == "H" else D_AMOUNTS
+    diffs, worst = [], None
+    for name in e:
+        if e[name] == a[name]:
+            continue
+        item = {"name": name, "expected": e[name], "actual": a[name]}
+        if name in amounts and e[name].isdigit() and a[name].isdigit():
+            item["diff_cents"] = int(a[name]) - int(e[name])
+            worst = max(worst or 0, abs(item["diff_cents"]))
+        diffs.append(item)
+    return diffs, worst
