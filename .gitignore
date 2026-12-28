@@ -6,3 +6,4 @@ __pycache__/
 # local-only settings (translation command, exact model id)
 .translate.env
 attempts/*/meta.local.json
+site/data/
