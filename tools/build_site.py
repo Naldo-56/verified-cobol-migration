@@ -1,0 +1,63 @@
+"""Turn the reports and program outputs into the data the static page reads.
+
+    python3 tools/build_site.py            # writes site/data/
+
+Every number on the page comes from the files written here, which are built
+from attempts/*/report.json, results/stress.json, data/loans.json and fresh
+runs of both programs. Nothing is typed in by hand.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import sys
+import tempfile
+from decimal import ROUND_HALF_EVEN, ROUND_HALF_UP, Decimal, getcontext
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from compare import build_report, run_candidate, run_cobol  # noqa: E402
+from records import parse_output_line  # noqa: E402
+
+getcontext().prec = 50
+ROOT = Path(__file__).resolve().parent.parent
+SITE_DATA = ROOT / "site" / "data"
+COBOL_SRC = ROOT / "cobol" / "LOANCALC.cbl"
+COBOL_BIN = ROOT / "build" / "loancalc"
+FINAL = ROOT / "python" / "loancalc.py"
+REPO_URL = os.environ.get("REPO_URL", "https://github.com/Naldo-56/verified-cobol-migration")
+CENT = Decimal("0.01")
+
+
+# ---------------------------------------------------------------- inputs
+
+def load_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def attempts() -> list[Path]:
+    return sorted(p for p in (ROOT / "attempts").iterdir()
+                  if p.is_dir() and (p / "report.json").exists())
+
+
+def score(report: dict) -> dict:
+    keep = ("total", "by_category", "by_split", "identical_bytes",
+            "missing_lines", "extra_lines")
+    return {"outcome": report["run"]["outcome"], **{k: report[k] for k in keep}}
+
+
+def run_both(input_path: Path, tmp: Path) -> tuple[list[str], list[str]]:
+    run_cobol(COBOL_BIN, input_path, tmp / "cobol.out")
+    run_candidate(FINAL, input_path, tmp / "python.out")
+    py = tmp / "python.out"
+    return ((tmp / "cobol.out").read_text(encoding="latin-1").splitlines(),
+            py.read_text(encoding="latin-1").splitlines() if py.exists() else [])
+
+
+def by_loan(lines: list[str]) -> dict[str, list[str]]:
+    groups: dict[str, list[str]] = {}
+    for line in lines:
+        groups.setdefault(line[1:7], []).append(line)
+    return groups
