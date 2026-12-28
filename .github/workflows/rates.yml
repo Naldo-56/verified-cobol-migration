@@ -1,0 +1,83 @@
+name: Monthly rate refresh
+
+on:
+  schedule:
+    # The ECB publishes the monthly MFI interest rates early in the month.
+    - cron: "17 6 10 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rates
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write   # commit the new rate
+      actions: write    # keep this scheduled workflow enabled
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build the container
+        run: docker build -t verified-cobol-migration .
+
+      - name: Fetch the latest ECB rate and check both programs agree
+        # Fails, and commits nothing, if the API fails or the programs disagree.
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/app -w /app \
+            verified-cobol-migration sh -c "make build && python3 tools/ecb_rates.py"
+
+      - name: Update the generated README results
+        run: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD":/app -w /app \
+            verified-cobol-migration python3 tools/readme_results.py
+
+      - name: Run all tests on the new data, without network
+        run: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD":/app -w /app \
+            verified-cobol-migration make all
+
+      - name: Commit only if the data changed
+        id: commit
+        run: |
+          if git diff --quiet -- data/rates.json README.md README.fr.md; then
+            echo "Rate unchanged, nothing to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            month=$(python3 -c "import json; print(json.load(open('data/rates.json'))['month'])")
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/rates.json README.md README.fr.md
+            git commit -m "Update euro-area mortgage rate to ${month}"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the schedule enabled in months without a new rate
+        # GitHub disables scheduled workflows after 60 days without repository
+        # activity; re-enabling through the API resets that.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/rates.yml/enable"
+
+  publish:
+    # A commit pushed with GITHUB_TOKEN does not start other workflows,
+    # so publish the page from here.
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      ref: ${{ needs.refresh.outputs.sha }}
