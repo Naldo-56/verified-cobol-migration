@@ -75,3 +75,39 @@ def excerpt(path: Path, needle: str, count: int) -> dict:
             return {"file": path.relative_to(ROOT).as_posix(), "line": i + 1,
                     "code": "\n".join(l[indent:] for l in chunk)}
     raise SystemExit(f"{needle!r} not found in {path}: update the trap excerpts")
+
+
+# ---------------------------------------------------------------- traps
+
+def money(cents_text: str) -> str:
+    return f"{Decimal(int(cents_text)) / 100:.2f}"
+
+
+def fields(rec: str) -> dict:
+    return {"amount": Decimal(int(rec[6:17])) / 100, "rate": Decimal(int(rec[17:23])) / 10_000,
+            "term": int(rec[23:26]), "defer": int(rec[26:28]),
+            "ins": Decimal(int(rec[28:33])) / 10_000, "start": rec[33:41]}
+
+
+def find_traps(loans: list[dict], out: dict[str, list[str]], py_src: Path) -> list[dict]:
+    """One card per trap: the COBOL lines, the Python lines and a loan where it shows."""
+    accepted = [l for l in loans if parse_output_line(out[l["id"]][0])["status"] == "00"]
+    traps = []
+
+    # 1. Monthly rate truncated to 8 decimals.
+    def trunc_differs(l):
+        m = fields(l["record"])["rate"] / 1200
+        return (m.quantize(Decimal("1e-8"), rounding="ROUND_DOWN")
+                != m.quantize(Decimal("1e-8"), rounding=ROUND_HALF_UP))
+    loan = next(l for l in accepted if l["category"] == "ordinary" and trunc_differs(l))
+    f = fields(loan["record"])
+    exact = f["rate"] / 1200
+    traps.append({
+        "key": "rate_truncated", "loan": loan["id"],
+        "cobol": [excerpt(COBOL_SRC, "WS-MONTH-RATE      PIC", 1),
+                  excerpt(COBOL_SRC, "COMPUTE WS-MONTH-RATE", 1)],
+        "python": [excerpt(py_src, "mr = fit(qdiv(rate", 1)],
+        "values": {"rate": str(f["rate"]), "exact": f"{exact:.12f}",
+                   "stored": f"{exact.quantize(Decimal('1e-8'), rounding='ROUND_DOWN'):.8f}",
+                   "rounded": f"{exact.quantize(Decimal('1e-8'), rounding=ROUND_HALF_UP):.8f}"},
+    })
