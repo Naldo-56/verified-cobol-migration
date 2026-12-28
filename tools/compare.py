@@ -216,3 +216,24 @@ def summary(report: dict) -> str:
         lines.append(f"  {name}: {s['loans_matching']}/{s['loans']} loans,"
                      f" max {s['max_diff_cents']} cents")
     return "\n".join(lines)
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--candidate", required=True, type=Path)
+    parser.add_argument("--report", type=Path, help="where to write report.json")
+    parser.add_argument("--input", type=Path, default=Path("data/loans.txt"))
+    parser.add_argument("--loans", type=Path, default=Path("data/loans.json"))
+    parser.add_argument("--cobol", type=Path, default=Path("build/loancalc"))
+    parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT)
+    args = parser.parse_args(argv)
+
+    report = build_report(args.candidate, args.input, args.loans, args.cobol, args.timeout)
+    if args.report:
+        args.report.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    print(summary(report))
+    return 0 if report["identical_bytes"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
