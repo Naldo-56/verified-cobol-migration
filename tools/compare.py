@@ -201,3 +201,18 @@ def build_report(candidate: Path, input_path: Path, loans_path: Path, cobol: Pat
         "run": run,
         **result,
     }
+
+
+def summary(report: dict) -> str:
+    t = report["total"]
+    lines = [f"run: {report['run']['outcome']}",
+             f"loans matching: {t['loans_matching']}/{t['loans']}",
+             f"lines matching: {t['lines_matching']}/{t['lines']}"
+             f" (missing {report['missing_lines']}, extra {report['extra_lines']})",
+             f"largest difference: {t['max_diff_cents']} cents"]
+    for name, s in report["by_split"].items():
+        lines.append(f"  {name}: {s['loans_matching']}/{s['loans']} loans")
+    for name, s in report["by_category"].items():
+        lines.append(f"  {name}: {s['loans_matching']}/{s['loans']} loans,"
+                     f" max {s['max_diff_cents']} cents")
+    return "\n".join(lines)
