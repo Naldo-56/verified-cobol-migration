@@ -173,3 +173,15 @@ def find_traps(loans: list[dict], out: dict[str, list[str]], py_src: Path) -> li
                            "diff_cents": int(last["principal"]) - expected_last},
             })
             break
+
+    # 5. The due day comes from the original start day.
+    for l in accepted:
+        if l["record"][39:41] == "31" and l["record"][37:39] == "01":
+            details = [parse_output_line(x) for x in out[l["id"]][1:4]]
+            traps.append({
+                "key": "due_day", "loan": l["id"],
+                "cobol": [excerpt(COBOL_SRC, "IF LN-START-DD > WS-LAST-DAY", 4)],
+                "python": [excerpt(py_src, "d = ld if sd > ld else sd", 1)],
+                "values": {"start": l["record"][33:41], "dates": [d["date"] for d in details]},
+            })
+            break
