@@ -29,3 +29,9 @@ def test_typical_loans_are_valid_records():
     loans = ecb_rates.typical_loans(Decimal("3.71"), "2026-12")
     assert len(loans) == 12
     assert all(l.rate == "037100" and l.start == "20270101" for l in loans)
+
+
+def test_both_programs_agree_at_a_fixed_rate(cobol_bin):
+    result = ecb_rates.check(Decimal("3.71"), "2026-10", cobol_bin,
+                             ROOT / "python" / "loancalc.py")
+    assert result["identical_bytes"] and result["agree"] == 12
