@@ -44,3 +44,18 @@ def random_valid(rng: random.Random) -> dict:
     last = calendar.monthrange(y, m)[1]
     d = rng.randint(28, last) if rng.random() < 0.4 else rng.randint(1, last)
     return dict(amount=amount, rate=rate, term=term, defer=defer, ins=ins, start=(y, m, d))
+
+
+def random_edge(rng: random.Random) -> dict:
+    f = random_valid(rng)
+    f["amount"] = rng.choice(EDGE_AMOUNTS + [f["amount"]])
+    f["amount"] = min(max(f["amount"], 100_00), 5_000_000_00)
+    f["rate"] = rng.choice(EDGE_RATES)
+    f["ins"] = rng.choice(EDGE_INS)
+    f["term"] = rng.choice(EDGE_TERMS)
+    f["defer"] = rng.choice([0, f["term"] - 1, min(99, f["term"] - 1)])
+    f["defer"] = min(f["defer"], 99)
+    y = rng.choice([1950, 1996, 2000, 2024, 2095, 2099])
+    m = rng.choice([1, 2, 11, 12])
+    f["start"] = (y, m, calendar.monthrange(y, m)[1])
+    return f
