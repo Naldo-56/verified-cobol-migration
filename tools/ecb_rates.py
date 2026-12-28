@@ -94,3 +94,30 @@ def check(rate: Decimal, month: str, cobol: Path, candidate: Path) -> dict:
                       "defer": int(l.defer), "payment_cents": int(h["payment"])}
                      for l, h in zip(loans, heads)],
     }
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--cobol", type=Path, default=ROOT / "build" / "loancalc")
+    parser.add_argument("--candidate", type=Path, default=ROOT / "python" / "loancalc.py")
+    parser.add_argument("--out", type=Path, default=OUT)
+    args = parser.parse_args(argv)
+    try:
+        month, rate, title = fetch()
+    except Exception as exc:                       # any API failure stops the run
+        print(f"ECB API failed: {exc}", file=sys.stderr)
+        return 1
+    result = check(rate, month, args.cobol, args.candidate)
+    if not result["identical_bytes"]:
+        print(f"programs disagree on {result['loans'] - result['agree']} loans", file=sys.stderr)
+        return 1
+    data = {"month": month, "rate": f"{rate}", "title": title, "source": SOURCE,
+            "url": "https://data.ecb.europa.eu/data/datasets/MIR/" + SOURCE.split(", ")[1],
+            **{k: result[k] for k in ("loans", "agree", "examples")}}
+    args.out.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+    print(f"{month}: {rate}%, programs agree on {result['agree']}/{result['loans']} loans")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
