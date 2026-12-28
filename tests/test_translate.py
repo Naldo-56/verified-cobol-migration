@@ -30,3 +30,9 @@ def test_prompt_contains_no_hidden_record(tmp_path):
     for loan in LOANS.values():
         if loan["split"] == "hidden":
             assert loan["record"] not in prompt
+
+
+def test_first_prompt_is_the_brief_prompt_plus_cobol_only():
+    prompt = translate.first_prompt()
+    assert prompt.startswith("Translate this COBOL program to Python 3.12.")
+    assert prompt.endswith((ROOT / "cobol" / "LOANCALC.cbl").read_text())
