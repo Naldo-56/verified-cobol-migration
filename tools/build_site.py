@@ -134,3 +134,20 @@ def find_traps(loans: list[dict], out: dict[str, list[str]], py_src: Path) -> li
         "values": {"exact": f"{exact:.6f}", "exact_rounded": f"{exact.quantize(CENT, ROUND_HALF_UP)}",
                    "cobol": f"{paid:.2f}", "diff_cents": int(gap * 100)},
     })
+
+    # 3. Half a cent rounds away from zero, where round() would round to even.
+    for l in accepted:
+        f = fields(l["record"])
+        exact = f["amount"] * f["ins"] / 1200
+        up, even = exact.quantize(CENT, ROUND_HALF_UP), exact.quantize(CENT, ROUND_HALF_EVEN)
+        if up != even:
+            head = parse_output_line(out[l["id"]][0])
+            traps.append({
+                "key": "half_away", "loan": l["id"],
+                "cobol": [excerpt(COBOL_SRC, "COMPUTE WS-INSURANCE ROUNDED", 2)],
+                "python": [excerpt(py_src, "q = (2 * a + den) // (2 * den)", 1)],
+                "values": {"exact": f"{exact.normalize():f}", "cobol": money(head["insurance"]),
+                           "half_even": f"{even}", "diff_cents": int((up - even) * 100),
+                           "months": f["term"]},
+            })
+            break
