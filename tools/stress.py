@@ -80,3 +80,19 @@ def random_corrupted(rng: random.Random, n: int) -> InputRecord:
         value = [rng.choice("0123456789") for _ in value]
     setattr(rec, field, "".join(value))
     return rec
+
+
+def build(count: int = COUNT, seed: int = SEED) -> list[dict]:
+    rng = random.Random(seed)
+    loans = []
+    for n in range(1, count + 1):
+        r = rng.random()
+        if r < 0.70:
+            kind, rec = "random", as_record(n, random_valid(rng))
+        elif r < 0.85:
+            kind, rec = "edge", as_record(n, random_edge(rng))
+        else:
+            kind, rec = "corrupted", random_corrupted(rng, n)
+        loans.append({"id": rec.id, "category": kind, "split": "stress",
+                      "record": rec.line()})
+    return loans
