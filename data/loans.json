@@ -1,0 +1,3363 @@
+{
+ "seed": 20261228,
+ "categories": [
+  {
+   "key": "ordinary",
+   "count": 120,
+   "label": {
+    "en": "Ordinary",
+    "fr": "Ordinaires"
+   }
+  },
+  {
+   "key": "rounding",
+   "count": 40,
+   "label": {
+    "en": "Rounding",
+    "fr": "Arrondis"
+   }
+  },
+  {
+   "key": "zero_rate",
+   "count": 25,
+   "label": {
+    "en": "Zero or tiny rate",
+    "fr": "Taux nul ou minuscule"
+   }
+  },
+  {
+   "key": "deferral",
+   "count": 35,
+   "label": {
+    "en": "Deferral",
+    "fr": "Différé"
+   }
+  },
+  {
+   "key": "dates",
+   "count": 35,
+   "label": {
+    "en": "Dates",
+    "fr": "Dates"
+   }
+  },
+  {
+   "key": "limits",
+   "count": 20,
+   "label": {
+    "en": "Limits",
+    "fr": "Limites"
+   }
+  },
+  {
+   "key": "rejected",
+   "count": 25,
+   "label": {
+    "en": "Rejected",
+    "fr": "Refusés"
+   }
+  }
+ ],
+ "loans": [
+  {
+   "id": "L00001",
+   "category": "zero_rate",
+   "split": "hidden",
+   "record": "L0000100086211503000025360000000020271017",
+   "note": "tiny rate 0.0025%",
+   "description": {
+    "en": "€862,115.03 over 360 months at 0.0025%, starts 17 October 2027",
+    "fr": "862 115,03 € sur 360 mois à 0,0025 %, début le 17 octobre 2027"
+   }
+  },
+  {
+   "id": "L00002",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0000200014084300058824300000090020160128",
+   "note": null,
+   "description": {
+    "en": "€140,843.00 over 300 months at 5.8824%, insurance 0.09%, starts 28 January 2016",
+    "fr": "140 843,00 € sur 300 mois à 5,8824 %, assurance 0,09 %, début le 28 janvier 2016"
+   }
+  },
+  {
+   "id": "L00003",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0000300001612400034200300000150020221226",
+   "note": null,
+   "description": {
+    "en": "€16,124.00 over 300 months at 3.42%, insurance 0.15%, starts 26 December 2022",
+    "fr": "16 124,00 € sur 300 mois à 3,42 %, assurance 0,15 %, début le 26 décembre 2022"
+   }
+  },
+  {
+   "id": "L00004",
+   "category": "zero_rate",
+   "split": "hidden",
+   "record": "L0000400000099999000000007000000020280131",
+   "note": "zero rate, odd division",
+   "description": {
+    "en": "€999.99 over 7 months at 0%, starts 31 January 2028",
+    "fr": "999,99 € sur 7 mois à 0 %, début le 31 janvier 2028"
+   }
+  },
+  {
+   "id": "L00005",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0000500022988299034900204390200019840430",
+   "note": "starts at the end of a month",
+   "description": {
+    "en": "€229,882.99 over 204 months at 3.49%, 39 months interest-only, insurance 0.2%, starts 30 April 1984",
+    "fr": "229 882,99 € sur 204 mois à 3,49 %, 39 mois de différé, assurance 0,2 %, début le 30 avril 1984"
+   }
+  },
+  {
+   "id": "L00006",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0000600057314900048100240030110020170517",
+   "note": null,
+   "description": {
+    "en": "€573,149.00 over 240 months at 4.81%, 3 months interest-only, insurance 0.11%, starts 17 May 2017",
+    "fr": "573 149,00 € sur 240 mois à 4,81 %, 3 mois de différé, assurance 0,11 %, début le 17 mai 2017"
+   }
+  },
+  {
+   "id": "L00007",
+   "category": "limits",
+   "split": "hidden",
+   "record": "L0000700000010000200000001005000020270101",
+   "note": "smallest amount, highest rates, one month",
+   "description": {
+    "en": "€100.00 over 1 months at 20%, insurance 5%, starts 1 January 2027",
+    "fr": "100,00 € sur 1 mois à 20 %, assurance 5 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00008",
+   "category": "rounding",
+   "split": "hidden",
+   "record": "L0000800001795666064671036000000020280809",
+   "note": "payment is within 0.02 cent of a half cent",
+   "description": {
+    "en": "€17,956.66 over 36 months at 6.4671%, starts 9 August 2028",
+    "fr": "17 956,66 € sur 36 mois à 6,4671 %, début le 9 août 2028"
+   }
+  },
+  {
+   "id": "L00009",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0000900001385800020800120000000020220126",
+   "note": null,
+   "description": {
+    "en": "€13,858.00 over 120 months at 2.08%, starts 26 January 2022",
+    "fr": "13 858,00 € sur 120 mois à 2,08 %, début le 26 janvier 2022"
+   }
+  },
+  {
+   "id": "L00010",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0001000006614800067500084000100020170611",
+   "note": null,
+   "description": {
+    "en": "€66,148.00 over 84 months at 6.75%, insurance 0.1%, starts 11 June 2017",
+    "fr": "66 148,00 € sur 84 mois à 6,75 %, assurance 0,1 %, début le 11 juin 2017"
+   }
+  },
+  {
+   "id": "L00011",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0001100001533300042526353000240020211003",
+   "note": null,
+   "description": {
+    "en": "€15,333.00 over 353 months at 4.2526%, insurance 0.24%, starts 3 October 2021",
+    "fr": "15 333,00 € sur 353 mois à 4,2526 %, assurance 0,24 %, début le 3 octobre 2021"
+   }
+  },
+  {
+   "id": "L00012",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0001200017350200070500060000360020211003",
+   "note": null,
+   "description": {
+    "en": "€173,502.00 over 60 months at 7.05%, insurance 0.36%, starts 3 October 2021",
+    "fr": "173 502,00 € sur 60 mois à 7,05 %, assurance 0,36 %, début le 3 octobre 2021"
+   }
+  },
+  {
+   "id": "L00013",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0001300001166000049048084000240020240901",
+   "note": null,
+   "description": {
+    "en": "€11,660.00 over 84 months at 4.9048%, insurance 0.24%, starts 1 September 2024",
+    "fr": "11 660,00 € sur 84 mois à 4,9048 %, assurance 0,24 %, début le 1 septembre 2024"
+   }
+  },
+  {
+   "id": "L00014",
+   "category": "rounding",
+   "split": "hidden",
+   "record": "L0001400000073440036500014001250020190411",
+   "note": "insurance is exactly half a cent",
+   "description": {
+    "en": "€734.40 over 14 months at 3.65%, insurance 1.25%, starts 11 April 2019",
+    "fr": "734,40 € sur 14 mois à 3,65 %, assurance 1,25 %, début le 11 avril 2019"
+   }
+  },
+  {
+   "id": "L00015",
+   "category": "zero_rate",
+   "split": "hidden",
+   "record": "L0001500065935741000099360000000020220110",
+   "note": "tiny rate 0.0099%",
+   "description": {
+    "en": "€659,357.41 over 360 months at 0.0099%, starts 10 January 2022",
+    "fr": "659 357,41 € sur 360 mois à 0,0099 %, début le 10 janvier 2022"
+   }
+  },
+  {
+   "id": "L00016",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0001600001342800051700300000050020210608",
+   "note": null,
+   "description": {
+    "en": "€13,428.00 over 300 months at 5.17%, insurance 0.05%, starts 8 June 2021",
+    "fr": "13 428,00 € sur 300 mois à 5,17 %, assurance 0,05 %, début le 8 juin 2021"
+   }
+  },
+  {
+   "id": "L00017",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0001700001904927057486029000150020260210",
+   "note": "payment is within 0.02 cent of a half cent",
+   "description": {
+    "en": "€19,049.27 over 29 months at 5.7486%, insurance 0.15%, starts 10 February 2026",
+    "fr": "19 049,27 € sur 29 mois à 5,7486 %, assurance 0,15 %, début le 10 février 2026"
+   }
+  },
+  {
+   "id": "L00018",
+   "category": "deferral",
+   "split": "hidden",
+   "record": "L0001800031667517057700240240000020191001",
+   "note": null,
+   "description": {
+    "en": "€316,675.17 over 240 months at 5.77%, 24 months interest-only, starts 1 October 2019",
+    "fr": "316 675,17 € sur 240 mois à 5,77 %, 24 mois de différé, début le 1 octobre 2019"
+   }
+  },
+  {
+   "id": "L00019",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0001900001215970046108060000210020200627",
+   "note": null,
+   "description": {
+    "en": "€12,159.70 over 60 months at 4.6108%, insurance 0.21%, starts 27 June 2020",
+    "fr": "12 159,70 € sur 60 mois à 4,6108 %, assurance 0,21 %, début le 27 juin 2020"
+   }
+  },
+  {
+   "id": "L00020",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0002000028104936046800266000200020110531",
+   "note": "starts at the end of a month",
+   "description": {
+    "en": "€281,049.36 over 266 months at 4.68%, insurance 0.2%, starts 31 May 2011",
+    "fr": "281 049,36 € sur 266 mois à 4,68 %, assurance 0,2 %, début le 31 mai 2011"
+   }
+  },
+  {
+   "id": "L00021",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0002100019158754007200300570000020230201",
+   "note": null,
+   "description": {
+    "en": "€191,587.54 over 300 months at 0.72%, 57 months interest-only, starts 1 February 2023",
+    "fr": "191 587,54 € sur 300 mois à 0,72 %, 57 mois de différé, début le 1 février 2023"
+   }
+  },
+  {
+   "id": "L00022",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0002200026311824016100208090200020470530",
+   "note": "starts at the end of a month",
+   "description": {
+    "en": "€263,118.24 over 208 months at 1.61%, 9 months interest-only, insurance 0.2%, starts 30 May 2047",
+    "fr": "263 118,24 € sur 208 mois à 1,61 %, 9 mois de différé, assurance 0,2 %, début le 30 mai 2047"
+   }
+  },
+  {
+   "id": "L00023",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0002300038964161071600024180450020190717",
+   "note": null,
+   "description": {
+    "en": "€389,641.61 over 24 months at 7.16%, 18 months interest-only, insurance 0.45%, starts 17 July 2019",
+    "fr": "389 641,61 € sur 24 mois à 7,16 %, 18 mois de différé, assurance 0,45 %, début le 17 juillet 2019"
+   }
+  },
+  {
+   "id": "L00024",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0002400017042900060108300020000020290303",
+   "note": null,
+   "description": {
+    "en": "€170,429.00 over 300 months at 6.0108%, 2 months interest-only, starts 3 March 2029",
+    "fr": "170 429,00 € sur 300 mois à 6,0108 %, 2 mois de différé, début le 3 mars 2029"
+   }
+  },
+  {
+   "id": "L00025",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0002500042866600064100360000240020210811",
+   "note": null,
+   "description": {
+    "en": "€428,666.00 over 360 months at 6.41%, insurance 0.24%, starts 11 August 2021",
+    "fr": "428 666,00 € sur 360 mois à 6,41 %, assurance 0,24 %, début le 11 août 2021"
+   }
+  },
+  {
+   "id": "L00026",
+   "category": "rounding",
+   "split": "hidden",
+   "record": "L0002600000021485032871018000000020210303",
+   "note": "small amount",
+   "description": {
+    "en": "€214.85 over 18 months at 3.2871%, starts 3 March 2021",
+    "fr": "214,85 € sur 18 mois à 3,2871 %, début le 3 mars 2021"
+   }
+  },
+  {
+   "id": "L00027",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0002700001879500010200300050000020230322",
+   "note": null,
+   "description": {
+    "en": "€18,795.00 over 300 months at 1.02%, 5 months interest-only, starts 22 March 2023",
+    "fr": "18 795,00 € sur 300 mois à 1,02 %, 5 mois de différé, début le 22 mars 2023"
+   }
+  },
+  {
+   "id": "L00028",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0002800000029286055123006000999920270417",
+   "note": "small amount",
+   "description": {
+    "en": "€292.86 over 6 months at 5.5123%, insurance 0.9999%, starts 17 April 2027",
+    "fr": "292,86 € sur 6 mois à 5,5123 %, assurance 0,9999 %, début le 17 avril 2027"
+   }
+  },
+  {
+   "id": "L00029",
+   "category": "zero_rate",
+   "split": "visible",
+   "record": "L0002900002500000000000003000400020270101",
+   "note": "zero rate with insurance",
+   "description": {
+    "en": "€25,000.00 over 3 months at 0%, insurance 0.4%, starts 1 January 2027",
+    "fr": "25 000,00 € sur 3 mois à 0 %, assurance 0,4 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00030",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0003000011662606056200248000200020850530",
+   "note": "starts at the end of a month",
+   "description": {
+    "en": "€116,626.06 over 248 months at 5.62%, insurance 0.2%, starts 30 May 2085",
+    "fr": "116 626,06 € sur 248 mois à 5,62 %, assurance 0,2 %, début le 30 mai 2085"
+   }
+  },
+  {
+   "id": "L00031",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0003100012031928032900004000000020271130",
+   "note": "30th across a year change and February",
+   "description": {
+    "en": "€120,319.28 over 4 months at 3.29%, starts 30 November 2027",
+    "fr": "120 319,28 € sur 4 mois à 3,29 %, début le 30 novembre 2027"
+   }
+  },
+  {
+   "id": "L00032",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0003200046588400009000084000140020290724",
+   "note": null,
+   "description": {
+    "en": "€465,884.00 over 84 months at 0.9%, insurance 0.14%, starts 24 July 2029",
+    "fr": "465 884,00 € sur 84 mois à 0,9 %, assurance 0,14 %, début le 24 juillet 2029"
+   }
+  },
+  {
+   "id": "L00033",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0003300024556004074800120000050020270215",
+   "note": null,
+   "description": {
+    "en": "€245,560.04 over 120 months at 7.48%, insurance 0.05%, starts 15 February 2027",
+    "fr": "245 560,04 € sur 120 mois à 7,48 %, assurance 0,05 %, début le 15 février 2027"
+   }
+  },
+  {
+   "id": "L00034",
+   "category": "zero_rate",
+   "split": "visible",
+   "record": "L0003400053948334000001012000200020230719",
+   "note": "tiny rate 0.0001%",
+   "description": {
+    "en": "€539,483.34 over 12 months at 0.0001%, insurance 0.2%, starts 19 July 2023",
+    "fr": "539 483,34 € sur 12 mois à 0,0001 %, assurance 0,2 %, début le 19 juillet 2023"
+   }
+  },
+  {
+   "id": "L00035",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0003500001017378030400084000280020270114",
+   "note": null,
+   "description": {
+    "en": "€10,173.78 over 84 months at 3.04%, insurance 0.28%, starts 14 January 2027",
+    "fr": "10 173,78 € sur 84 mois à 3,04 %, assurance 0,28 %, début le 14 janvier 2027"
+   }
+  },
+  {
+   "id": "L00036",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0003600004012900011598300000000020220614",
+   "note": null,
+   "description": {
+    "en": "€40,129.00 over 300 months at 1.1598%, starts 14 June 2022",
+    "fr": "40 129,00 € sur 300 mois à 1,1598 %, début le 14 juin 2022"
+   }
+  },
+  {
+   "id": "L00037",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0003700058304432019200180930000020190704",
+   "note": null,
+   "description": {
+    "en": "€583,044.32 over 180 months at 1.92%, 93 months interest-only, starts 4 July 2019",
+    "fr": "583 044,32 € sur 180 mois à 1,92 %, 93 mois de différé, début le 4 juillet 2019"
+   }
+  },
+  {
+   "id": "L00038",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0003800000275000083700036000264020170217",
+   "note": "insurance is exactly half a cent",
+   "description": {
+    "en": "€2,750.00 over 36 months at 8.37%, insurance 0.264%, starts 17 February 2017",
+    "fr": "2 750,00 € sur 36 mois à 8,37 %, assurance 0,264 %, début le 17 février 2017"
+   }
+  },
+  {
+   "id": "L00039",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0003900008907660059800060210450020210811",
+   "note": null,
+   "description": {
+    "en": "€89,076.60 over 60 months at 5.98%, 21 months interest-only, insurance 0.45%, starts 11 August 2021",
+    "fr": "89 076,60 € sur 60 mois à 5,98 %, 21 mois de différé, assurance 0,45 %, début le 11 août 2021"
+   }
+  },
+  {
+   "id": "L00040",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0004000004631100022600120000000020210811",
+   "note": null,
+   "description": {
+    "en": "€46,311.00 over 120 months at 2.26%, starts 11 August 2021",
+    "fr": "46 311,00 € sur 120 mois à 2,26 %, début le 11 août 2021"
+   }
+  },
+  {
+   "id": "L00041",
+   "category": "rejected",
+   "split": "visible",
+   "record": "L0004100001000000035000120000.30020270101",
+   "note": "insurance rate has a decimal point",
+   "description": {
+    "en": null,
+    "fr": null
+   }
+  },
+  {
+   "id": "L00042",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0004200001000000030000002010000020270101",
+   "note": "deferral of term minus 1",
+   "description": {
+    "en": "€10,000.00 over 2 months at 3%, 1 months interest-only, starts 1 January 2027",
+    "fr": "10 000,00 € sur 2 mois à 3 %, 1 mois de différé, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00043",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0004300000159375067200012000000020241010",
+   "note": "first interest is exactly half a cent",
+   "description": {
+    "en": "€1,593.75 over 12 months at 6.72%, starts 10 October 2024",
+    "fr": "1 593,75 € sur 12 mois à 6,72 %, début le 10 octobre 2024"
+   }
+  },
+  {
+   "id": "L00044",
+   "category": "limits",
+   "split": "visible",
+   "record": "L0004400500000000200000360995000020270101",
+   "note": "every field at its maximum",
+   "description": {
+    "en": "€5,000,000.00 over 360 months at 20%, 99 months interest-only, insurance 5%, starts 1 January 2027",
+    "fr": "5 000 000,00 € sur 360 mois à 20 %, 99 mois de différé, assurance 5 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00045",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0004500000578394019900208000000019610430",
+   "note": "starts at the end of a month",
+   "description": {
+    "en": "€5,783.94 over 208 months at 1.99%, starts 30 April 1961",
+    "fr": "5 783,94 € sur 208 mois à 1,99 %, début le 30 avril 1961"
+   }
+  },
+  {
+   "id": "L00046",
+   "category": "rounding",
+   "split": "hidden",
+   "record": "L0004600000485906133890007000000020220201",
+   "note": "payment is within 0.02 cent of a half cent",
+   "description": {
+    "en": "€4,859.06 over 7 months at 13.389%, starts 1 February 2022",
+    "fr": "4 859,06 € sur 7 mois à 13,389 %, début le 1 février 2022"
+   }
+  },
+  {
+   "id": "L00047",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0004700000511495125685019000000020220810",
+   "note": "payment is within 0.02 cent of a half cent",
+   "description": {
+    "en": "€5,114.95 over 19 months at 12.5685%, starts 10 August 2022",
+    "fr": "5 114,95 € sur 19 mois à 12,5685 %, début le 10 août 2022"
+   }
+  },
+  {
+   "id": "L00048",
+   "category": "dates",
+   "split": "hidden",
+   "record": "L0004800028496342027800017000000019600929",
+   "note": "starts at the end of a month",
+   "description": {
+    "en": "€284,963.42 over 17 months at 2.78%, starts 29 September 1960",
+    "fr": "284 963,42 € sur 17 mois à 2,78 %, début le 29 septembre 1960"
+   }
+  },
+  {
+   "id": "L00049",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0004900062340200011500300000250020230614",
+   "note": null,
+   "description": {
+    "en": "€623,402.00 over 300 months at 1.15%, insurance 0.25%, starts 14 June 2023",
+    "fr": "623 402,00 € sur 300 mois à 1,15 %, assurance 0,25 %, début le 14 juin 2023"
+   }
+  },
+  {
+   "id": "L00050",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0005000000097500045600040000000020230621",
+   "note": "first interest is exactly half a cent",
+   "description": {
+    "en": "€975.00 over 40 months at 4.56%, starts 21 June 2023",
+    "fr": "975,00 € sur 40 mois à 4,56 %, début le 21 juin 2023"
+   }
+  },
+  {
+   "id": "L00051",
+   "category": "dates",
+   "split": "hidden",
+   "record": "L0005100018609468023500012000000020270430",
+   "note": "starts on the last day of a 30-day month",
+   "description": {
+    "en": "€186,094.68 over 12 months at 2.35%, starts 30 April 2027",
+    "fr": "186 094,68 € sur 12 mois à 2,35 %, début le 30 avril 2027"
+   }
+  },
+  {
+   "id": "L00052",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0005200027822838077500180010150020240626",
+   "note": null,
+   "description": {
+    "en": "€278,228.38 over 180 months at 7.75%, 1 months interest-only, insurance 0.15%, starts 26 June 2024",
+    "fr": "278 228,38 € sur 180 mois à 7,75 %, 1 mois de différé, assurance 0,15 %, début le 26 juin 2024"
+   }
+  },
+  {
+   "id": "L00053",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0005300001364857017900084000000020190111",
+   "note": null,
+   "description": {
+    "en": "€13,648.57 over 84 months at 1.79%, starts 11 January 2019",
+    "fr": "13 648,57 € sur 84 mois à 1,79 %, début le 11 janvier 2019"
+   }
+  },
+  {
+   "id": "L00054",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0005400043312362012500060000390020240628",
+   "note": null,
+   "description": {
+    "en": "€433,123.62 over 60 months at 1.25%, insurance 0.39%, starts 28 June 2024",
+    "fr": "433 123,62 € sur 60 mois à 1,25 %, assurance 0,39 %, début le 28 juin 2024"
+   }
+  },
+  {
+   "id": "L00055",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0005500015125181012300126000000020210319",
+   "note": null,
+   "description": {
+    "en": "€151,251.81 over 126 months at 1.23%, starts 19 March 2021",
+    "fr": "151 251,81 € sur 126 mois à 1,23 %, début le 19 mars 2021"
+   }
+  },
+  {
+   "id": "L00056",
+   "category": "rejected",
+   "split": "hidden",
+   "record": "L000560000100000003500012O000000020270101",
+   "note": "term contains a letter",
+   "description": {
+    "en": null,
+    "fr": null
+   }
+  },
+  {
+   "id": "L00057",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0005700000103973132092057000000020180817",
+   "note": "payment is within 0.02 cent of a half cent",
+   "description": {
+    "en": "€1,039.73 over 57 months at 13.2092%, starts 17 August 2018",
+    "fr": "1 039,73 € sur 57 mois à 13,2092 %, début le 17 août 2018"
+   }
+  },
+  {
+   "id": "L00058",
+   "category": "rejected",
+   "split": "visible",
+   "record": "L0005800001000000035000120000000020271301",
+   "note": "month 13",
+   "description": {
+    "en": "€10,000.00 over 120 months at 3.5%, starts 20271301",
+    "fr": "10 000,00 € sur 120 mois à 3,5 %, début le 20271301"
+   }
+  },
+  {
+   "id": "L00059",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0005900008000000000000060120000020270101",
+   "note": "deferral with zero rate",
+   "description": {
+    "en": "€80,000.00 over 60 months at 0%, 12 months interest-only, starts 1 January 2027",
+    "fr": "80 000,00 € sur 60 mois à 0 %, 12 mois de différé, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00060",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0006000048363257059900060210300020211112",
+   "note": null,
+   "description": {
+    "en": "€483,632.57 over 60 months at 5.99%, 21 months interest-only, insurance 0.3%, starts 12 November 2021",
+    "fr": "483 632,57 € sur 60 mois à 5,99 %, 21 mois de différé, assurance 0,3 %, début le 12 novembre 2021"
+   }
+  },
+  {
+   "id": "L00061",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0006100036074098005300300920000020280924",
+   "note": null,
+   "description": {
+    "en": "€360,740.98 over 300 months at 0.53%, 92 months interest-only, starts 24 September 2028",
+    "fr": "360 740,98 € sur 300 mois à 0,53 %, 92 mois de différé, début le 24 septembre 2028"
+   }
+  },
+  {
+   "id": "L00062",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0006200002216100067235360000340020250606",
+   "note": null,
+   "description": {
+    "en": "€22,161.00 over 360 months at 6.7235%, insurance 0.34%, starts 6 June 2025",
+    "fr": "22 161,00 € sur 360 mois à 6,7235 %, assurance 0,34 %, début le 6 juin 2025"
+   }
+  },
+  {
+   "id": "L00063",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0006300005535600022300360000340020200403",
+   "note": null,
+   "description": {
+    "en": "€55,356.00 over 360 months at 2.23%, insurance 0.34%, starts 3 April 2020",
+    "fr": "55 356,00 € sur 360 mois à 2,23 %, assurance 0,34 %, début le 3 avril 2020"
+   }
+  },
+  {
+   "id": "L00064",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0006400001359600025254150000000020280911",
+   "note": null,
+   "description": {
+    "en": "€13,596.00 over 150 months at 2.5254%, starts 11 September 2028",
+    "fr": "13 596,00 € sur 150 mois à 2,5254 %, début le 11 septembre 2028"
+   }
+  },
+  {
+   "id": "L00065",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0006500005491200017200180030000020220707",
+   "note": null,
+   "description": {
+    "en": "€54,912.00 over 180 months at 1.72%, 3 months interest-only, starts 7 July 2022",
+    "fr": "54 912,00 € sur 180 mois à 1,72 %, 3 mois de différé, début le 7 juillet 2022"
+   }
+  },
+  {
+   "id": "L00066",
+   "category": "rejected",
+   "split": "visible",
+   "record": "L0006600001000000035000120000000020270229",
+   "note": "29 February in a non-leap year",
+   "description": {
+    "en": "€10,000.00 over 120 months at 3.5%, starts 29 February 2027",
+    "fr": "10 000,00 € sur 120 mois à 3,5 %, début le 29 février 2027"
+   }
+  },
+  {
+   "id": "L00067",
+   "category": "limits",
+   "split": "visible",
+   "record": "L0006700100000000075000360000000020270101",
+   "note": "360 months",
+   "description": {
+    "en": "€1,000,000.00 over 360 months at 7.5%, starts 1 January 2027",
+    "fr": "1 000 000,00 € sur 360 mois à 7,5 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00068",
+   "category": "rejected",
+   "split": "hidden",
+   "record": "L0006800001000000035000012120000020270101",
+   "note": "deferral equals the term",
+   "description": {
+    "en": "€10,000.00 over 12 months at 3.5%, 12 months interest-only, starts 1 January 2027",
+    "fr": "10 000,00 € sur 12 mois à 3,5 %, 12 mois de différé, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00069",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0006900001331699084026059000300020210315",
+   "note": "payment is within 0.02 cent of a half cent",
+   "description": {
+    "en": "€13,316.99 over 59 months at 8.4026%, insurance 0.3%, starts 15 March 2021",
+    "fr": "13 316,99 € sur 59 mois à 8,4026 %, assurance 0,3 %, début le 15 mars 2021"
+   }
+  },
+  {
+   "id": "L00070",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0007000009064600027800060000000020210812",
+   "note": null,
+   "description": {
+    "en": "€90,646.00 over 60 months at 2.78%, starts 12 August 2021",
+    "fr": "90 646,00 € sur 60 mois à 2,78 %, début le 12 août 2021"
+   }
+  },
+  {
+   "id": "L00071",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0007100003829500050500300000120020290901",
+   "note": null,
+   "description": {
+    "en": "€38,295.00 over 300 months at 5.05%, insurance 0.12%, starts 1 September 2029",
+    "fr": "38 295,00 € sur 300 mois à 5,05 %, assurance 0,12 %, début le 1 septembre 2029"
+   }
+  },
+  {
+   "id": "L00072",
+   "category": "rounding",
+   "split": "hidden",
+   "record": "L0007200000151250081600036000000020150115",
+   "note": "first interest is exactly half a cent",
+   "description": {
+    "en": "€1,512.50 over 36 months at 8.16%, starts 15 January 2015",
+    "fr": "1 512,50 € sur 36 mois à 8,16 %, début le 15 janvier 2015"
+   }
+  },
+  {
+   "id": "L00073",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0007300027636769032000014000200020280131",
+   "note": "starts on the 31st, goes through 29 February 2028",
+   "description": {
+    "en": "€276,367.69 over 14 months at 3.2%, insurance 0.2%, starts 31 January 2028",
+    "fr": "276 367,69 € sur 14 mois à 3,2 %, assurance 0,2 %, début le 31 janvier 2028"
+   }
+  },
+  {
+   "id": "L00074",
+   "category": "dates",
+   "split": "hidden",
+   "record": "L0007400026867149052600262000000019550729",
+   "note": "starts at the end of a month",
+   "description": {
+    "en": "€268,671.49 over 262 months at 5.26%, starts 29 July 1955",
+    "fr": "268 671,49 € sur 262 mois à 5,26 %, début le 29 juillet 1955"
+   }
+  },
+  {
+   "id": "L00075",
+   "category": "rounding",
+   "split": "hidden",
+   "record": "L0007500000335842060535048000150020180518",
+   "note": "payment is within 0.02 cent of a half cent",
+   "description": {
+    "en": "€3,358.42 over 48 months at 6.0535%, insurance 0.15%, starts 18 May 2018",
+    "fr": "3 358,42 € sur 48 mois à 6,0535 %, assurance 0,15 %, début le 18 mai 2018"
+   }
+  },
+  {
+   "id": "L00076",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0007600002018800027100060000330020300717",
+   "note": null,
+   "description": {
+    "en": "€20,188.00 over 60 months at 2.71%, insurance 0.33%, starts 17 July 2030",
+    "fr": "20 188,00 € sur 60 mois à 2,71 %, assurance 0,33 %, début le 17 juillet 2030"
+   }
+  },
+  {
+   "id": "L00077",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0007700001219678120009106000150020160909",
+   "note": "payment is within 0.02 cent of a half cent",
+   "description": {
+    "en": "€12,196.78 over 106 months at 12.0009%, insurance 0.15%, starts 9 September 2016",
+    "fr": "12 196,78 € sur 106 mois à 12,0009 %, assurance 0,15 %, début le 9 septembre 2016"
+   }
+  },
+  {
+   "id": "L00078",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0007800001800300069800360000000020170818",
+   "note": null,
+   "description": {
+    "en": "€18,003.00 over 360 months at 6.98%, starts 18 August 2017",
+    "fr": "18 003,00 € sur 360 mois à 6,98 %, début le 18 août 2017"
+   }
+  },
+  {
+   "id": "L00079",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0007900000250000041900034000252020211109",
+   "note": "insurance is exactly half a cent",
+   "description": {
+    "en": "€2,500.00 over 34 months at 4.19%, insurance 0.252%, starts 9 November 2021",
+    "fr": "2 500,00 € sur 34 mois à 4,19 %, assurance 0,252 %, début le 9 novembre 2021"
+   }
+  },
+  {
+   "id": "L00080",
+   "category": "zero_rate",
+   "split": "hidden",
+   "record": "L0008000082047452001199060000000020170519",
+   "note": "tiny rate 0.1199%",
+   "description": {
+    "en": "€820,474.52 over 60 months at 0.1199%, starts 19 May 2017",
+    "fr": "820 474,52 € sur 60 mois à 0,1199 %, début le 19 mai 2017"
+   }
+  },
+  {
+   "id": "L00081",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0008100001492100015115360000000020271110",
+   "note": null,
+   "description": {
+    "en": "€14,921.00 over 360 months at 1.5115%, starts 10 November 2027",
+    "fr": "14 921,00 € sur 360 mois à 1,5115 %, début le 10 novembre 2027"
+   }
+  },
+  {
+   "id": "L00082",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0008200002141200021746120030000020220116",
+   "note": null,
+   "description": {
+    "en": "€21,412.00 over 120 months at 2.1746%, 3 months interest-only, starts 16 January 2022",
+    "fr": "21 412,00 € sur 120 mois à 2,1746 %, 3 mois de différé, début le 16 janvier 2022"
+   }
+  },
+  {
+   "id": "L00083",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0008300046205300068400060000330020300908",
+   "note": null,
+   "description": {
+    "en": "€462,053.00 over 60 months at 6.84%, insurance 0.33%, starts 8 September 2030",
+    "fr": "462 053,00 € sur 60 mois à 6,84 %, assurance 0,33 %, début le 8 septembre 2030"
+   }
+  },
+  {
+   "id": "L00084",
+   "category": "deferral",
+   "split": "hidden",
+   "record": "L0008400035160843009100039240150020291127",
+   "note": null,
+   "description": {
+    "en": "€351,608.43 over 39 months at 0.91%, 24 months interest-only, insurance 0.15%, starts 27 November 2029",
+    "fr": "351 608,43 € sur 39 mois à 0,91 %, 24 mois de différé, assurance 0,15 %, début le 27 novembre 2029"
+   }
+  },
+  {
+   "id": "L00085",
+   "category": "zero_rate",
+   "split": "visible",
+   "record": "L0008500001234565000000010000000020270101",
+   "note": "zero rate, payment is exactly half a cent",
+   "description": {
+    "en": "€12,345.65 over 10 months at 0%, starts 1 January 2027",
+    "fr": "12 345,65 € sur 10 mois à 0 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00086",
+   "category": "rejected",
+   "split": "visible",
+   "record": "L0008600001000000200001120000000020270101",
+   "note": "rate 20.0001%",
+   "description": {
+    "en": "€10,000.00 over 120 months at 20.0001%, starts 1 January 2027",
+    "fr": "10 000,00 € sur 120 mois à 20,0001 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00087",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0008700056038100018800084000090020211201",
+   "note": null,
+   "description": {
+    "en": "€560,381.00 over 84 months at 1.88%, insurance 0.09%, starts 1 December 2021",
+    "fr": "560 381,00 € sur 84 mois à 1,88 %, assurance 0,09 %, début le 1 décembre 2021"
+   }
+  },
+  {
+   "id": "L00088",
+   "category": "limits",
+   "split": "visible",
+   "record": "L0008800025000000200000240000000020270101",
+   "note": "rate exactly 20%",
+   "description": {
+    "en": "€250,000.00 over 240 months at 20%, starts 1 January 2027",
+    "fr": "250 000,00 € sur 240 mois à 20 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00089",
+   "category": "zero_rate",
+   "split": "visible",
+   "record": "L0008900500000000000000360000000020270101",
+   "note": "zero rate, largest amount",
+   "description": {
+    "en": "€5,000,000.00 over 360 months at 0%, starts 1 January 2027",
+    "fr": "5 000 000,00 € sur 360 mois à 0 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00090",
+   "category": "rejected",
+   "split": "visible",
+   "record": "L0009000000005000250000120000000020270101",
+   "note": "amount too small and rate too high",
+   "description": {
+    "en": "€50.00 over 120 months at 25%, starts 1 January 2027",
+    "fr": "50,00 € sur 120 mois à 25 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00091",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0009100023302100019357360000350020240711",
+   "note": null,
+   "description": {
+    "en": "€233,021.00 over 360 months at 1.9357%, insurance 0.35%, starts 11 July 2024",
+    "fr": "233 021,00 € sur 360 mois à 1,9357 %, assurance 0,35 %, début le 11 juillet 2024"
+   }
+  },
+  {
+   "id": "L00092",
+   "category": "deferral",
+   "split": "hidden",
+   "record": "L0009200042493817084700060080000020180626",
+   "note": null,
+   "description": {
+    "en": "€424,938.17 over 60 months at 8.47%, 8 months interest-only, starts 26 June 2018",
+    "fr": "424 938,17 € sur 60 mois à 8,47 %, 8 mois de différé, début le 26 juin 2018"
+   }
+  },
+  {
+   "id": "L00093",
+   "category": "rejected",
+   "split": "visible",
+   "record": "L0009300001000000300000000050000020270101",
+   "note": "rate too high, term 0 and deferral too long",
+   "description": {
+    "en": "€10,000.00 over 0 months at 30%, 5 months interest-only, starts 1 January 2027",
+    "fr": "10 000,00 € sur 0 mois à 30 %, 5 mois de différé, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00094",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0009400068132171081900300840300020211214",
+   "note": null,
+   "description": {
+    "en": "€681,321.71 over 300 months at 8.19%, 84 months interest-only, insurance 0.3%, starts 14 December 2021",
+    "fr": "681 321,71 € sur 300 mois à 8,19 %, 84 mois de différé, assurance 0,3 %, début le 14 décembre 2021"
+   }
+  },
+  {
+   "id": "L00095",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0009500006051410037000060000000020261219",
+   "note": null,
+   "description": {
+    "en": "€60,514.10 over 60 months at 3.7%, starts 19 December 2026",
+    "fr": "60 514,10 € sur 60 mois à 3,7 %, début le 19 décembre 2026"
+   }
+  },
+  {
+   "id": "L00096",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0009600022554378038900012000000019960229",
+   "note": "29 February 1996",
+   "description": {
+    "en": "€225,543.78 over 12 months at 3.89%, starts 29 February 1996",
+    "fr": "225 543,78 € sur 12 mois à 3,89 %, début le 29 février 1996"
+   }
+  },
+  {
+   "id": "L00097",
+   "category": "deferral",
+   "split": "hidden",
+   "record": "L0009700018532099023800300820450020231103",
+   "note": null,
+   "description": {
+    "en": "€185,320.99 over 300 months at 2.38%, 82 months interest-only, insurance 0.45%, starts 3 November 2023",
+    "fr": "185 320,99 € sur 300 mois à 2,38 %, 82 mois de différé, assurance 0,45 %, début le 3 novembre 2023"
+   }
+  },
+  {
+   "id": "L00098",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0009800001212700035300240000000020210406",
+   "note": null,
+   "description": {
+    "en": "€12,127.00 over 240 months at 3.53%, starts 6 April 2021",
+    "fr": "12 127,00 € sur 240 mois à 3,53 %, début le 6 avril 2021"
+   }
+  },
+  {
+   "id": "L00099",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0009900008664900047300300000000020170713",
+   "note": null,
+   "description": {
+    "en": "€86,649.00 over 300 months at 4.73%, starts 13 July 2017",
+    "fr": "86 649,00 € sur 300 mois à 4,73 %, début le 13 juillet 2017"
+   }
+  },
+  {
+   "id": "L00100",
+   "category": "limits",
+   "split": "visible",
+   "record": "L0010000025000000040000240005000020270101",
+   "note": "insurance exactly 5%",
+   "description": {
+    "en": "€250,000.00 over 240 months at 4%, insurance 5%, starts 1 January 2027",
+    "fr": "250 000,00 € sur 240 mois à 4 %, assurance 5 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00101",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0010100009004200022800061000000020230901",
+   "note": null,
+   "description": {
+    "en": "€90,042.00 over 61 months at 2.28%, starts 1 September 2023",
+    "fr": "90 042,00 € sur 61 mois à 2,28 %, début le 1 septembre 2023"
+   }
+  },
+  {
+   "id": "L00102",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0010200018822698028700300000000020250123",
+   "note": null,
+   "description": {
+    "en": "€188,226.98 over 300 months at 2.87%, starts 23 January 2025",
+    "fr": "188 226,98 € sur 300 mois à 2,87 %, début le 23 janvier 2025"
+   }
+  },
+  {
+   "id": "L00103",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0010300056599700051100300000000020240904",
+   "note": null,
+   "description": {
+    "en": "€565,997.00 over 300 months at 5.11%, starts 4 September 2024",
+    "fr": "565 997,00 € sur 300 mois à 5,11 %, début le 4 septembre 2024"
+   }
+  },
+  {
+   "id": "L00104",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0010400057613800037755120000390020270406",
+   "note": null,
+   "description": {
+    "en": "€576,138.00 over 120 months at 3.7755%, insurance 0.39%, starts 6 April 2027",
+    "fr": "576 138,00 € sur 120 mois à 3,7755 %, assurance 0,39 %, début le 6 avril 2027"
+   }
+  },
+  {
+   "id": "L00105",
+   "category": "zero_rate",
+   "split": "visible",
+   "record": "L0010500018979686000013240000000020301116",
+   "note": "tiny rate 0.0013%",
+   "description": {
+    "en": "€189,796.86 over 240 months at 0.0013%, starts 16 November 2030",
+    "fr": "189 796,86 € sur 240 mois à 0,0013 %, début le 16 novembre 2030"
+   }
+  },
+  {
+   "id": "L00106",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0010600025000000038000100990200020270101",
+   "note": "deferral of term minus 1",
+   "description": {
+    "en": "€250,000.00 over 100 months at 3.8%, 99 months interest-only, insurance 0.2%, starts 1 January 2027",
+    "fr": "250 000,00 € sur 100 mois à 3,8 %, 99 mois de différé, assurance 0,2 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00107",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0010700018353026024900300010450020151107",
+   "note": null,
+   "description": {
+    "en": "€183,530.26 over 300 months at 2.49%, 1 months interest-only, insurance 0.45%, starts 7 November 2015",
+    "fr": "183 530,26 € sur 300 mois à 2,49 %, 1 mois de différé, assurance 0,45 %, début le 7 novembre 2015"
+   }
+  },
+  {
+   "id": "L00108",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0010800003795900057900353000060020170903",
+   "note": null,
+   "description": {
+    "en": "€37,959.00 over 353 months at 5.79%, insurance 0.06%, starts 3 September 2017",
+    "fr": "37 959,00 € sur 353 mois à 5,79 %, assurance 0,06 %, début le 3 septembre 2017"
+   }
+  },
+  {
+   "id": "L00109",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0010900012647374011700240000000020270217",
+   "note": null,
+   "description": {
+    "en": "€126,473.74 over 240 months at 1.17%, starts 17 February 2027",
+    "fr": "126 473,74 € sur 240 mois à 1,17 %, début le 17 février 2027"
+   }
+  },
+  {
+   "id": "L00110",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0011000007546100010600300000000020271216",
+   "note": null,
+   "description": {
+    "en": "€75,461.00 over 300 months at 1.06%, starts 16 December 2027",
+    "fr": "75 461,00 € sur 300 mois à 1,06 %, début le 16 décembre 2027"
+   }
+  },
+  {
+   "id": "L00111",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0011100022055845037900088090000020330930",
+   "note": "starts at the end of a month",
+   "description": {
+    "en": "€220,558.45 over 88 months at 3.79%, 9 months interest-only, starts 30 September 2033",
+    "fr": "220 558,45 € sur 88 mois à 3,79 %, 9 mois de différé, début le 30 septembre 2033"
+   }
+  },
+  {
+   "id": "L00112",
+   "category": "dates",
+   "split": "hidden",
+   "record": "L0011200020302732019300360000200020990131",
+   "note": "runs from 2099 to 2129",
+   "description": {
+    "en": "€203,027.32 over 360 months at 1.93%, insurance 0.2%, starts 31 January 2099",
+    "fr": "203 027,32 € sur 360 mois à 1,93 %, assurance 0,2 %, début le 31 janvier 2099"
+   }
+  },
+  {
+   "id": "L00113",
+   "category": "rejected",
+   "split": "hidden",
+   "record": "L0011300001000000035000010100000020270431",
+   "note": "deferral too long and 31 April",
+   "description": {
+    "en": "€10,000.00 over 10 months at 3.5%, 10 months interest-only, starts 31 April 2027",
+    "fr": "10 000,00 € sur 10 mois à 3,5 %, 10 mois de différé, début le 31 avril 2027"
+   }
+  },
+  {
+   "id": "L00114",
+   "category": "dates",
+   "split": "hidden",
+   "record": "L0011400027549442055300013000000020840629",
+   "note": "starts at the end of a month",
+   "description": {
+    "en": "€275,494.42 over 13 months at 5.53%, starts 29 June 2084",
+    "fr": "275 494,42 € sur 13 mois à 5,53 %, début le 29 juin 2084"
+   }
+  },
+  {
+   "id": "L00115",
+   "category": "rejected",
+   "split": "visible",
+   "record": "L0011500001000000035000006070000020270101",
+   "note": "deferral longer than the term",
+   "description": {
+    "en": "€10,000.00 over 6 months at 3.5%, 7 months interest-only, starts 1 January 2027",
+    "fr": "10 000,00 € sur 6 mois à 3,5 %, 7 mois de différé, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00116",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0011600000025360004587018000000020280128",
+   "note": "small amount",
+   "description": {
+    "en": "€253.60 over 18 months at 0.4587%, starts 28 January 2028",
+    "fr": "253,60 € sur 18 mois à 0,4587 %, début le 28 janvier 2028"
+   }
+  },
+  {
+   "id": "L00117",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0011700002644816048100253000000020011231",
+   "note": "starts at the end of a month",
+   "description": {
+    "en": "€26,448.16 over 253 months at 4.81%, starts 31 December 2001",
+    "fr": "26 448,16 € sur 253 mois à 4,81 %, début le 31 décembre 2001"
+   }
+  },
+  {
+   "id": "L00118",
+   "category": "rounding",
+   "split": "hidden",
+   "record": "L0011800000033818187885005000999920180116",
+   "note": "small amount",
+   "description": {
+    "en": "€338.18 over 5 months at 18.7885%, insurance 0.9999%, starts 16 January 2018",
+    "fr": "338,18 € sur 5 mois à 18,7885 %, assurance 0,9999 %, début le 16 janvier 2018"
+   }
+  },
+  {
+   "id": "L00119",
+   "category": "dates",
+   "split": "hidden",
+   "record": "L0011900029451049056900012000000020270228",
+   "note": "starts on 28 February",
+   "description": {
+    "en": "€294,510.49 over 12 months at 5.69%, starts 28 February 2027",
+    "fr": "294 510,49 € sur 12 mois à 5,69 %, début le 28 février 2027"
+   }
+  },
+  {
+   "id": "L00120",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0012000000442500069600032000250020280624",
+   "note": "first interest is exactly half a cent",
+   "description": {
+    "en": "€4,425.00 over 32 months at 6.96%, insurance 0.25%, starts 24 June 2028",
+    "fr": "4 425,00 € sur 32 mois à 6,96 %, assurance 0,25 %, début le 24 juin 2028"
+   }
+  },
+  {
+   "id": "L00121",
+   "category": "rejected",
+   "split": "visible",
+   "record": "L001210000100000003500012000000002027-1-1",
+   "note": "date has dashes",
+   "description": {
+    "en": null,
+    "fr": null
+   }
+  },
+  {
+   "id": "L00122",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0012200005708272054700241000330020171103",
+   "note": null,
+   "description": {
+    "en": "€57,082.72 over 241 months at 5.47%, insurance 0.33%, starts 3 November 2017",
+    "fr": "57 082,72 € sur 241 mois à 5,47 %, assurance 0,33 %, début le 3 novembre 2017"
+   }
+  },
+  {
+   "id": "L00123",
+   "category": "limits",
+   "split": "visible",
+   "record": "L0012300500000000035000001000000020270101",
+   "note": "largest amount, one month",
+   "description": {
+    "en": "€5,000,000.00 over 1 months at 3.5%, starts 1 January 2027",
+    "fr": "5 000 000,00 € sur 1 mois à 3,5 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00124",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0012400041629100010100205000300020201003",
+   "note": null,
+   "description": {
+    "en": "€416,291.00 over 205 months at 1.01%, insurance 0.3%, starts 3 October 2020",
+    "fr": "416 291,00 € sur 205 mois à 1,01 %, assurance 0,3 %, début le 3 octobre 2020"
+   }
+  },
+  {
+   "id": "L00125",
+   "category": "rejected",
+   "split": "visible",
+   "record": "L0012500000000000035000120000000020270101",
+   "note": "amount zero",
+   "description": {
+    "en": "€0.00 over 120 months at 3.5%, starts 1 January 2027",
+    "fr": "0,00 € sur 120 mois à 3,5 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00126",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0012600009364879035900259000220020181009",
+   "note": null,
+   "description": {
+    "en": "€93,648.79 over 259 months at 3.59%, insurance 0.22%, starts 9 October 2018",
+    "fr": "93 648,79 € sur 259 mois à 3,59 %, assurance 0,22 %, début le 9 octobre 2018"
+   }
+  },
+  {
+   "id": "L00127",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0012700006020700039200120000090020230609",
+   "note": null,
+   "description": {
+    "en": "€60,207.00 over 120 months at 3.92%, insurance 0.09%, starts 9 June 2023",
+    "fr": "60 207,00 € sur 120 mois à 3,92 %, assurance 0,09 %, début le 9 juin 2023"
+   }
+  },
+  {
+   "id": "L00128",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0012800003350800025000084000000020210408",
+   "note": null,
+   "description": {
+    "en": "€33,508.00 over 84 months at 2.5%, starts 8 April 2021",
+    "fr": "33 508,00 € sur 84 mois à 2,5 %, début le 8 avril 2021"
+   }
+  },
+  {
+   "id": "L00129",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0012900001652100038300135000050020290822",
+   "note": null,
+   "description": {
+    "en": "€16,521.00 over 135 months at 3.83%, insurance 0.05%, starts 22 August 2029",
+    "fr": "16 521,00 € sur 135 mois à 3,83 %, assurance 0,05 %, début le 22 août 2029"
+   }
+  },
+  {
+   "id": "L00130",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0013000002515600066067180000070020151110",
+   "note": null,
+   "description": {
+    "en": "€25,156.00 over 180 months at 6.6067%, insurance 0.07%, starts 10 November 2015",
+    "fr": "25 156,00 € sur 180 mois à 6,6067 %, assurance 0,07 %, début le 10 novembre 2015"
+   }
+  },
+  {
+   "id": "L00131",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0013100036456179067707354000140020190303",
+   "note": null,
+   "description": {
+    "en": "€364,561.79 over 354 months at 6.7707%, insurance 0.14%, starts 3 March 2019",
+    "fr": "364 561,79 € sur 354 mois à 6,7707 %, assurance 0,14 %, début le 3 mars 2019"
+   }
+  },
+  {
+   "id": "L00132",
+   "category": "rejected",
+   "split": "visible",
+   "record": "L0013200001000000035000361000000020270101",
+   "note": "term 361",
+   "description": {
+    "en": "€10,000.00 over 361 months at 3.5%, starts 1 January 2027",
+    "fr": "10 000,00 € sur 361 mois à 3,5 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00133",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0013300001887300066800300110140020271104",
+   "note": null,
+   "description": {
+    "en": "€18,873.00 over 300 months at 6.68%, 11 months interest-only, insurance 0.14%, starts 4 November 2027",
+    "fr": "18 873,00 € sur 300 mois à 6,68 %, 11 mois de différé, assurance 0,14 %, début le 4 novembre 2027"
+   }
+  },
+  {
+   "id": "L00134",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0013400025226907047300360000210020160918",
+   "note": null,
+   "description": {
+    "en": "€252,269.07 over 360 months at 4.73%, insurance 0.21%, starts 18 September 2016",
+    "fr": "252 269,07 € sur 360 mois à 4,73 %, assurance 0,21 %, début le 18 septembre 2016"
+   }
+  },
+  {
+   "id": "L00135",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0013500006157400045600240000050020150320",
+   "note": null,
+   "description": {
+    "en": "€61,574.00 over 240 months at 4.56%, insurance 0.05%, starts 20 March 2015",
+    "fr": "61 574,00 € sur 240 mois à 4,56 %, assurance 0,05 %, début le 20 mars 2015"
+   }
+  },
+  {
+   "id": "L00136",
+   "category": "dates",
+   "split": "hidden",
+   "record": "L0013600025241239011100318250000020101031",
+   "note": "starts at the end of a month",
+   "description": {
+    "en": "€252,412.39 over 318 months at 1.11%, 25 months interest-only, starts 31 October 2010",
+    "fr": "252 412,39 € sur 318 mois à 1,11 %, 25 mois de différé, début le 31 octobre 2010"
+   }
+  },
+  {
+   "id": "L00137",
+   "category": "deferral",
+   "split": "hidden",
+   "record": "L0013700034670224038000060130300020161016",
+   "note": null,
+   "description": {
+    "en": "€346,702.24 over 60 months at 3.8%, 13 months interest-only, insurance 0.3%, starts 16 October 2016",
+    "fr": "346 702,24 € sur 60 mois à 3,8 %, 13 mois de différé, assurance 0,3 %, début le 16 octobre 2016"
+   }
+  },
+  {
+   "id": "L00138",
+   "category": "rejected",
+   "split": "visible",
+   "record": "L00138ABCDEFGHIJK035000120000000020270101",
+   "note": "amount contains letters",
+   "description": {
+    "en": null,
+    "fr": null
+   }
+  },
+  {
+   "id": "L00139",
+   "category": "limits",
+   "split": "hidden",
+   "record": "L0013900000010001123456002010123420270101",
+   "note": "just above the smallest amount",
+   "description": {
+    "en": "€100.01 over 2 months at 12.3456%, 1 months interest-only, insurance 0.1234%, starts 1 January 2027",
+    "fr": "100,01 € sur 2 mois à 12,3456 %, 1 mois de différé, assurance 0,1234 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00140",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0014000001047200027700360000110020210209",
+   "note": null,
+   "description": {
+    "en": "€10,472.00 over 360 months at 2.77%, insurance 0.11%, starts 9 February 2021",
+    "fr": "10 472,00 € sur 360 mois à 2,77 %, assurance 0,11 %, début le 9 février 2021"
+   }
+  },
+  {
+   "id": "L00141",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0014100000015625086400029000100020260116",
+   "note": "first interest is exactly half a cent",
+   "description": {
+    "en": "€156.25 over 29 months at 8.64%, insurance 0.1%, starts 16 January 2026",
+    "fr": "156,25 € sur 29 mois à 8,64 %, assurance 0,1 %, début le 16 janvier 2026"
+   }
+  },
+  {
+   "id": "L00142",
+   "category": "zero_rate",
+   "split": "visible",
+   "record": "L0014200048621286001201120000000020210424",
+   "note": "tiny rate 0.1201%",
+   "description": {
+    "en": "€486,212.86 over 120 months at 0.1201%, starts 24 April 2021",
+    "fr": "486 212,86 € sur 120 mois à 0,1201 %, début le 24 avril 2021"
+   }
+  },
+  {
+   "id": "L00143",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0014300001434674135526021000150020301222",
+   "note": "payment is within 0.02 cent of a half cent",
+   "description": {
+    "en": "€14,346.74 over 21 months at 13.5526%, insurance 0.15%, starts 22 December 2030",
+    "fr": "14 346,74 € sur 21 mois à 13,5526 %, assurance 0,15 %, début le 22 décembre 2030"
+   }
+  },
+  {
+   "id": "L00144",
+   "category": "limits",
+   "split": "visible",
+   "record": "L0014400000010000050000001000000020270101",
+   "note": "smallest amount, one month",
+   "description": {
+    "en": "€100.00 over 1 months at 5%, starts 1 January 2027",
+    "fr": "100,00 € sur 1 mois à 5 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00145",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0014500009770885018000183130200019870530",
+   "note": "starts at the end of a month",
+   "description": {
+    "en": "€97,708.85 over 183 months at 1.8%, 13 months interest-only, insurance 0.2%, starts 30 May 1987",
+    "fr": "97 708,85 € sur 183 mois à 1,8 %, 13 mois de différé, assurance 0,2 %, début le 30 mai 1987"
+   }
+  },
+  {
+   "id": "L00146",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0014600007703300043315060000130020180426",
+   "note": null,
+   "description": {
+    "en": "€77,033.00 over 60 months at 4.3315%, insurance 0.13%, starts 26 April 2018",
+    "fr": "77 033,00 € sur 60 mois à 4,3315 %, assurance 0,13 %, début le 26 avril 2018"
+   }
+  },
+  {
+   "id": "L00147",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0014700001452294048684061000150020170722",
+   "note": "payment is within 0.02 cent of a half cent",
+   "description": {
+    "en": "€14,522.94 over 61 months at 4.8684%, insurance 0.15%, starts 22 July 2017",
+    "fr": "14 522,94 € sur 61 mois à 4,8684 %, assurance 0,15 %, début le 22 juillet 2017"
+   }
+  },
+  {
+   "id": "L00148",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0014800000018840058300049005000020261115",
+   "note": "insurance is exactly half a cent",
+   "description": {
+    "en": "€188.40 over 49 months at 5.83%, insurance 5%, starts 15 November 2026",
+    "fr": "188,40 € sur 49 mois à 5,83 %, assurance 5 %, début le 15 novembre 2026"
+   }
+  },
+  {
+   "id": "L00149",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0014900000796155028262053000150020171108",
+   "note": "payment is within 0.02 cent of a half cent",
+   "description": {
+    "en": "€7,961.55 over 53 months at 2.8262%, insurance 0.15%, starts 8 November 2017",
+    "fr": "7 961,55 € sur 53 mois à 2,8262 %, assurance 0,15 %, début le 8 novembre 2017"
+   }
+  },
+  {
+   "id": "L00150",
+   "category": "deferral",
+   "split": "hidden",
+   "record": "L0015000023950399046400060260300020150406",
+   "note": null,
+   "description": {
+    "en": "€239,503.99 over 60 months at 4.64%, 26 months interest-only, insurance 0.3%, starts 6 April 2015",
+    "fr": "239 503,99 € sur 60 mois à 4,64 %, 26 mois de différé, assurance 0,3 %, début le 6 avril 2015"
+   }
+  },
+  {
+   "id": "L00151",
+   "category": "rejected",
+   "split": "hidden",
+   "record": "L0015100001000000035000999990000020270101",
+   "note": "term 999",
+   "description": {
+    "en": "€10,000.00 over 999 months at 3.5%, 99 months interest-only, starts 1 January 2027",
+    "fr": "10 000,00 € sur 999 mois à 3,5 %, 99 mois de différé, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00152",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0015200000375000088300041000180820160620",
+   "note": "insurance is exactly half a cent",
+   "description": {
+    "en": "€3,750.00 over 41 months at 8.83%, insurance 0.1808%, starts 20 June 2016",
+    "fr": "3 750,00 € sur 41 mois à 8,83 %, assurance 0,1808 %, début le 20 juin 2016"
+   }
+  },
+  {
+   "id": "L00153",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0015300002373700037100240050120020180106",
+   "note": null,
+   "description": {
+    "en": "€23,737.00 over 240 months at 3.71%, 5 months interest-only, insurance 0.12%, starts 6 January 2018",
+    "fr": "23 737,00 € sur 240 mois à 3,71 %, 5 mois de différé, assurance 0,12 %, début le 6 janvier 2018"
+   }
+  },
+  {
+   "id": "L00154",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0015400011799611051800003000000020280129",
+   "note": "starts on the 29th in a leap year",
+   "description": {
+    "en": "€117,996.11 over 3 months at 5.18%, starts 29 January 2028",
+    "fr": "117 996,11 € sur 3 mois à 5,18 %, début le 29 janvier 2028"
+   }
+  },
+  {
+   "id": "L00155",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0015500026484300022502240000000020161227",
+   "note": null,
+   "description": {
+    "en": "€264,843.00 over 240 months at 2.2502%, starts 27 December 2016",
+    "fr": "264 843,00 € sur 240 mois à 2,2502 %, début le 27 décembre 2016"
+   }
+  },
+  {
+   "id": "L00156",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0015600002515600065523180000240020290803",
+   "note": null,
+   "description": {
+    "en": "€25,156.00 over 180 months at 6.5523%, insurance 0.24%, starts 3 August 2029",
+    "fr": "25 156,00 € sur 180 mois à 6,5523 %, assurance 0,24 %, début le 3 août 2029"
+   }
+  },
+  {
+   "id": "L00157",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0015700004215303015582240120000020170718",
+   "note": null,
+   "description": {
+    "en": "€42,153.03 over 240 months at 1.5582%, 12 months interest-only, starts 18 July 2017",
+    "fr": "42 153,03 € sur 240 mois à 1,5582 %, 12 mois de différé, début le 18 juillet 2017"
+   }
+  },
+  {
+   "id": "L00158",
+   "category": "rejected",
+   "split": "visible",
+   "record": "L0015800001000000035000120000000019491231",
+   "note": "year 1949",
+   "description": {
+    "en": "€10,000.00 over 120 months at 3.5%, starts 31 December 1949",
+    "fr": "10 000,00 € sur 120 mois à 3,5 %, début le 31 décembre 1949"
+   }
+  },
+  {
+   "id": "L00159",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0015900006385500060400300000000020300407",
+   "note": null,
+   "description": {
+    "en": "€63,855.00 over 300 months at 6.04%, starts 7 April 2030",
+    "fr": "63 855,00 € sur 300 mois à 6,04 %, début le 7 avril 2030"
+   }
+  },
+  {
+   "id": "L00160",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0016000004013700074020084000180020200519",
+   "note": null,
+   "description": {
+    "en": "€40,137.00 over 84 months at 7.402%, insurance 0.18%, starts 19 May 2020",
+    "fr": "40 137,00 € sur 84 mois à 7,402 %, assurance 0,18 %, début le 19 mai 2020"
+   }
+  },
+  {
+   "id": "L00161",
+   "category": "limits",
+   "split": "visible",
+   "record": "L0016100000100000060000360000000020991231",
+   "note": "latest start date",
+   "description": {
+    "en": "€1,000.00 over 360 months at 6%, starts 31 December 2099",
+    "fr": "1 000,00 € sur 360 mois à 6 %, début le 31 décembre 2099"
+   }
+  },
+  {
+   "id": "L00162",
+   "category": "limits",
+   "split": "visible",
+   "record": "L0016200500000000000000360995000020270101",
+   "note": "largest amount, zero rate, longest deferral",
+   "description": {
+    "en": "€5,000,000.00 over 360 months at 0%, 99 months interest-only, insurance 5%, starts 1 January 2027",
+    "fr": "5 000 000,00 € sur 360 mois à 0 %, 99 mois de différé, assurance 5 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00163",
+   "category": "rejected",
+   "split": "hidden",
+   "record": "L0016300000009999035000120000000020270101",
+   "note": "amount 99.99",
+   "description": {
+    "en": "€99.99 over 120 months at 3.5%, starts 1 January 2027",
+    "fr": "99,99 € sur 120 mois à 3,5 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00164",
+   "category": "zero_rate",
+   "split": "hidden",
+   "record": "L0016400018751226000600093000000020220311",
+   "note": "tiny rate 0.06%",
+   "description": {
+    "en": "€187,512.26 over 93 months at 0.06%, starts 11 March 2022",
+    "fr": "187 512,26 € sur 93 mois à 0,06 %, début le 11 mars 2022"
+   }
+  },
+  {
+   "id": "L00165",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0016500003268900013800180000150020230923",
+   "note": null,
+   "description": {
+    "en": "€32,689.00 over 180 months at 1.38%, insurance 0.15%, starts 23 September 2023",
+    "fr": "32 689,00 € sur 180 mois à 1,38 %, assurance 0,15 %, début le 23 septembre 2023"
+   }
+  },
+  {
+   "id": "L00166",
+   "category": "rounding",
+   "split": "hidden",
+   "record": "L0016600000035000015600045000000020270304",
+   "note": "first interest is exactly half a cent",
+   "description": {
+    "en": "€350.00 over 45 months at 1.56%, starts 4 March 2027",
+    "fr": "350,00 € sur 45 mois à 1,56 %, début le 4 mars 2027"
+   }
+  },
+  {
+   "id": "L00167",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0016700002691700020300240000170020180918",
+   "note": null,
+   "description": {
+    "en": "€26,917.00 over 240 months at 2.03%, insurance 0.17%, starts 18 September 2018",
+    "fr": "26 917,00 € sur 240 mois à 2,03 %, assurance 0,17 %, début le 18 septembre 2018"
+   }
+  },
+  {
+   "id": "L00168",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0016800013721593032200006000000020311031",
+   "note": "31st, every second month is short",
+   "description": {
+    "en": "€137,215.93 over 6 months at 3.22%, starts 31 October 2031",
+    "fr": "137 215,93 € sur 6 mois à 3,22 %, début le 31 octobre 2031"
+   }
+  },
+  {
+   "id": "L00169",
+   "category": "zero_rate",
+   "split": "visible",
+   "record": "L0016900057587896009999240000200020201123",
+   "note": "tiny rate 0.9999%",
+   "description": {
+    "en": "€575,878.96 over 240 months at 0.9999%, insurance 0.2%, starts 23 November 2020",
+    "fr": "575 878,96 € sur 240 mois à 0,9999 %, assurance 0,2 %, début le 23 novembre 2020"
+   }
+  },
+  {
+   "id": "L00170",
+   "category": "limits",
+   "split": "hidden",
+   "record": "L0017000100000000075000001000000020270101",
+   "note": "1 month",
+   "description": {
+    "en": "€1,000,000.00 over 1 months at 7.5%, starts 1 January 2027",
+    "fr": "1 000 000,00 € sur 1 mois à 7,5 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00171",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0017100001540579051000180000000020210624",
+   "note": null,
+   "description": {
+    "en": "€15,405.79 over 180 months at 5.1%, starts 24 June 2021",
+    "fr": "15 405,79 € sur 180 mois à 5,1 %, début le 24 juin 2021"
+   }
+  },
+  {
+   "id": "L00172",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0017200003963300044600180000000020270601",
+   "note": null,
+   "description": {
+    "en": "€39,633.00 over 180 months at 4.46%, starts 1 June 2027",
+    "fr": "39 633,00 € sur 180 mois à 4,46 %, début le 1 juin 2027"
+   }
+  },
+  {
+   "id": "L00173",
+   "category": "limits",
+   "split": "visible",
+   "record": "L0017300499999999199999359984999920270101",
+   "note": "just inside every limit",
+   "description": {
+    "en": "€4,999,999.99 over 359 months at 19.9999%, 98 months interest-only, insurance 4.9999%, starts 1 January 2027",
+    "fr": "4 999 999,99 € sur 359 mois à 19,9999 %, 98 mois de différé, assurance 4,9999 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00174",
+   "category": "deferral",
+   "split": "hidden",
+   "record": "L0017400017033637034200238080450020271208",
+   "note": null,
+   "description": {
+    "en": "€170,336.37 over 238 months at 3.42%, 8 months interest-only, insurance 0.45%, starts 8 December 2027",
+    "fr": "170 336,37 € sur 238 mois à 3,42 %, 8 mois de différé, assurance 0,45 %, début le 8 décembre 2027"
+   }
+  },
+  {
+   "id": "L00175",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0017500012333087065751360000150020300911",
+   "note": null,
+   "description": {
+    "en": "€123,330.87 over 360 months at 6.5751%, insurance 0.15%, starts 11 September 2030",
+    "fr": "123 330,87 € sur 360 mois à 6,5751 %, assurance 0,15 %, début le 11 septembre 2030"
+   }
+  },
+  {
+   "id": "L00176",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0017600009294302037500003000000019991231",
+   "note": "crosses into 2000",
+   "description": {
+    "en": "€92,943.02 over 3 months at 3.75%, starts 31 December 1999",
+    "fr": "92 943,02 € sur 3 mois à 3,75 %, début le 31 décembre 1999"
+   }
+  },
+  {
+   "id": "L00177",
+   "category": "zero_rate",
+   "split": "visible",
+   "record": "L0017700008246027000011301000000020190617",
+   "note": "tiny rate 0.0011%",
+   "description": {
+    "en": "€82,460.27 over 301 months at 0.0011%, starts 17 June 2019",
+    "fr": "82 460,27 € sur 301 mois à 0,0011 %, début le 17 juin 2019"
+   }
+  },
+  {
+   "id": "L00178",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0017800000389902063177058000000020251226",
+   "note": "payment is within 0.02 cent of a half cent",
+   "description": {
+    "en": "€3,899.02 over 58 months at 6.3177%, starts 26 December 2025",
+    "fr": "3 899,02 € sur 58 mois à 6,3177 %, début le 26 décembre 2025"
+   }
+  },
+  {
+   "id": "L00179",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0017900000869180094291057000000020251214",
+   "note": "payment is within 0.02 cent of a half cent",
+   "description": {
+    "en": "€8,691.80 over 57 months at 9.4291%, starts 14 December 2025",
+    "fr": "8 691,80 € sur 57 mois à 9,4291 %, début le 14 décembre 2025"
+   }
+  },
+  {
+   "id": "L00180",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0018000024069869045400002000000020271215",
+   "note": "year change on the first instalment",
+   "description": {
+    "en": "€240,698.69 over 2 months at 4.54%, starts 15 December 2027",
+    "fr": "240 698,69 € sur 2 mois à 4,54 %, début le 15 décembre 2027"
+   }
+  },
+  {
+   "id": "L00181",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0018100006606900022609300000330020290407",
+   "note": null,
+   "description": {
+    "en": "€66,069.00 over 300 months at 2.2609%, insurance 0.33%, starts 7 April 2029",
+    "fr": "66 069,00 € sur 300 mois à 2,2609 %, assurance 0,33 %, début le 7 avril 2029"
+   }
+  },
+  {
+   "id": "L00182",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0018200019164569014400180890150020260903",
+   "note": null,
+   "description": {
+    "en": "€191,645.69 over 180 months at 1.44%, 89 months interest-only, insurance 0.15%, starts 3 September 2026",
+    "fr": "191 645,69 € sur 180 mois à 1,44 %, 89 mois de différé, assurance 0,15 %, début le 3 septembre 2026"
+   }
+  },
+  {
+   "id": "L00183",
+   "category": "limits",
+   "split": "hidden",
+   "record": "L0018300000100000060000360000000019500101",
+   "note": "earliest start date",
+   "description": {
+    "en": "€1,000.00 over 360 months at 6%, starts 1 January 1950",
+    "fr": "1 000,00 € sur 360 mois à 6 %, début le 1 janvier 1950"
+   }
+  },
+  {
+   "id": "L00184",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0018400002621800030442273000270020250426",
+   "note": null,
+   "description": {
+    "en": "€26,218.00 over 273 months at 3.0442%, insurance 0.27%, starts 26 April 2025",
+    "fr": "26 218,00 € sur 273 mois à 3,0442 %, assurance 0,27 %, début le 26 avril 2025"
+   }
+  },
+  {
+   "id": "L00185",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0018500045148000030300300000330020270616",
+   "note": null,
+   "description": {
+    "en": "€451,480.00 over 300 months at 3.03%, insurance 0.33%, starts 16 June 2027",
+    "fr": "451 480,00 € sur 300 mois à 3,03 %, assurance 0,33 %, début le 16 juin 2027"
+   }
+  },
+  {
+   "id": "L00186",
+   "category": "zero_rate",
+   "split": "visible",
+   "record": "L0018600013243653000002360000000020171014",
+   "note": "tiny rate 0.0002%",
+   "description": {
+    "en": "€132,436.53 over 360 months at 0.0002%, starts 14 October 2017",
+    "fr": "132 436,53 € sur 360 mois à 0,0002 %, début le 14 octobre 2017"
+   }
+  },
+  {
+   "id": "L00187",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0018700005916000047200300000190020270127",
+   "note": null,
+   "description": {
+    "en": "€59,160.00 over 300 months at 4.72%, insurance 0.19%, starts 27 January 2027",
+    "fr": "59 160,00 € sur 300 mois à 4,72 %, assurance 0,19 %, début le 27 janvier 2027"
+   }
+  },
+  {
+   "id": "L00188",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0018800001644500021300301000350020181207",
+   "note": null,
+   "description": {
+    "en": "€16,445.00 over 301 months at 2.13%, insurance 0.35%, starts 7 December 2018",
+    "fr": "16 445,00 € sur 301 mois à 2,13 %, assurance 0,35 %, début le 7 décembre 2018"
+   }
+  },
+  {
+   "id": "L00189",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0018900002516000059800084000060020230318",
+   "note": null,
+   "description": {
+    "en": "€25,160.00 over 84 months at 5.98%, insurance 0.06%, starts 18 March 2023",
+    "fr": "25 160,00 € sur 84 mois à 5,98 %, assurance 0,06 %, début le 18 mars 2023"
+   }
+  },
+  {
+   "id": "L00190",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0019000025280423030000240000000020271011",
+   "note": null,
+   "description": {
+    "en": "€252,804.23 over 240 months at 3%, starts 11 October 2027",
+    "fr": "252 804,23 € sur 240 mois à 3 %, début le 11 octobre 2027"
+   }
+  },
+  {
+   "id": "L00191",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0019100000017205148777010000999920170928",
+   "note": "small amount",
+   "description": {
+    "en": "€172.05 over 10 months at 14.8777%, insurance 0.9999%, starts 28 September 2017",
+    "fr": "172,05 € sur 10 mois à 14,8777 %, assurance 0,9999 %, début le 28 septembre 2017"
+   }
+  },
+  {
+   "id": "L00192",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0019200032457150026931084000260020221224",
+   "note": null,
+   "description": {
+    "en": "€324,571.50 over 84 months at 2.6931%, insurance 0.26%, starts 24 December 2022",
+    "fr": "324 571,50 € sur 84 mois à 2,6931 %, assurance 0,26 %, début le 24 décembre 2022"
+   }
+  },
+  {
+   "id": "L00193",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0019300001862900055200281000170020270405",
+   "note": null,
+   "description": {
+    "en": "€18,629.00 over 281 months at 5.52%, insurance 0.17%, starts 5 April 2027",
+    "fr": "18 629,00 € sur 281 mois à 5,52 %, assurance 0,17 %, début le 5 avril 2027"
+   }
+  },
+  {
+   "id": "L00194",
+   "category": "limits",
+   "split": "visible",
+   "record": "L0019400500000000000000001000000020270101",
+   "note": "largest amount, zero rate, one month",
+   "description": {
+    "en": "€5,000,000.00 over 1 months at 0%, starts 1 January 2027",
+    "fr": "5 000 000,00 € sur 1 mois à 0 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00195",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0019500052457100042750240000200020210905",
+   "note": null,
+   "description": {
+    "en": "€524,571.00 over 240 months at 4.275%, insurance 0.2%, starts 5 September 2021",
+    "fr": "524 571,00 € sur 240 mois à 4,275 %, assurance 0,2 %, début le 5 septembre 2021"
+   }
+  },
+  {
+   "id": "L00196",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0019600028420462049500312000000020780729",
+   "note": "starts at the end of a month",
+   "description": {
+    "en": "€284,204.62 over 312 months at 4.95%, starts 29 July 2078",
+    "fr": "284 204,62 € sur 312 mois à 4,95 %, début le 29 juillet 2078"
+   }
+  },
+  {
+   "id": "L00197",
+   "category": "rejected",
+   "split": "hidden",
+   "record": "L0019700001000000999999120000000020270101",
+   "note": "rate 99.9999%",
+   "description": {
+    "en": "€10,000.00 over 120 months at 99.9999%, starts 1 January 2027",
+    "fr": "10 000,00 € sur 120 mois à 99,9999 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00198",
+   "category": "dates",
+   "split": "hidden",
+   "record": "L0019800014584143015700012000200019500101",
+   "note": "earliest accepted year",
+   "description": {
+    "en": "€145,841.43 over 12 months at 1.57%, insurance 0.2%, starts 1 January 1950",
+    "fr": "145 841,43 € sur 12 mois à 1,57 %, assurance 0,2 %, début le 1 janvier 1950"
+   }
+  },
+  {
+   "id": "L00199",
+   "category": "dates",
+   "split": "hidden",
+   "record": "L0019900010583996020300120000200020950331",
+   "note": "crosses 2096 (leap) and 2100 (not leap)",
+   "description": {
+    "en": "€105,839.96 over 120 months at 2.03%, insurance 0.2%, starts 31 March 2095",
+    "fr": "105 839,96 € sur 120 mois à 2,03 %, assurance 0,2 %, début le 31 mars 2095"
+   }
+  },
+  {
+   "id": "L00200",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0020000001195900036694146000170020221205",
+   "note": null,
+   "description": {
+    "en": "€11,959.00 over 146 months at 3.6694%, insurance 0.17%, starts 5 December 2022",
+    "fr": "11 959,00 € sur 146 mois à 3,6694 %, assurance 0,17 %, début le 5 décembre 2022"
+   }
+  },
+  {
+   "id": "L00201",
+   "category": "zero_rate",
+   "split": "hidden",
+   "record": "L0020100003000000000000024060250020270101",
+   "note": "zero rate with deferral",
+   "description": {
+    "en": "€30,000.00 over 24 months at 0%, 6 months interest-only, insurance 0.25%, starts 1 January 2027",
+    "fr": "30 000,00 € sur 24 mois à 0 %, 6 mois de différé, assurance 0,25 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00202",
+   "category": "zero_rate",
+   "split": "visible",
+   "record": "L0020200086825016000100060000000020260216",
+   "note": "tiny rate 0.01%",
+   "description": {
+    "en": "€868,250.16 over 60 months at 0.01%, starts 16 February 2026",
+    "fr": "868 250,16 € sur 60 mois à 0,01 %, début le 16 février 2026"
+   }
+  },
+  {
+   "id": "L00203",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0020300001915649052500006000200020991129",
+   "note": "29th, February 2100 has 28 days",
+   "description": {
+    "en": "€19,156.49 over 6 months at 5.25%, insurance 0.2%, starts 29 November 2099",
+    "fr": "19 156,49 € sur 6 mois à 5,25 %, assurance 0,2 %, début le 29 novembre 2099"
+   }
+  },
+  {
+   "id": "L00204",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0020400061722918074400060180450020230110",
+   "note": null,
+   "description": {
+    "en": "€617,229.18 over 60 months at 7.44%, 18 months interest-only, insurance 0.45%, starts 10 January 2023",
+    "fr": "617 229,18 € sur 60 mois à 7,44 %, 18 mois de différé, assurance 0,45 %, début le 10 janvier 2023"
+   }
+  },
+  {
+   "id": "L00205",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0020500021288000053000084000000020220620",
+   "note": null,
+   "description": {
+    "en": "€212,880.00 over 84 months at 5.3%, starts 20 June 2022",
+    "fr": "212 880,00 € sur 84 mois à 5,3 %, début le 20 juin 2022"
+   }
+  },
+  {
+   "id": "L00206",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0020600023190000019800186000250020170812",
+   "note": null,
+   "description": {
+    "en": "€231,900.00 over 186 months at 1.98%, insurance 0.25%, starts 12 August 2017",
+    "fr": "231 900,00 € sur 186 mois à 1,98 %, assurance 0,25 %, début le 12 août 2017"
+   }
+  },
+  {
+   "id": "L00207",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0020700047585400050100060000160020150828",
+   "note": null,
+   "description": {
+    "en": "€475,854.00 over 60 months at 5.01%, insurance 0.16%, starts 28 August 2015",
+    "fr": "475 854,00 € sur 60 mois à 5,01 %, assurance 0,16 %, début le 28 août 2015"
+   }
+  },
+  {
+   "id": "L00208",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0020800016404200023511300000060020161105",
+   "note": null,
+   "description": {
+    "en": "€164,042.00 over 300 months at 2.3511%, insurance 0.06%, starts 5 November 2016",
+    "fr": "164 042,00 € sur 300 mois à 2,3511 %, assurance 0,06 %, début le 5 novembre 2016"
+   }
+  },
+  {
+   "id": "L00209",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0020900051166976008900148070090020170926",
+   "note": null,
+   "description": {
+    "en": "€511,669.76 over 148 months at 0.89%, 7 months interest-only, insurance 0.09%, starts 26 September 2017",
+    "fr": "511 669,76 € sur 148 mois à 0,89 %, 7 mois de différé, assurance 0,09 %, début le 26 septembre 2017"
+   }
+  },
+  {
+   "id": "L00210",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0021000018218200044600060010000020251204",
+   "note": null,
+   "description": {
+    "en": "€182,182.00 over 60 months at 4.46%, 1 months interest-only, starts 4 December 2025",
+    "fr": "182 182,00 € sur 60 mois à 4,46 %, 1 mois de différé, début le 4 décembre 2025"
+   }
+  },
+  {
+   "id": "L00211",
+   "category": "zero_rate",
+   "split": "visible",
+   "record": "L0021100007650071001200012000200020260902",
+   "note": "tiny rate 0.12%",
+   "description": {
+    "en": "€76,500.71 over 12 months at 0.12%, insurance 0.2%, starts 2 September 2026",
+    "fr": "76 500,71 € sur 12 mois à 0,12 %, assurance 0,2 %, début le 2 septembre 2026"
+   }
+  },
+  {
+   "id": "L00212",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0021200002561300034400120000290020260804",
+   "note": null,
+   "description": {
+    "en": "€25,613.00 over 120 months at 3.44%, insurance 0.29%, starts 4 August 2026",
+    "fr": "25 613,00 € sur 120 mois à 3,44 %, assurance 0,29 %, début le 4 août 2026"
+   }
+  },
+  {
+   "id": "L00213",
+   "category": "rounding",
+   "split": "hidden",
+   "record": "L0021300000192500045600046000100020210302",
+   "note": "first interest is exactly half a cent",
+   "description": {
+    "en": "€1,925.00 over 46 months at 4.56%, insurance 0.1%, starts 2 March 2021",
+    "fr": "1 925,00 € sur 46 mois à 4,56 %, assurance 0,1 %, début le 2 mars 2021"
+   }
+  },
+  {
+   "id": "L00214",
+   "category": "rounding",
+   "split": "hidden",
+   "record": "L0021400000095000097200035000100020231121",
+   "note": "first interest is exactly half a cent",
+   "description": {
+    "en": "€950.00 over 35 months at 9.72%, insurance 0.1%, starts 21 November 2023",
+    "fr": "950,00 € sur 35 mois à 9,72 %, assurance 0,1 %, début le 21 novembre 2023"
+   }
+  },
+  {
+   "id": "L00215",
+   "category": "zero_rate",
+   "split": "visible",
+   "record": "L0021500007777777000000036000000020270101",
+   "note": "zero rate, repeating digits",
+   "description": {
+    "en": "€77,777.77 over 36 months at 0%, starts 1 January 2027",
+    "fr": "77 777,77 € sur 36 mois à 0 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00216",
+   "category": "limits",
+   "split": "visible",
+   "record": "L0021600000010000000001001000000020270101",
+   "note": "smallest amount, smallest rate",
+   "description": {
+    "en": "€100.00 over 1 months at 0.0001%, starts 1 January 2027",
+    "fr": "100,00 € sur 1 mois à 0,0001 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00217",
+   "category": "limits",
+   "split": "hidden",
+   "record": "L0021700000010000200000360005000020270101",
+   "note": "smallest amount, highest rates",
+   "description": {
+    "en": "€100.00 over 360 months at 20%, insurance 5%, starts 1 January 2027",
+    "fr": "100,00 € sur 360 mois à 20 %, assurance 5 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00218",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0021800028461624016200060040300020210516",
+   "note": null,
+   "description": {
+    "en": "€284,616.24 over 60 months at 1.62%, 4 months interest-only, insurance 0.3%, starts 16 May 2021",
+    "fr": "284 616,24 € sur 60 mois à 1,62 %, 4 mois de différé, assurance 0,3 %, début le 16 mai 2021"
+   }
+  },
+  {
+   "id": "L00219",
+   "category": "zero_rate",
+   "split": "hidden",
+   "record": "L0021900061485354000101360000000020170112",
+   "note": "tiny rate 0.0101%",
+   "description": {
+    "en": "€614,853.54 over 360 months at 0.0101%, starts 12 January 2017",
+    "fr": "614 853,54 € sur 360 mois à 0,0101 %, début le 12 janvier 2017"
+   }
+  },
+  {
+   "id": "L00220",
+   "category": "zero_rate",
+   "split": "visible",
+   "record": "L0022000010477976000150193000000020250304",
+   "note": "tiny rate 0.015%",
+   "description": {
+    "en": "€104,779.76 over 193 months at 0.015%, starts 4 March 2025",
+    "fr": "104 779,76 € sur 193 mois à 0,015 %, début le 4 mars 2025"
+   }
+  },
+  {
+   "id": "L00221",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0022100003100900038600084000130020280516",
+   "note": null,
+   "description": {
+    "en": "€31,009.00 over 84 months at 3.86%, insurance 0.13%, starts 16 May 2028",
+    "fr": "31 009,00 € sur 84 mois à 3,86 %, assurance 0,13 %, début le 16 mai 2028"
+   }
+  },
+  {
+   "id": "L00222",
+   "category": "dates",
+   "split": "hidden",
+   "record": "L0022200021549523050800024000000020260831",
+   "note": "31st with many short months",
+   "description": {
+    "en": "€215,495.23 over 24 months at 5.08%, starts 31 August 2026",
+    "fr": "215 495,23 € sur 24 mois à 5,08 %, début le 31 août 2026"
+   }
+  },
+  {
+   "id": "L00223",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0022300058583334084000120580300020240824",
+   "note": null,
+   "description": {
+    "en": "€585,833.34 over 120 months at 8.4%, 58 months interest-only, insurance 0.3%, starts 24 August 2024",
+    "fr": "585 833,34 € sur 120 mois à 8,4 %, 58 mois de différé, assurance 0,3 %, début le 24 août 2024"
+   }
+  },
+  {
+   "id": "L00224",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0022400019126573040800024000000020240229",
+   "note": "starts on 29 February",
+   "description": {
+    "en": "€191,265.73 over 24 months at 4.08%, starts 29 February 2024",
+    "fr": "191 265,73 € sur 24 mois à 4,08 %, début le 29 février 2024"
+   }
+  },
+  {
+   "id": "L00225",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0022500034217000028600360000120020231012",
+   "note": null,
+   "description": {
+    "en": "€342,170.00 over 360 months at 2.86%, insurance 0.12%, starts 12 October 2023",
+    "fr": "342 170,00 € sur 360 mois à 2,86 %, assurance 0,12 %, début le 12 octobre 2023"
+   }
+  },
+  {
+   "id": "L00226",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0022600002447000039600061030000020210228",
+   "note": null,
+   "description": {
+    "en": "€24,470.00 over 61 months at 3.96%, 3 months interest-only, starts 28 February 2021",
+    "fr": "24 470,00 € sur 61 mois à 3,96 %, 3 mois de différé, début le 28 février 2021"
+   }
+  },
+  {
+   "id": "L00227",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0022700023001474071600228000220020250718",
+   "note": null,
+   "description": {
+    "en": "€230,014.74 over 228 months at 7.16%, insurance 0.22%, starts 18 July 2025",
+    "fr": "230 014,74 € sur 228 mois à 7,16 %, assurance 0,22 %, début le 18 juillet 2025"
+   }
+  },
+  {
+   "id": "L00228",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0022800020921600016700300000320020210126",
+   "note": null,
+   "description": {
+    "en": "€209,216.00 over 300 months at 1.67%, insurance 0.32%, starts 26 January 2021",
+    "fr": "209 216,00 € sur 300 mois à 1,67 %, assurance 0,32 %, début le 26 janvier 2021"
+   }
+  },
+  {
+   "id": "L00229",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0022900005538051027651120000400020210716",
+   "note": null,
+   "description": {
+    "en": "€55,380.51 over 120 months at 2.7651%, insurance 0.4%, starts 16 July 2021",
+    "fr": "55 380,51 € sur 120 mois à 2,7651 %, assurance 0,4 %, début le 16 juillet 2021"
+   }
+  },
+  {
+   "id": "L00230",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0023000002668306062300120000150020280918",
+   "note": null,
+   "description": {
+    "en": "€26,683.06 over 120 months at 6.23%, insurance 0.15%, starts 18 September 2028",
+    "fr": "26 683,06 € sur 120 mois à 6,23 %, assurance 0,15 %, début le 18 septembre 2028"
+   }
+  },
+  {
+   "id": "L00231",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0023100004730895047354084000000020220926",
+   "note": null,
+   "description": {
+    "en": "€47,308.95 over 84 months at 4.7354%, starts 26 September 2022",
+    "fr": "47 308,95 € sur 84 mois à 4,7354 %, début le 26 septembre 2022"
+   }
+  },
+  {
+   "id": "L00232",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0023200001168240033139360000070020200118",
+   "note": null,
+   "description": {
+    "en": "€11,682.40 over 360 months at 3.3139%, insurance 0.07%, starts 18 January 2020",
+    "fr": "11 682,40 € sur 360 mois à 3,3139 %, assurance 0,07 %, début le 18 janvier 2020"
+   }
+  },
+  {
+   "id": "L00233",
+   "category": "rejected",
+   "split": "visible",
+   "record": "L0023300001000000035000120005000120270101",
+   "note": "insurance rate 5.0001%",
+   "description": {
+    "en": "€10,000.00 over 120 months at 3.5%, insurance 5.0001%, starts 1 January 2027",
+    "fr": "10 000,00 € sur 120 mois à 3,5 %, assurance 5,0001 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00234",
+   "category": "rejected",
+   "split": "hidden",
+   "record": "L0023400500000001035000120000000020270101",
+   "note": "amount 5,000,000.01",
+   "description": {
+    "en": "€5,000,000.01 over 120 months at 3.5%, starts 1 January 2027",
+    "fr": "5 000 000,01 € sur 120 mois à 3,5 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00235",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0023500003232434051358360000380020220311",
+   "note": null,
+   "description": {
+    "en": "€32,324.34 over 360 months at 5.1358%, insurance 0.38%, starts 11 March 2022",
+    "fr": "32 324,34 € sur 360 mois à 5,1358 %, assurance 0,38 %, début le 11 mars 2022"
+   }
+  },
+  {
+   "id": "L00236",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0023600000062500074900036000816020161011",
+   "note": "insurance is exactly half a cent",
+   "description": {
+    "en": "€625.00 over 36 months at 7.49%, insurance 0.816%, starts 11 October 2016",
+    "fr": "625,00 € sur 36 mois à 7,49 %, assurance 0,816 %, début le 11 octobre 2016"
+   }
+  },
+  {
+   "id": "L00237",
+   "category": "deferral",
+   "split": "hidden",
+   "record": "L0023700040000000029000360990360020270101",
+   "note": "longest deferral",
+   "description": {
+    "en": "€400,000.00 over 360 months at 2.9%, 99 months interest-only, insurance 0.36%, starts 1 January 2027",
+    "fr": "400 000,00 € sur 360 mois à 2,9 %, 99 mois de différé, assurance 0,36 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00238",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0023800002809459045000300000080020300619",
+   "note": null,
+   "description": {
+    "en": "€28,094.59 over 300 months at 4.5%, insurance 0.08%, starts 19 June 2030",
+    "fr": "28 094,59 € sur 300 mois à 4,5 %, assurance 0,08 %, début le 19 juin 2030"
+   }
+  },
+  {
+   "id": "L00239",
+   "category": "rounding",
+   "split": "hidden",
+   "record": "L0023900000401500060000008000250020260910",
+   "note": "first interest is exactly half a cent",
+   "description": {
+    "en": "€4,015.00 over 8 months at 6%, insurance 0.25%, starts 10 September 2026",
+    "fr": "4 015,00 € sur 8 mois à 6 %, assurance 0,25 %, début le 10 septembre 2026"
+   }
+  },
+  {
+   "id": "L00240",
+   "category": "deferral",
+   "split": "hidden",
+   "record": "L0024000049152948079800224940300020271022",
+   "note": null,
+   "description": {
+    "en": "€491,529.48 over 224 months at 7.98%, 94 months interest-only, insurance 0.3%, starts 22 October 2027",
+    "fr": "491 529,48 € sur 224 mois à 7,98 %, 94 mois de différé, assurance 0,3 %, début le 22 octobre 2027"
+   }
+  },
+  {
+   "id": "L00241",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0024100013642300022600180000380020261028",
+   "note": null,
+   "description": {
+    "en": "€136,423.00 over 180 months at 2.26%, insurance 0.38%, starts 28 October 2026",
+    "fr": "136 423,00 € sur 180 mois à 2,26 %, assurance 0,38 %, début le 28 octobre 2026"
+   }
+  },
+  {
+   "id": "L00242",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0024200017822794013600003000200020270129",
+   "note": "starts on the 29th, February 2027 has 28 days",
+   "description": {
+    "en": "€178,227.94 over 3 months at 1.36%, insurance 0.2%, starts 29 January 2027",
+    "fr": "178 227,94 € sur 3 mois à 1,36 %, assurance 0,2 %, début le 29 janvier 2027"
+   }
+  },
+  {
+   "id": "L00243",
+   "category": "limits",
+   "split": "visible",
+   "record": "L0024300500000000000001360990000120270101",
+   "note": "largest amount, smallest rates",
+   "description": {
+    "en": "€5,000,000.00 over 360 months at 0.0001%, 99 months interest-only, insurance 0.0001%, starts 1 January 2027",
+    "fr": "5 000 000,00 € sur 360 mois à 0,0001 %, 99 mois de différé, assurance 0,0001 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00244",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0024400001009478033500120000000020151226",
+   "note": null,
+   "description": {
+    "en": "€10,094.78 over 120 months at 3.35%, starts 26 December 2015",
+    "fr": "10 094,78 € sur 120 mois à 3,35 %, début le 26 décembre 2015"
+   }
+  },
+  {
+   "id": "L00245",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0024500001102100069691230000320020160221",
+   "note": null,
+   "description": {
+    "en": "€11,021.00 over 230 months at 6.9691%, insurance 0.32%, starts 21 February 2016",
+    "fr": "11 021,00 € sur 230 mois à 6,9691 %, assurance 0,32 %, début le 21 février 2016"
+   }
+  },
+  {
+   "id": "L00246",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0024600020191974054500014000200020270131",
+   "note": "starts on the 31st, goes through 28 February 2027",
+   "description": {
+    "en": "€201,919.74 over 14 months at 5.45%, insurance 0.2%, starts 31 January 2027",
+    "fr": "201 919,74 € sur 14 mois à 5,45 %, assurance 0,2 %, début le 31 janvier 2027"
+   }
+  },
+  {
+   "id": "L00247",
+   "category": "limits",
+   "split": "hidden",
+   "record": "L0024700000010000000000360000000020270101",
+   "note": "smallest amount, zero rate, 360 months",
+   "description": {
+    "en": "€100.00 over 360 months at 0%, starts 1 January 2027",
+    "fr": "100,00 € sur 360 mois à 0 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00248",
+   "category": "limits",
+   "split": "visible",
+   "record": "L0024800250000000100000180002500020270101",
+   "note": "half of every limit",
+   "description": {
+    "en": "€2,500,000.00 over 180 months at 10%, insurance 2.5%, starts 1 January 2027",
+    "fr": "2 500 000,00 € sur 180 mois à 10 %, assurance 2,5 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00249",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0024900001724673041624090000300020160510",
+   "note": "payment is within 0.02 cent of a half cent",
+   "description": {
+    "en": "€17,246.73 over 90 months at 4.1624%, insurance 0.3%, starts 10 May 2016",
+    "fr": "17 246,73 € sur 90 mois à 4,1624 %, assurance 0,3 %, début le 10 mai 2016"
+   }
+  },
+  {
+   "id": "L00250",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0025000058830551005800120670150020170224",
+   "note": null,
+   "description": {
+    "en": "€588,305.51 over 120 months at 0.58%, 67 months interest-only, insurance 0.15%, starts 24 February 2017",
+    "fr": "588 305,51 € sur 120 mois à 0,58 %, 67 mois de différé, assurance 0,15 %, début le 24 février 2017"
+   }
+  },
+  {
+   "id": "L00251",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0025100005333116028600003000200020270130",
+   "note": "starts on the 30th",
+   "description": {
+    "en": "€53,331.16 over 3 months at 2.86%, insurance 0.2%, starts 30 January 2027",
+    "fr": "53 331,16 € sur 3 mois à 2,86 %, assurance 0,2 %, début le 30 janvier 2027"
+   }
+  },
+  {
+   "id": "L00252",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0025200027596100054300180000110020260209",
+   "note": null,
+   "description": {
+    "en": "€275,961.00 over 180 months at 5.43%, insurance 0.11%, starts 9 February 2026",
+    "fr": "275 961,00 € sur 180 mois à 5,43 %, assurance 0,11 %, début le 9 février 2026"
+   }
+  },
+  {
+   "id": "L00253",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0025300020229100046100240000150020191026",
+   "note": null,
+   "description": {
+    "en": "€202,291.00 over 240 months at 4.61%, insurance 0.15%, starts 26 October 2019",
+    "fr": "202 291,00 € sur 240 mois à 4,61 %, assurance 0,15 %, début le 26 octobre 2019"
+   }
+  },
+  {
+   "id": "L00254",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0025400039397700029100240000060020290223",
+   "note": null,
+   "description": {
+    "en": "€393,977.00 over 240 months at 2.91%, insurance 0.06%, starts 23 February 2029",
+    "fr": "393 977,00 € sur 240 mois à 2,91 %, assurance 0,06 %, début le 23 février 2029"
+   }
+  },
+  {
+   "id": "L00255",
+   "category": "deferral",
+   "split": "hidden",
+   "record": "L0025500020805292053200061110300020171007",
+   "note": null,
+   "description": {
+    "en": "€208,052.92 over 61 months at 5.32%, 11 months interest-only, insurance 0.3%, starts 7 October 2017",
+    "fr": "208 052,92 € sur 61 mois à 5,32 %, 11 mois de différé, assurance 0,3 %, début le 7 octobre 2017"
+   }
+  },
+  {
+   "id": "L00256",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0025600000097500015800011001200020230725",
+   "note": "insurance is exactly half a cent",
+   "description": {
+    "en": "€975.00 over 11 months at 1.58%, insurance 1.2%, starts 25 July 2023",
+    "fr": "975,00 € sur 11 mois à 1,58 %, assurance 1,2 %, début le 25 juillet 2023"
+   }
+  },
+  {
+   "id": "L00257",
+   "category": "zero_rate",
+   "split": "visible",
+   "record": "L0025700000010000000000001000000020270101",
+   "note": "zero rate, one month",
+   "description": {
+    "en": "€100.00 over 1 months at 0%, starts 1 January 2027",
+    "fr": "100,00 € sur 1 mois à 0 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00258",
+   "category": "rejected",
+   "split": "visible",
+   "record": "L002580000100000003 500120000000020270101",
+   "note": "rate contains a space",
+   "description": {
+    "en": null,
+    "fr": null
+   }
+  },
+  {
+   "id": "L00259",
+   "category": "rejected",
+   "split": "visible",
+   "record": "L0025900001000000035000120000000021000229",
+   "note": "29 February 2100, not a leap year",
+   "description": {
+    "en": "€10,000.00 over 120 months at 3.5%, starts 29 February 2100",
+    "fr": "10 000,00 € sur 120 mois à 3,5 %, début le 29 février 2100"
+   }
+  },
+  {
+   "id": "L00260",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0026000006871933062040084000340020261012",
+   "note": null,
+   "description": {
+    "en": "€68,719.33 over 84 months at 6.204%, insurance 0.34%, starts 12 October 2026",
+    "fr": "68 719,33 € sur 84 mois à 6,204 %, assurance 0,34 %, début le 12 octobre 2026"
+   }
+  },
+  {
+   "id": "L00261",
+   "category": "deferral",
+   "split": "hidden",
+   "record": "L0026100033999838050900180550150020210101",
+   "note": null,
+   "description": {
+    "en": "€339,998.38 over 180 months at 5.09%, 55 months interest-only, insurance 0.15%, starts 1 January 2021",
+    "fr": "339 998,38 € sur 180 mois à 5,09 %, 55 mois de différé, assurance 0,15 %, début le 1 janvier 2021"
+   }
+  },
+  {
+   "id": "L00262",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0026200003310000037900303000000020240120",
+   "note": null,
+   "description": {
+    "en": "€33,100.00 over 303 months at 3.79%, starts 20 January 2024",
+    "fr": "33 100,00 € sur 303 mois à 3,79 %, début le 20 janvier 2024"
+   }
+  },
+  {
+   "id": "L00263",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0026300001036092055300360000000020270606",
+   "note": null,
+   "description": {
+    "en": "€10,360.92 over 360 months at 5.53%, starts 6 June 2027",
+    "fr": "10 360,92 € sur 360 mois à 5,53 %, début le 6 juin 2027"
+   }
+  },
+  {
+   "id": "L00264",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0026400053776501014427084000260020220110",
+   "note": null,
+   "description": {
+    "en": "€537,765.01 over 84 months at 1.4427%, insurance 0.26%, starts 10 January 2022",
+    "fr": "537 765,01 € sur 84 mois à 1,4427 %, assurance 0,26 %, début le 10 janvier 2022"
+   }
+  },
+  {
+   "id": "L00265",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0026500022717400018100120050140020270308",
+   "note": null,
+   "description": {
+    "en": "€227,174.00 over 120 months at 1.81%, 5 months interest-only, insurance 0.14%, starts 8 March 2027",
+    "fr": "227 174,00 € sur 120 mois à 1,81 %, 5 mois de différé, assurance 0,14 %, début le 8 mars 2027"
+   }
+  },
+  {
+   "id": "L00266",
+   "category": "zero_rate",
+   "split": "visible",
+   "record": "L0026600013835593000333012000200020220117",
+   "note": "tiny rate 0.0333%",
+   "description": {
+    "en": "€138,355.93 over 12 months at 0.0333%, insurance 0.2%, starts 17 January 2022",
+    "fr": "138 355,93 € sur 12 mois à 0,0333 %, assurance 0,2 %, début le 17 janvier 2022"
+   }
+  },
+  {
+   "id": "L00267",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0026700025871492047100300000280020270205",
+   "note": null,
+   "description": {
+    "en": "€258,714.92 over 300 months at 4.71%, insurance 0.28%, starts 5 February 2027",
+    "fr": "258 714,92 € sur 300 mois à 4,71 %, assurance 0,28 %, début le 5 février 2027"
+   }
+  },
+  {
+   "id": "L00268",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0026800000475000080400007000100020270610",
+   "note": "first interest is exactly half a cent",
+   "description": {
+    "en": "€4,750.00 over 7 months at 8.04%, insurance 0.1%, starts 10 June 2027",
+    "fr": "4 750,00 € sur 7 mois à 8,04 %, assurance 0,1 %, début le 10 juin 2027"
+   }
+  },
+  {
+   "id": "L00269",
+   "category": "limits",
+   "split": "hidden",
+   "record": "L0026900500000000200000360005000020270101",
+   "note": "largest amount, highest rates, longest term",
+   "description": {
+    "en": "€5,000,000.00 over 360 months at 20%, insurance 5%, starts 1 January 2027",
+    "fr": "5 000 000,00 € sur 360 mois à 20 %, assurance 5 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00270",
+   "category": "rejected",
+   "split": "visible",
+   "record": "L0027000001000000035000000000000020270101",
+   "note": "term 0",
+   "description": {
+    "en": "€10,000.00 over 0 months at 3.5%, starts 1 January 2027",
+    "fr": "10 000,00 € sur 0 mois à 3,5 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00271",
+   "category": "rounding",
+   "split": "hidden",
+   "record": "L0027100000043680023500007001250020280204",
+   "note": "insurance is exactly half a cent",
+   "description": {
+    "en": "€436.80 over 7 months at 2.35%, insurance 1.25%, starts 4 February 2028",
+    "fr": "436,80 € sur 7 mois à 2,35 %, assurance 1,25 %, début le 4 février 2028"
+   }
+  },
+  {
+   "id": "L00272",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0027200002623100011274084000000020211103",
+   "note": null,
+   "description": {
+    "en": "€26,231.00 over 84 months at 1.1274%, starts 3 November 2021",
+    "fr": "26 231,00 € sur 84 mois à 1,1274 %, début le 3 novembre 2021"
+   }
+  },
+  {
+   "id": "L00273",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0027300001472300012243300000350020180807",
+   "note": null,
+   "description": {
+    "en": "€14,723.00 over 300 months at 1.2243%, insurance 0.35%, starts 7 August 2018",
+    "fr": "14 723,00 € sur 300 mois à 1,2243 %, assurance 0,35 %, début le 7 août 2018"
+   }
+  },
+  {
+   "id": "L00274",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0027400032936600073300024210300020180810",
+   "note": null,
+   "description": {
+    "en": "€329,366.00 over 24 months at 7.33%, 21 months interest-only, insurance 0.3%, starts 10 August 2018",
+    "fr": "329 366,00 € sur 24 mois à 7,33 %, 21 mois de différé, assurance 0,3 %, début le 10 août 2018"
+   }
+  },
+  {
+   "id": "L00275",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0027500001953737009446360000370020220725",
+   "note": null,
+   "description": {
+    "en": "€19,537.37 over 360 months at 0.9446%, insurance 0.37%, starts 25 July 2022",
+    "fr": "19 537,37 € sur 360 mois à 0,9446 %, assurance 0,37 %, début le 25 juillet 2022"
+   }
+  },
+  {
+   "id": "L00276",
+   "category": "rounding",
+   "split": "hidden",
+   "record": "L0027600000695350085676077000300020160703",
+   "note": "payment is within 0.02 cent of a half cent",
+   "description": {
+    "en": "€6,953.50 over 77 months at 8.5676%, insurance 0.3%, starts 3 July 2016",
+    "fr": "6 953,50 € sur 77 mois à 8,5676 %, assurance 0,3 %, début le 3 juillet 2016"
+   }
+  },
+  {
+   "id": "L00277",
+   "category": "zero_rate",
+   "split": "hidden",
+   "record": "L0027700000100001000000002000000020270101",
+   "note": "zero rate, payment is exactly half a cent",
+   "description": {
+    "en": "€1,000.01 over 2 months at 0%, starts 1 January 2027",
+    "fr": "1 000,01 € sur 2 mois à 0 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00278",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0027800000080000082700029000367520260520",
+   "note": "insurance is exactly half a cent",
+   "description": {
+    "en": "€800.00 over 29 months at 8.27%, insurance 0.3675%, starts 20 May 2026",
+    "fr": "800,00 € sur 29 mois à 8,27 %, assurance 0,3675 %, début le 20 mai 2026"
+   }
+  },
+  {
+   "id": "L00279",
+   "category": "rejected",
+   "split": "visible",
+   "record": "L0027900001000000ABCDEF120000000020271345",
+   "note": "letters in the rate and an invalid date",
+   "description": {
+    "en": null,
+    "fr": null
+   }
+  },
+  {
+   "id": "L00280",
+   "category": "dates",
+   "split": "hidden",
+   "record": "L0028000019678580026600003000000020991231",
+   "note": "crosses into 2100, which is not a leap year",
+   "description": {
+    "en": "€196,785.80 over 3 months at 2.66%, starts 31 December 2099",
+    "fr": "196 785,80 € sur 3 mois à 2,66 %, début le 31 décembre 2099"
+   }
+  },
+  {
+   "id": "L00281",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0028100037871700033200240000210020180205",
+   "note": null,
+   "description": {
+    "en": "€378,717.00 over 240 months at 3.32%, insurance 0.21%, starts 5 February 2018",
+    "fr": "378 717,00 € sur 240 mois à 3,32 %, assurance 0,21 %, début le 5 février 2018"
+   }
+  },
+  {
+   "id": "L00282",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0028200001811183024363300000100020281123",
+   "note": null,
+   "description": {
+    "en": "€18,111.83 over 300 months at 2.4363%, insurance 0.1%, starts 23 November 2028",
+    "fr": "18 111,83 € sur 300 mois à 2,4363 %, assurance 0,1 %, début le 23 novembre 2028"
+   }
+  },
+  {
+   "id": "L00283",
+   "category": "dates",
+   "split": "hidden",
+   "record": "L0028300019099078059700002000200020480629",
+   "note": "starts at the end of a month",
+   "description": {
+    "en": "€190,990.78 over 2 months at 5.97%, insurance 0.2%, starts 29 June 2048",
+    "fr": "190 990,78 € sur 2 mois à 5,97 %, assurance 0,2 %, début le 29 juin 2048"
+   }
+  },
+  {
+   "id": "L00284",
+   "category": "deferral",
+   "split": "hidden",
+   "record": "L0028400053236857030700120590150020150225",
+   "note": null,
+   "description": {
+    "en": "€532,368.57 over 120 months at 3.07%, 59 months interest-only, insurance 0.15%, starts 25 February 2015",
+    "fr": "532 368,57 € sur 120 mois à 3,07 %, 59 mois de différé, assurance 0,15 %, début le 25 février 2015"
+   }
+  },
+  {
+   "id": "L00285",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0028500005000000045000013120300020270101",
+   "note": "deferral of term minus 1",
+   "description": {
+    "en": "€50,000.00 over 13 months at 4.5%, 12 months interest-only, insurance 0.3%, starts 1 January 2027",
+    "fr": "50 000,00 € sur 13 mois à 4,5 %, 12 mois de différé, assurance 0,3 %, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00286",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0028600008054503046200048000000020000229",
+   "note": "29 February 2000, divisible by 400",
+   "description": {
+    "en": "€80,545.03 over 48 months at 4.62%, starts 29 February 2000",
+    "fr": "80 545,03 € sur 48 mois à 4,62 %, début le 29 février 2000"
+   }
+  },
+  {
+   "id": "L00287",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0028700032806665065800060000150020260418",
+   "note": null,
+   "description": {
+    "en": "€328,066.65 over 60 months at 6.58%, insurance 0.15%, starts 18 April 2026",
+    "fr": "328 066,65 € sur 60 mois à 6,58 %, assurance 0,15 %, début le 18 avril 2026"
+   }
+  },
+  {
+   "id": "L00288",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0028800012169074065400120560000020200116",
+   "note": null,
+   "description": {
+    "en": "€121,690.74 over 120 months at 6.54%, 56 months interest-only, starts 16 January 2020",
+    "fr": "121 690,74 € sur 120 mois à 6,54 %, 56 mois de différé, début le 16 janvier 2020"
+   }
+  },
+  {
+   "id": "L00289",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0028900062209700071400222000080020191124",
+   "note": null,
+   "description": {
+    "en": "€622,097.00 over 222 months at 7.14%, insurance 0.08%, starts 24 November 2019",
+    "fr": "622 097,00 € sur 222 mois à 7,14 %, assurance 0,08 %, début le 24 novembre 2019"
+   }
+  },
+  {
+   "id": "L00290",
+   "category": "dates",
+   "split": "visible",
+   "record": "L0029000006178719016600038330000020431129",
+   "note": "starts at the end of a month",
+   "description": {
+    "en": "€61,787.19 over 38 months at 1.66%, 33 months interest-only, starts 29 November 2043",
+    "fr": "61 787,19 € sur 38 mois à 1,66 %, 33 mois de différé, début le 29 novembre 2043"
+   }
+  },
+  {
+   "id": "L00291",
+   "category": "zero_rate",
+   "split": "visible",
+   "record": "L0029100042765950000012291000000020160821",
+   "note": "tiny rate 0.0012%",
+   "description": {
+    "en": "€427,659.50 over 291 months at 0.0012%, starts 21 August 2016",
+    "fr": "427 659,50 € sur 291 mois à 0,0012 %, début le 21 août 2016"
+   }
+  },
+  {
+   "id": "L00292",
+   "category": "rounding",
+   "split": "visible",
+   "record": "L0029200000017875025200014004800020180508",
+   "note": "insurance is exactly half a cent",
+   "description": {
+    "en": "€178.75 over 14 months at 2.52%, insurance 4.8%, starts 8 May 2018",
+    "fr": "178,75 € sur 14 mois à 2,52 %, assurance 4,8 %, début le 8 mai 2018"
+   }
+  },
+  {
+   "id": "L00293",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0029300000050000199999025240000020270101",
+   "note": "small loan, deferral of term minus 1",
+   "description": {
+    "en": "€500.00 over 25 months at 19.9999%, 24 months interest-only, starts 1 January 2027",
+    "fr": "500,00 € sur 25 mois à 19,9999 %, 24 mois de différé, début le 1 janvier 2027"
+   }
+  },
+  {
+   "id": "L00294",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0029400002060001051000084000310020201101",
+   "note": null,
+   "description": {
+    "en": "€20,600.01 over 84 months at 5.1%, insurance 0.31%, starts 1 November 2020",
+    "fr": "20 600,01 € sur 84 mois à 5,1 %, assurance 0,31 %, début le 1 novembre 2020"
+   }
+  },
+  {
+   "id": "L00295",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0029500021092946010000180300450020210614",
+   "note": null,
+   "description": {
+    "en": "€210,929.46 over 180 months at 1%, 30 months interest-only, insurance 0.45%, starts 14 June 2021",
+    "fr": "210 929,46 € sur 180 mois à 1 %, 30 mois de différé, assurance 0,45 %, début le 14 juin 2021"
+   }
+  },
+  {
+   "id": "L00296",
+   "category": "deferral",
+   "split": "visible",
+   "record": "L0029600062465919075800024220300020301107",
+   "note": null,
+   "description": {
+    "en": "€624,659.19 over 24 months at 7.58%, 22 months interest-only, insurance 0.3%, starts 7 November 2030",
+    "fr": "624 659,19 € sur 24 mois à 7,58 %, 22 mois de différé, assurance 0,3 %, début le 7 novembre 2030"
+   }
+  },
+  {
+   "id": "L00297",
+   "category": "ordinary",
+   "split": "hidden",
+   "record": "L0029700002267969009300120000190020250223",
+   "note": null,
+   "description": {
+    "en": "€22,679.69 over 120 months at 0.93%, insurance 0.19%, starts 23 February 2025",
+    "fr": "22 679,69 € sur 120 mois à 0,93 %, assurance 0,19 %, début le 23 février 2025"
+   }
+  },
+  {
+   "id": "L00298",
+   "category": "rejected",
+   "split": "hidden",
+   "record": "L0029800001000000035000120000000020270100",
+   "note": "day 0",
+   "description": {
+    "en": "€10,000.00 over 120 months at 3.5%, starts 0 January 2027",
+    "fr": "10 000,00 € sur 120 mois à 3,5 %, début le 0 janvier 2027"
+   }
+  },
+  {
+   "id": "L00299",
+   "category": "ordinary",
+   "split": "visible",
+   "record": "L0029900001015200010000060000200020290828",
+   "note": null,
+   "description": {
+    "en": "€10,152.00 over 60 months at 1%, insurance 0.2%, starts 28 August 2029",
+    "fr": "10 152,00 € sur 60 mois à 1 %, assurance 0,2 %, début le 28 août 2029"
+   }
+  },
+  {
+   "id": "L00300",
+   "category": "zero_rate",
+   "split": "visible",
+   "record": "L0030000028465617005000060000200020230128",
+   "note": "tiny rate 0.5%",
+   "description": {
+    "en": "€284,656.17 over 60 months at 0.5%, insurance 0.2%, starts 28 January 2023",
+    "fr": "284 656,17 € sur 60 mois à 0,5 %, assurance 0,2 %, début le 28 janvier 2023"
+   }
+  }
+ ]
+}
