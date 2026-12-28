@@ -1,0 +1,6 @@
+.git
+build
+**/__pycache__
+.pytest_cache
+.translate.env
+attempts/*/meta.local.json
