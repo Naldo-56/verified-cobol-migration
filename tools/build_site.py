@@ -151,3 +151,25 @@ def find_traps(loans: list[dict], out: dict[str, list[str]], py_src: Path) -> li
                            "months": f["term"]},
             })
             break
+
+    # 4. The last instalment repays the whole remaining balance.
+    for l in accepted:
+        details = [parse_output_line(x) for x in out[l["id"]][1:]]
+        f = fields(l["record"])
+        if f["term"] - f["defer"] < 3:
+            continue
+        regular, last = details[-2], details[-1]
+        head = parse_output_line(out[l["id"]][0])
+        expected_last = int(head["payment"]) - int(last["interest"])
+        if int(last["principal"]) != expected_last and l["category"] == "ordinary":
+            traps.append({
+                "key": "last_instalment", "loan": l["id"],
+                "cobol": [excerpt(COBOL_SRC, "ELSE IF WS-N = LN-TERM", 2)],
+                "python": [excerpt(py_src, "elif n == term:", 2)],
+                "values": {"payment": money(head["payment"]),
+                           "regular_principal": money(regular["principal"]),
+                           "last_interest": money(last["interest"]),
+                           "last_principal": money(last["principal"]),
+                           "diff_cents": int(last["principal"]) - expected_last},
+            })
+            break
