@@ -22,8 +22,9 @@ const T = {
     col_final: "Final version", col_maxdiff: "Largest gap",
     total: "Total", hidden: "Hidden loans, never shown to the model", visible: "Visible loans",
     cents: "{n} ¢",
-    traps_title: "What went wrong",
-    traps_lead_none: "Nothing: the first attempt had no errors. These are the traps the test loans were built to catch, and how the translation handled each one.",
+    traps_title: "The traps we tested",
+    traps_title_some: "What went wrong",
+    traps_lead_none: "The first attempt had no errors. These are the traps the test loans were built to catch, and how the translation handled each one.",
     traps_lead_some: "Each card shows one kind of difference found in the first attempt.",
     traps_note: "One trap from the plan cannot occur: with four decimals in the input, the smallest non-zero rate (0.0001%) never truncates to zero.",
     cobol_code: "COBOL, line {line}", python_code: "Python, line {line}",
@@ -103,8 +104,9 @@ const T = {
     col_final: "Version finale", col_maxdiff: "Plus grand écart",
     total: "Total", hidden: "Prêts cachés, jamais montrés au modèle", visible: "Prêts visibles",
     cents: "{n} ct",
-    traps_title: "Ce qui n'a pas marché",
-    traps_lead_none: "Rien : le premier essai ne contenait aucune erreur. Voici les pièges que les prêts de test devaient détecter, et comment la traduction a traité chacun d'eux.",
+    traps_title: "Les pièges testés",
+    traps_title_some: "Ce qui n'a pas marché",
+    traps_lead_none: "Le premier essai ne contenait aucune erreur. Voici les pièges que les prêts de test devaient détecter, et comment la traduction a traité chacun d'eux.",
     traps_lead_some: "Chaque carte montre un type d'écart trouvé dans le premier essai.",
     traps_note: "Un piège prévu ne peut pas se produire : avec quatre décimales en entrée, le plus petit taux non nul (0,0001 %) n'est jamais tronqué à zéro.",
     cobol_code: "COBOL, ligne {line}", python_code: "Python, ligne {line}",
@@ -290,6 +292,7 @@ function renderTraps() {
   const box = document.getElementById("traps");
   box.replaceChildren();
   const firstClean = s.first.total.loans_matching === s.first.total.loans;
+  document.getElementById("traps-title").textContent = firstClean ? t("traps_title") : t("traps_title_some");
   document.getElementById("traps-lead").textContent = firstClean ? t("traps_lead_none") : t("traps_lead_some");
   if (!firstClean) {
     for (const d of s.first_differences.slice(0, 12)) {
