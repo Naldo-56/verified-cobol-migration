@@ -35,3 +35,9 @@ def test_both_programs_agree_at_a_fixed_rate(cobol_bin):
     result = ecb_rates.check(Decimal("3.71"), "2026-10", cobol_bin,
                              ROOT / "python" / "loancalc.py")
     assert result["identical_bytes"] and result["agree"] == 12
+
+
+def test_committed_rates_file_is_complete():
+    data = json.loads((ROOT / "data" / "rates.json").read_text(encoding="utf-8"))
+    assert data["agree"] == data["loans"] == 12
+    assert len(data["month"]) == 7 and Decimal(data["rate"]) > 0
