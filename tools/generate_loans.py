@@ -363,3 +363,16 @@ def describe(f: dict[str, str], lang: str) -> str | None:
     if ins:
         text += f", insurance {_pct(ins, lang)}"
     return text + f", starts {start}"
+
+
+# ---------------------------------------------------------------- main
+
+def visible_quota(counts: dict[str, int]) -> dict[str, int]:
+    """Split each category in the same proportion, totalling VISIBLE_TOTAL."""
+    total = sum(counts.values())
+    exact = {k: Decimal(c * VISIBLE_TOTAL) / total for k, c in counts.items()}
+    quota = {k: int(v) for k, v in exact.items()}
+    leftover = VISIBLE_TOTAL - sum(quota.values())
+    for k in sorted(exact, key=lambda k: (exact[k] - quota[k], k), reverse=True)[:leftover]:
+        quota[k] += 1
+    return quota
