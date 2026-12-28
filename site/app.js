@@ -208,8 +208,6 @@ const catLabel = (key) => {
   return c ? c.label[state.lang] : key;
 };
 
-/* ------------------------------------------------------------ sections */
-
 function renderStatic() {
   document.documentElement.lang = state.lang;
   document.querySelectorAll("[data-i18n]").forEach((node) => {
@@ -318,8 +316,6 @@ function renderTraps() {
   }
   if (firstClean) box.append(el("p", { class: "lead", text: t("traps_note") }));
 }
-
-/* ------------------------------------------------------------ try a loan */
 
 function loanLabel(l) {
   const d = l.description[state.lang];
