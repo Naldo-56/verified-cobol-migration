@@ -43,3 +43,10 @@ def test_detects_one_changed_cent():
     assert diff["kind"] == "changed" and diff["loan"] == "L00001"
     assert diff["fields"] == [{"name": "interest", "expected": line[18:29],
                                "actual": f"{interest:011d}", "diff_cents": 1}]
+
+
+def test_detects_missing_line():
+    r = compare_outputs(encode(OUTPUT), encode(OUTPUT[:2] + OUTPUT[3:]), LOANS)
+    assert r["missing_lines"] == 1
+    assert r["total"]["loans_matching"] == 10
+    assert any(d["kind"] == "missing" for d in r["differences"])
