@@ -111,3 +111,26 @@ def find_traps(loans: list[dict], out: dict[str, list[str]], py_src: Path) -> li
                    "stored": f"{exact.quantize(Decimal('1e-8'), rounding='ROUND_DOWN'):.8f}",
                    "rounded": f"{exact.quantize(Decimal('1e-8'), rounding=ROUND_HALF_UP):.8f}"},
     })
+
+    # 2. Compound factor truncated at every step: payment differs from the
+    #    exact annuity formula rounded to the cent.
+    best = None
+    for l in accepted:
+        f = fields(l["record"])
+        n = f["term"] - f["defer"]
+        r = f["rate"] / 1200
+        if r == 0 or l["category"] != "ordinary":
+            continue
+        exact = f["amount"] * r / (1 - (1 + r) ** -n)
+        paid = Decimal(int(parse_output_line(out[l["id"]][0])["payment"])) / 100
+        gap = abs(exact.quantize(CENT, ROUND_HALF_UP) - paid)
+        if best is None or gap > best[0]:
+            best = (gap, l, exact, paid)
+    gap, loan, exact, paid = best
+    traps.append({
+        "key": "factor_truncated", "loan": loan["id"],
+        "cobol": [excerpt(COBOL_SRC, "PERFORM VARYING WS-I", 4)],
+        "python": [excerpt(py_src, "for _ in range(amort)", 4)],
+        "values": {"exact": f"{exact:.6f}", "exact_rounded": f"{exact.quantize(CENT, ROUND_HALF_UP)}",
+                   "cobol": f"{paid:.2f}", "diff_cents": int(gap * 100)},
+    })
