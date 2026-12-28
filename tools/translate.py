@@ -137,3 +137,71 @@ def call_model(cmd: list[str], prompt: str) -> tuple[str, str]:
     if proc.returncode != 0:
         raise SystemExit(f"model command failed ({proc.returncode}):\n{proc.stderr[-2000:]}")
     return proc.stdout, proc.stderr
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--round", type=int, required=True)
+    parser.add_argument("--dry-run", action="store_true",
+                        help="write prompt.md only, do not call the model")
+    args = parser.parse_args(argv)
+
+    out = attempt_dir(args.round)
+    if (out / "response.md").exists():
+        raise SystemExit(f"{out} already has a response; attempts are never overwritten.")
+
+    shown = []
+    if args.round == 1:
+        prompt = first_prompt()
+    else:
+        prev = attempt_dir(args.round - 1)
+        report = json.loads((prev / "report.json").read_text(encoding="utf-8"))
+        if report["identical_bytes"]:
+            raise SystemExit(f"{prev} already matches; no correction round needed.")
+        prompt, shown = correction_prompt(prev / "loancalc.py", report)
+
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "prompt.md").write_text(prompt, encoding="utf-8")
+    if args.dry_run:
+        print(f"wrote {out / 'prompt.md'} (dry run)")
+        return 0
+
+    cmd = model_command()
+    started = datetime.now(timezone.utc)
+    stdout, stderr = call_model(cmd, prompt)
+    # Commands with a JSON output format wrap the answer; keep the wrapper locally
+    # (it names the exact model) and save only the answer text publicly.
+    wrapper = None
+    try:
+        wrapper = json.loads(stdout)
+        answer = wrapper["result"]
+    except (ValueError, TypeError, KeyError):
+        answer = stdout
+    (out / "response.md").write_text(answer, encoding="utf-8")
+
+    code = extract_code(answer)
+    if code is not None:
+        (out / "loancalc.py").write_text(code, encoding="utf-8")
+
+    meta = {
+        "round": args.round,
+        "model": MODEL_LABEL,
+        "date": started.strftime("%Y-%m-%d"),
+        "tools_available_to_model": "none",
+        "context": "prompt.md only, sent from an empty temporary folder",
+        "differences_shown": [{"loan": d["loan"], "line": d["line"]} for d in shown],
+        "code_extracted": code is not None,
+    }
+    (out / "meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
+    local = {"command": cmd, "started_utc": started.isoformat(), "stderr": stderr[-4000:]}
+    if wrapper is not None:
+        local["command_output"] = wrapper
+    (out / "meta.local.json").write_text(json.dumps(local, indent=1) + "\n", encoding="utf-8")
+
+    print(f"saved {out}. Read loancalc.py before running it, then run the comparison "
+          f"in Docker without network access.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
