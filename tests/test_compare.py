@@ -27,3 +27,19 @@ def test_identical_outputs_match():
     assert r["total"]["loans_matching"] == 11
     assert r["total"]["lines_matching"] == r["total"]["lines"] == len(OUTPUT)
     assert r["differences"] == []
+
+
+def test_detects_one_changed_cent():
+    changed = list(OUTPUT)
+    line = changed[1]                      # D line, loan 1, instalment 1
+    interest = int(line[18:29]) + 1
+    changed[1] = line[:18] + f"{interest:011d}" + line[29:]
+    r = compare_outputs(encode(OUTPUT), encode(changed), LOANS)
+    assert not r["identical_bytes"]
+    assert r["total"]["loans_matching"] == 10
+    assert r["total"]["lines_matching"] == len(OUTPUT) - 1
+    assert r["total"]["max_diff_cents"] == 1
+    [diff] = r["differences"]
+    assert diff["kind"] == "changed" and diff["loan"] == "L00001"
+    assert diff["fields"] == [{"name": "interest", "expected": line[18:29],
+                               "actual": f"{interest:011d}", "diff_cents": 1}]
