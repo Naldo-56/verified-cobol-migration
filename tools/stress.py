@@ -59,3 +59,11 @@ def random_edge(rng: random.Random) -> dict:
     m = rng.choice([1, 2, 11, 12])
     f["start"] = (y, m, calendar.monthrange(y, m)[1])
     return f
+
+
+def as_record(n: int, f: dict) -> InputRecord:
+    y, m, d = f["start"]
+    return InputRecord(id=f"S{n:05d}", amount=f"{f['amount']:011d}",
+                       rate=f"{f['rate']:06d}", term=f"{f['term']:03d}",
+                       defer=f"{f['defer']:02d}", ins_rate=f"{f['ins']:05d}",
+                       start=f"{y:04d}{m:02d}{d:02d}")
