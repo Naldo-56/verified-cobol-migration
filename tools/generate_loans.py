@@ -306,3 +306,9 @@ def rejected(rng, count):
         raw("deferral too long and 31 April", term="010", defer="10", start="20270431"),
     ]
     return out[:count]
+
+
+BUILDERS = {
+    "ordinary": ordinary, "rounding": rounding, "zero_rate": zero_rate,
+    "deferral": deferral, "dates": dates, "limits": limits, "rejected": rejected,
+}
