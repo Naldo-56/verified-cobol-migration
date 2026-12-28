@@ -1,0 +1,95 @@
+{
+ "month": "2026-10",
+ "rate": "3.71",
+ "title": "Cost of borrowing for households for house purchase",
+ "source": "European Central Bank, MIR.M.U2.B.A2C.AM.R.A.2250.EUR.N",
+ "url": "https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.U2.B.A2C.AM.R.A.2250.EUR.N",
+ "loans": 12,
+ "agree": 12,
+ "examples": [
+  {
+   "id": "R00001",
+   "amount": 150000,
+   "term": 180,
+   "defer": 0,
+   "payment_cents": 108786
+  },
+  {
+   "id": "R00002",
+   "amount": 150000,
+   "term": 240,
+   "defer": 0,
+   "payment_cents": 88621
+  },
+  {
+   "id": "R00003",
+   "amount": 150000,
+   "term": 300,
+   "defer": 0,
+   "payment_cents": 76793
+  },
+  {
+   "id": "R00004",
+   "amount": 200000,
+   "term": 180,
+   "defer": 0,
+   "payment_cents": 145048
+  },
+  {
+   "id": "R00005",
+   "amount": 200000,
+   "term": 240,
+   "defer": 0,
+   "payment_cents": 118162
+  },
+  {
+   "id": "R00006",
+   "amount": 200000,
+   "term": 300,
+   "defer": 6,
+   "payment_cents": 103662
+  },
+  {
+   "id": "R00007",
+   "amount": 250000,
+   "term": 240,
+   "defer": 0,
+   "payment_cents": 147702
+  },
+  {
+   "id": "R00008",
+   "amount": 250000,
+   "term": 300,
+   "defer": 0,
+   "payment_cents": 127989
+  },
+  {
+   "id": "R00009",
+   "amount": 250000,
+   "term": 360,
+   "defer": 12,
+   "payment_cents": 117385
+  },
+  {
+   "id": "R00010",
+   "amount": 300000,
+   "term": 240,
+   "defer": 0,
+   "payment_cents": 177243
+  },
+  {
+   "id": "R00011",
+   "amount": 300000,
+   "term": 300,
+   "defer": 0,
+   "payment_cents": 153587
+  },
+  {
+   "id": "R00012",
+   "amount": 300000,
+   "term": 360,
+   "defer": 0,
+   "payment_cents": 138255
+  }
+ ]
+}
