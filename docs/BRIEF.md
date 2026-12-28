@@ -4,7 +4,7 @@
 >
 > **Changes from the original brief, decided during the project:**
 > - The model that made the translation is described as "a large language model". Its exact id is kept locally and not published (sections 2, 6 and 10).
-> - The notes for posts (section 14) are kept outside the repository.
+> - Section 14, "Notes for posts", was removed.
 > - The appendix is replaced by a link to [`cobol/LOANCALC.cbl`](../cobol/LOANCALC.cbl), which is an exact copy of it.
 
 ## 1. What we are building
@@ -258,7 +258,3 @@ Use small commits with clear messages.
 - [ ] A final note lists what does not work or was not tested.
 
 Out of scope for version 1: other COBOL programs, several models compared, a live model call on the page, user accounts.
-
-## 14. Notes for posts
-
-Keep notes as you work: the first-attempt score, each error with its real lines of code, the number of rounds, and one screenshot. Write only what the reports show. Do not claim previous COBOL experience: the honest angle is an AI engineer testing what a model can do with a language from another era.
