@@ -108,3 +108,53 @@ def ordinary(rng, count):
         ins = 0 if rng.random() < 0.3 else rng.randint(5, 40) * 100
         out.append(loan(amount, rate, term, defer, ins, random_date(rng)))
     return out
+
+
+def rounding(rng, count):
+    out = []
+
+    # Insurance lands exactly on half a cent: amount * rate / 1200.
+    # In cents that is amount * ins / 12,000,000, so amount * ins must be an
+    # odd multiple of 6,000,000.
+    while len(out) < 10:
+        ins = rng.randint(1, 50_000)
+        m = rng.randrange(1, 200, 2)
+        if (6_000_000 * m) % ins == 0 and 10_000 <= 6_000_000 * m // ins <= 500_000:
+            out.append(loan(6_000_000 * m // ins, rng.randint(100, 900) * 100,
+                            rng.randint(6, 60), 0, ins, random_date(rng),
+                            note="insurance is exactly half a cent"))
+
+    # First month's interest lands exactly on half a cent: amount * R must be
+    # 50,000,000 modulo 100,000,000, with R the truncated monthly rate in 1e-8.
+    while len(out) < 20:
+        s = rng.randint(1, 100)
+        rate = 1200 * s                       # 0.12% steps, so R = 10,000 * s
+        r_units = monthly_rate_units(rate)
+        g = math.gcd(r_units, 100_000_000)
+        if 50_000_000 % g:
+            continue
+        mod = 100_000_000 // g
+        a0 = (50_000_000 // g) * pow(r_units // g, -1, mod) % mod if mod > 1 else 0
+        choices = [a for a in range(a0, 500_001, mod) if a >= 10_000]
+        if choices:
+            out.append(loan(rng.choice(choices), rate, rng.randint(3, 48), 0,
+                            rng.choice([0, 0, 1000, 2500]), random_date(rng),
+                            note="first interest is exactly half a cent"))
+
+    # Exact annuity payment within 0.02 cent of a half cent.
+    while len(out) < 35:
+        amount = rng.randint(10_000, 2_000_000)
+        rate = rng.randint(50, 150_000)
+        term = rng.randint(2, 120)
+        p = exact_payment(amount, rate, term) * 100
+        if abs((p - int(p)) - Decimal("0.5")) < Decimal("0.02"):
+            out.append(loan(amount, rate, term, 0, rng.choice([0, 1500, 3000]),
+                            random_date(rng),
+                            note="payment is within 0.02 cent of a half cent"))
+
+    # Very small loans with short terms.
+    while len(out) < count:
+        out.append(loan(rng.randint(10_000, 50_000), rng.randint(100, 200_000),
+                        rng.randint(1, 18), 0, rng.choice([0, 3700, 9999]),
+                        random_date(rng), note="small amount"))
+    return out
