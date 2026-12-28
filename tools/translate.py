@@ -89,3 +89,23 @@ def pick_differences(report: dict, loans: dict[str, dict], limit: int = MAX_DIFF
             seen_loans.add(d["loan"])
             seen_cats.add(d["category"])
     return chosen
+
+
+def correction_prompt(previous: Path, report: dict) -> tuple[str, list[dict]]:
+    loans = {l["id"]: l for l in json.loads(LOANS.read_text(encoding="utf-8"))["loans"]}
+    diffs = pick_differences(report, loans)
+    parts = [CORRECTION_PROMPT,
+             "COBOL program:\n```cobol\n" + COBOL.read_text(encoding="ascii") + "```\n",
+             "Python program:\n```python\n" + previous.read_text(encoding="utf-8") + "```\n"]
+    run = report["run"]
+    if run["outcome"] != "ok":
+        parts.append(f"The Python program did not finish normally ({run['outcome']}). "
+                     "End of its error output:\n```\n" + run["stderr_tail"] + "\n```\n")
+    parts.append("Differences:\n")
+    for i, d in enumerate(diffs, 1):
+        parts.append(
+            f"{i}. Input record: {loans[d['loan']]['record']}\n"
+            f"   Output line {d['line']} for this loan\n"
+            f"   COBOL:  {d['expected'] or '(none)'}\n"
+            f"   Python: {d['actual'] or '(none)'}\n")
+    return "\n".join(parts), diffs
