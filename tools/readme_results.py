@@ -40,3 +40,24 @@ def facts() -> dict:
             "loans": load(ROOT / "data" / "loans.json"),
             "rates": load(ROOT / "data" / "rates.json")
             if (ROOT / "data" / "rates.json").exists() else None}
+
+
+def summary_block(f: dict, lang: str) -> str:
+    t, s = f["last"]["total"], f["stress"]["total"]
+    n = lambda x: num(x, lang)  # noqa: E731
+    all_match = t["loans_matching"] == t["loans"]
+    if lang == "fr":
+        when = "dès son premier essai" if f["rounds"] == 1 else f"après {f['rounds']} tours"
+        head = (f"**{n(t['loans_matching'])} prêts sur {n(t['loans'])} identiques au centime près** : "
+                f"{when}, un grand modèle de langage a traduit un calculateur de prêts COBOL en "
+                f"Python qui donne les mêmes {n(t['lines_matching'])} lignes de sortie que l'original")
+        tail = (f", et les mêmes résultats sur {n(s['loans_matching'])} des {n(s['loans'])} "
+                "prêts aléatoires d'un test de charge supplémentaire.")
+        return head + ("" if all_match else " sur ces prêts") + tail
+    when = "On its first attempt" if f["rounds"] == 1 else f"After {f['rounds']} rounds"
+    head = (f"**{n(t['loans_matching'])} of {n(t['loans'])} loans identical to the cent.** "
+            f"{when}, a large language model translated a COBOL loan calculator into Python "
+            f"that writes the same {n(t['lines_matching'])} output lines as the original")
+    tail = (f", and matches on {n(s['loans_matching'])} of {n(s['loans'])} random loans "
+            "in an extra stress run.")
+    return head + ("" if all_match else " for those loans") + tail
