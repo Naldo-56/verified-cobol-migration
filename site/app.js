@@ -69,7 +69,8 @@ const T = {
     how3_t: "Compare every line.",
     how3: "A comparator checks each output line, byte for byte. Any gap is reported in cents, per category, and separately for loans the model could never be shown.",
     repo: "See the code and the raw results",
-    rates: "Latest euro-area rate for house purchase loans: {rate}% ({month}). Both programs agree on {ok} of {n} typical loans at that rate. Source: {source}.",
+    rates: "Refreshed every month: the latest euro-area rate for house purchase loans is {rate}% ({month}). At that rate, €{amount} over {term} months costs {payment} a month. Both programs agree on {ok} of {n} typical loans.",
+    rates_source: "Source: European Central Bank",
     limits_title: "Limits",
     lim1: "One small program ({cobol} lines of COBOL), written for this project. It is not taken from a real bank.",
     lim2: "One model and one run. Another run could give a different translation.",
@@ -149,7 +150,8 @@ const T = {
     how3_t: "Comparer chaque ligne.",
     how3: "Un comparateur vérifie chaque ligne de sortie, octet par octet. Tout écart est mesuré en centimes, par catégorie, et à part pour les prêts que le modèle ne pouvait jamais voir.",
     repo: "Voir le code et les résultats bruts",
-    rates: "Dernier taux de la zone euro pour les prêts immobiliers : {rate} % ({month}). Les deux programmes concordent sur {ok} des {n} prêts types à ce taux. Source : {source}.",
+    rates: "Mis à jour chaque mois : le dernier taux de la zone euro pour les prêts immobiliers est de {rate} % ({month}). À ce taux, {amount} € sur {term} mois coûtent {payment} par mois. Les deux programmes concordent sur {ok} des {n} prêts types.",
+    rates_source: "Source : Banque centrale européenne",
     limits_title: "Limites",
     lim1: "Un seul petit programme ({cobol} lignes de COBOL), écrit pour ce projet. Il ne vient pas d'une vraie banque.",
     lim2: "Un seul modèle et un seul essai. Un autre essai pourrait donner une autre traduction.",
@@ -419,8 +421,14 @@ function renderRates() {
   box.replaceChildren();
   const r = state.summary.rates;
   if (!r) return;
-  box.append(el("p", { class: "rates", text: t("rates", {
-    rate: fmtDec(r.rate), month: r.month, ok: fmtInt(r.agree), n: fmtInt(r.loans), source: r.source }) }));
+  const ex = r.examples.find((e) => e.amount === 200000 && e.term === 240 && e.defer === 0) || r.examples[0];
+  const [y, mo] = r.month.split("-").map(Number);
+  const month = new Intl.DateTimeFormat(locale(), { month: "long", year: "numeric", timeZone: "UTC" })
+    .format(new Date(Date.UTC(y, mo - 1, 1)));
+  box.append(el("div", { class: "rates" },
+    el("p", { text: t("rates", { rate: fmtDec(r.rate), month, amount: fmtInt(ex.amount),
+      term: fmtInt(ex.term), payment: fmtMoney(ex.payment_cents), ok: fmtInt(r.agree), n: fmtInt(r.loans) }) }),
+    el("p", {}, el("a", { href: r.url, text: t("rates_source") }))));
 }
 
 function renderAll() {
