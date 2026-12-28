@@ -171,3 +171,33 @@ def compare_outputs(expected: bytes, actual: bytes, loans: list[dict]) -> dict:
         "differences": differences,
         "differences_truncated": len(differences) >= MAX_DIFFS_TOTAL,
     }
+
+
+# ---------------------------------------------------------------- main
+
+def load_loans(path: Path) -> list[dict]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return [{"id": l["id"], "category": l["category"], "split": l["split"]}
+            for l in data["loans"]]
+
+
+def build_report(candidate: Path, input_path: Path, loans_path: Path, cobol: Path,
+                 timeout: int = DEFAULT_TIMEOUT) -> dict:
+    loans = load_loans(loans_path)
+    with tempfile.TemporaryDirectory() as tmp:
+        expected_path, actual_path = Path(tmp, "cobol.out"), Path(tmp, "python.out")
+        run_cobol(cobol, input_path, expected_path)
+        run = run_candidate(candidate, input_path, actual_path, timeout)
+        actual = actual_path.read_bytes() if actual_path.exists() else b""
+        run["output_written"] = actual_path.exists()
+        result = compare_outputs(expected_path.read_bytes(), actual, loans)
+        expected_sha = sha256(expected_path)
+    return {
+        "candidate": candidate.as_posix(),
+        "candidate_sha256": sha256(candidate),
+        "input": input_path.as_posix(),
+        "input_sha256": sha256(input_path),
+        "cobol_output_sha256": expected_sha,
+        "run": run,
+        **result,
+    }
