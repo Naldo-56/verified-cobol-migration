@@ -44,3 +44,13 @@ D_FIELDS = [
 ]
 D_LENGTH = 60
 D_AMOUNTS = ["interest", "principal", "insurance", "balance"]
+
+STATUS_TEXT = {
+    "00": "Accepted",
+    "10": "A numeric field contains something other than digits",
+    "20": "Amount below 100 or above 5,000,000",
+    "25": "Yearly rate above 20% or insurance rate above 5%",
+    "30": "Term outside 1 to 360 months",
+    "40": "Deferral is not shorter than the term",
+    "50": "Invalid date, or year outside 1950 to 2099",
+}
