@@ -29,3 +29,9 @@ def run_program(binary: Path, input_path: Path, tmp_path: Path) -> list[str]:
     env = dict(os.environ, LOANIN=str(input_path), LOANOUT=str(out))
     subprocess.run([str(binary)], env=env, check=True, timeout=120)
     return out.read_text(encoding="ascii").splitlines()
+
+
+@pytest.fixture(scope="session")
+def cobol_output(cobol_bin, tmp_path_factory) -> list[str]:
+    """COBOL output for the 300 test loans."""
+    return run_program(cobol_bin, ROOT / "data" / "loans.txt", tmp_path_factory.mktemp("cobol"))
