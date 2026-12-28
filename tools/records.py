@@ -71,3 +71,25 @@ def parse_output_line(line: str) -> dict[str, str] | None:
 
 def cents(text: str) -> int | None:
     return int(text) if text.isdigit() else None
+
+
+@dataclass
+class InputRecord:
+    id: str
+    amount: str
+    rate: str
+    term: str
+    defer: str
+    ins_rate: str
+    start: str
+
+    def line(self) -> str:
+        text = (self.id + self.amount + self.rate + self.term + self.defer
+                + self.ins_rate + self.start)
+        if len(text) != INPUT_LENGTH:
+            raise ValueError(f"record {self.id!r} has length {len(text)}: {text!r}")
+        return text
+
+    @classmethod
+    def from_line(cls, line: str) -> "InputRecord":
+        return cls(**split_fields(line, INPUT_FIELDS))
