@@ -204,3 +204,70 @@ def find_traps(loans: list[dict], out: dict[str, list[str]], py_src: Path) -> li
             })
             break
     return traps
+
+
+# ---------------------------------------------------------------- main
+
+def main() -> int:
+    if not COBOL_BIN.exists():
+        raise SystemExit("build/loancalc is missing: run `make build` first")
+    loans_meta = load_json(ROOT / "data" / "loans.json")
+    loans = loans_meta["loans"]
+    rounds = attempts()
+    first = load_json(rounds[0] / "report.json")
+    final = build_report(FINAL.relative_to(ROOT), Path("data/loans.txt"),
+                         Path("data/loans.json"), COBOL_BIN)
+    stress = load_json(ROOT / "results" / "stress.json")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        cobol_lines, python_lines = run_both(ROOT / "data" / "loans.txt", Path(tmp))
+    cobol_by, python_by = by_loan(cobol_lines), by_loan(python_lines)
+
+    if SITE_DATA.exists():
+        shutil.rmtree(SITE_DATA)
+    (SITE_DATA / "loan").mkdir(parents=True)
+
+    first_code = rounds[0] / "loancalc.py"
+    summary = {
+        "repo_url": REPO_URL,
+        "model": load_json(rounds[0] / "meta.json")["model"],
+        "first_attempt_date": load_json(rounds[0] / "meta.json")["date"],
+        "rounds": len(rounds),
+        "final_is_first_attempt": FINAL.read_bytes() == first_code.read_bytes(),
+        "categories": loans_meta["categories"],
+        "first": score(first),
+        "final": score(final),
+        "attempts": [{"round": int(p.name), **score(load_json(p / "report.json"))}
+                     for p in rounds],
+        "first_differences": [d for d in first["differences"]][:50],
+        "stress": {k: stress[k] for k in ("seed", "count", "kinds", "cobol_status_counts",
+                                          "identical_bytes", "total", "missing_lines",
+                                          "extra_lines")} | {"outcome": stress["run"]["outcome"]},
+        "traps": find_traps(loans, cobol_by, first_code),
+        "cobol_lines": len(COBOL_SRC.read_text().splitlines()),
+        "python_lines": len(FINAL.read_text().splitlines()),
+    }
+    rates = ROOT / "data" / "rates.json"
+    if rates.exists():
+        summary["rates"] = load_json(rates)
+    (SITE_DATA / "summary.json").write_text(json.dumps(summary, ensure_ascii=False) + "\n",
+                                           encoding="utf-8")
+
+    index = []
+    for l in loans:
+        head = parse_output_line(cobol_by[l["id"]][0])
+        index.append({"id": l["id"], "category": l["category"], "split": l["split"],
+                      "status": head["status"], "description": l["description"],
+                      "record": l["record"]})
+        detail = {"id": l["id"], "record": l["record"],
+                  "cobol": cobol_by.get(l["id"], []), "python": python_by.get(l["id"], [])}
+        (SITE_DATA / "loan" / f"{l['id']}.json").write_text(json.dumps(detail) + "\n",
+                                                           encoding="utf-8")
+    (SITE_DATA / "loans.json").write_text(json.dumps(index, ensure_ascii=False) + "\n",
+                                         encoding="utf-8")
+    print(f"wrote site data for {len(index)} loans and {len(summary['traps'])} trap cards")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
