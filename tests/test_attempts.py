@@ -21,3 +21,11 @@ def test_report_is_reproducible(attempt, cobol_bin, monkeypatch):
                            ROOT.joinpath("data/loans.json").relative_to(ROOT),
                            cobol_bin)
     assert rebuilt == saved
+
+
+def test_first_attempt_is_saved_with_its_prompt():
+    first = ROOT / "attempts" / "01"
+    for name in ("prompt.md", "response.md", "meta.json", "report.json"):
+        assert (first / name).exists(), name
+    meta = json.loads((first / "meta.json").read_text(encoding="utf-8"))
+    assert meta["round"] == 1 and meta["differences_shown"] == []
