@@ -73,7 +73,7 @@ La page explique les pièges que les prêts de test devaient détecter, avec la 
 | [`ci.yml`](.github/workflows/ci.yml) | À chaque push et pull request | Construit le conteneur, compile le COBOL, lance tous les tests, génère la page |
 | [`pages.yml`](.github/workflows/pages.yml) | Après la réussite de la CI sur `main` | Publie la page |
 | [`rates.yml`](.github/workflows/rates.yml) | Chaque mois, et à la main | Récupère le dernier taux immobilier de la zone euro auprès de la BCE, lance les deux programmes sur des prêts types à ce taux, et ne commite les données que si elles ont changé et que les deux concordent |
-| Dependabot | Chaque semaine | Mises à jour des GitHub Actions, de Docker et des outils Python ; les mises à jour mineures et correctives sont fusionnées quand les tests passent |
+| Dependabot | Chaque semaine | Mises à jour des GitHub Actions et des outils Python (Ubuntu reste en 24.04 pour GnuCOBOL 3.1.2) ; les mises à jour mineures et correctives sont fusionnées quand les tests passent |
 
 Aucun workflow n'appelle de modèle, et le dépôt ne contient aucune clé d'API.
 

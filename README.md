@@ -73,7 +73,7 @@ The page explains the traps the test loans were built to catch, with the COBOL l
 | [`ci.yml`](.github/workflows/ci.yml) | Every push and pull request | Builds the container, compiles the COBOL, runs all tests, builds the page |
 | [`pages.yml`](.github/workflows/pages.yml) | After CI succeeds on `main` | Publishes the page |
 | [`rates.yml`](.github/workflows/rates.yml) | Monthly, and by hand | Fetches the latest euro-area mortgage rate from the ECB, runs both programs on typical loans at that rate, and commits the data only if it changed and both agree |
-| Dependabot | Weekly | Updates for GitHub Actions, Docker and Python tools; minor and patch updates merge when tests pass |
+| Dependabot | Weekly | Updates for GitHub Actions and Python tools (Ubuntu stays on 24.04 for GnuCOBOL 3.1.2); minor and patch updates merge when tests pass |
 
 No workflow calls a model, and the repository holds no API key.
 
