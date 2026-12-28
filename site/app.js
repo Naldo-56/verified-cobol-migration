@@ -413,3 +413,39 @@ function selectLoan(id) {
   document.getElementById("loan-select").value = id;
   renderLoan();
 }
+
+function renderRates() {
+  const box = document.getElementById("rates");
+  box.replaceChildren();
+  const r = state.summary.rates;
+  if (!r) return;
+  box.append(el("p", { class: "rates", text: t("rates", {
+    rate: fmtDec(r.rate), month: r.month, ok: fmtInt(r.agree), n: fmtInt(r.loans), source: r.source }) }));
+}
+
+function renderAll() {
+  renderStatic(); renderHero(); renderCategories(); renderTraps(); renderPicker(); renderRates();
+  if (state.current) renderLoan();
+}
+
+async function init() {
+  const saved = store("lang");
+  state.lang = saved === "fr" || saved === "en" ? saved
+    : (navigator.language || "en").toLowerCase().startsWith("fr") ? "fr" : "en";
+  const [summary, loans] = await Promise.all([
+    fetch("data/summary.json").then((r) => r.json()),
+    fetch("data/loans.json").then((r) => r.json()),
+  ]);
+  state.summary = summary;
+  state.loans = loans;
+  const params = new URLSearchParams(location.search);
+  const due = summary.traps.find((x) => x.key === "due_day");
+  state.current = params.get("loan") || (due ? due.loan : loans[0].id);
+  renderAll();
+  document.getElementById("loan-select").addEventListener("change", (e) => selectLoan(e.target.value));
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
+    state.lang = b.dataset.lang; store("lang", state.lang); renderAll();
+  }));
+}
+
+init();
