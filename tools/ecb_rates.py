@@ -57,3 +57,17 @@ def fetch(timeout: int = 60) -> tuple[str, Decimal, str]:
                                                "User-Agent": "verified-cobol-migration"})
     with urllib.request.urlopen(req, timeout=timeout) as res:
         return parse_csv(res.read().decode("utf-8"))
+
+
+def typical_loans(rate: Decimal, month: str) -> list[InputRecord]:
+    """12 typical loans at `rate`, starting on the 1st of the month after `month`."""
+    y, m = int(month[:4]), int(month[5:7])
+    y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    rate_units = int((rate * 10_000).to_integral_value())
+    loans = []
+    for n, (amount, term, defer, ins) in enumerate(TYPICAL, start=1):
+        loans.append(InputRecord(
+            id=f"R{n:05d}", amount=f"{amount * 100:011d}", rate=f"{rate_units:06d}",
+            term=f"{term:03d}", defer=f"{defer:02d}",
+            ins_rate=f"{int(Decimal(ins) * 10_000):05d}", start=f"{y:04d}{m:02d}01"))
+    return loans
