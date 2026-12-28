@@ -97,3 +97,10 @@ def test_records_a_crash(cobol_bin, tmp_path):
     assert "boom" in r["run"]["stderr_tail"]
     assert r["total"]["loans_matching"] == 0
     assert r["missing_lines"] == r["total"]["lines"]
+
+
+def test_records_a_timeout(cobol_bin, tmp_path):
+    script = tmp_path / "slow.py"
+    script.write_text("import time\ntime.sleep(30)\n")
+    r = build_report(script, REF / "input.txt", _write_loans(tmp_path), cobol_bin, timeout=1)
+    assert r["run"]["outcome"] == "timeout"
