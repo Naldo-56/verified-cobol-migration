@@ -66,3 +66,26 @@ def attempt_dir(n: int) -> Path:
 
 def first_prompt() -> str:
     return FIRST_PROMPT + "\n" + COBOL.read_text(encoding="ascii")
+
+
+def pick_differences(report: dict, loans: dict[str, dict], limit: int = MAX_DIFFS_SHOWN):
+    """Choose up to `limit` differences from visible loans, spread over loans and categories.
+
+    Hidden loans are never shown to the model.
+    """
+    visible = [d for d in report["differences"]
+               if d["loan"] is not None and loans[d["loan"]]["split"] == "visible"]
+    chosen, seen_loans, seen_cats = [], set(), set()
+    # First pass: one difference per category, then one per loan, then the rest.
+    for key in (lambda d: d["category"] not in seen_cats and d["loan"] not in seen_loans,
+                lambda d: d["loan"] not in seen_loans,
+                lambda d: True):
+        for d in visible:
+            if len(chosen) >= limit:
+                return chosen
+            if d in chosen or not key(d):
+                continue
+            chosen.append(d)
+            seen_loans.add(d["loan"])
+            seen_cats.add(d["category"])
+    return chosen
