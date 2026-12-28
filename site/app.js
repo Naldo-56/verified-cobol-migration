@@ -284,3 +284,35 @@ function trapExample(trap) {
     default: return "";
   }
 }
+
+function renderTraps() {
+  const s = state.summary;
+  const box = document.getElementById("traps");
+  box.replaceChildren();
+  const firstClean = s.first.total.loans_matching === s.first.total.loans;
+  document.getElementById("traps-lead").textContent = firstClean ? t("traps_lead_none") : t("traps_lead_some");
+  if (!firstClean) {
+    for (const d of s.first_differences.slice(0, 12)) {
+      const cents = d.fields.filter((f) => "diff_cents" in f).map((f) => `${f.name}: ${t("cents", { n: fmtInt(f.diff_cents) })}`);
+      box.append(el("article", { class: "card" },
+        el("h3", { text: t("diff_t", { loan: d.loan ?? "?" }) }),
+        el("div", { class: "code-label", text: "COBOL" }), el("pre", {}, el("code", { text: d.expected ?? "(none)" })),
+        el("div", { class: "code-label", text: "Python" }), el("pre", {}, el("code", { text: d.actual ?? "(none)" })),
+        el("p", { class: "example", text: cents.join(", ") || d.kind })));
+    }
+  }
+  for (const trap of s.traps) {
+    const card = el("article", { class: "card" },
+      el("span", { class: "tag", text: t("tested") }),
+      el("h3", { text: t(`${trap.key}_t`) }),
+      el("p", { text: t(`${trap.key}_d`) }),
+      ...trap.cobol.flatMap((ex) => codeBlock("cobol_code", ex)),
+      ...trap.python.flatMap((ex) => codeBlock("python_code", ex)));
+    const example = el("p", { class: "example" }, el("b", { text: `${t("example")}: ` }), trapExample(trap));
+    const link = el("a", { href: "#try-title", text: trap.loan });
+    link.addEventListener("click", () => selectLoan(trap.loan));
+    card.append(example, el("p", {}, link));
+    box.append(card);
+  }
+  if (firstClean) box.append(el("p", { class: "lead", text: t("traps_note") }));
+}
