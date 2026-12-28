@@ -239,3 +239,30 @@ def dates(rng, count):
                         rng.choice([0, 2000]), (y, m, d),
                         note="starts at the end of a month"))
     return out
+
+
+def limits(rng, count):
+    out = [
+        loan(100_00, 5_0000, 1, note="smallest amount, one month"),
+        loan(100_00, 0, 360, note="smallest amount, zero rate, 360 months"),
+        loan(100_00, 20_0000, 360, 0, 5_0000, note="smallest amount, highest rates"),
+        loan(5_000_000_00, 20_0000, 360, 0, 5_0000,
+             note="largest amount, highest rates, longest term"),
+        loan(5_000_000_00, 3_5000, 1, note="largest amount, one month"),
+        loan(5_000_000_00, 0, 1, note="largest amount, zero rate, one month"),
+        loan(5_000_000_00, 1, 360, 99, 1, note="largest amount, smallest rates"),
+        loan(250_000_00, 20_0000, 240, note="rate exactly 20%"),
+        loan(250_000_00, 4_0000, 240, 0, 5_0000, note="insurance exactly 5%"),
+        loan(100_00, 20_0000, 1, 0, 5_0000, note="smallest amount, highest rates, one month"),
+        loan(1_000_00, 6_0000, 360, 0, 0, (2099, 12, 31), note="latest start date"),
+        loan(1_000_00, 6_0000, 360, 0, 0, (1950, 1, 1), note="earliest start date"),
+        loan(100_00, 1, 1, note="smallest amount, smallest rate"),
+        loan(4_999_999_99, 19_9999, 359, 98, 4_9999, note="just inside every limit"),
+        loan(100_01, 12_3456, 2, 1, 1234, note="just above the smallest amount"),
+        loan(5_000_000_00, 20_0000, 360, 99, 5_0000, note="every field at its maximum"),
+        loan(1_000_000_00, 7_5000, 360, note="360 months"),
+        loan(1_000_000_00, 7_5000, 1, note="1 month"),
+        loan(5_000_000_00, 0, 360, 99, 5_0000, note="largest amount, zero rate, longest deferral"),
+        loan(2_500_000_00, 10_0000, 180, 0, 2_5000, note="half of every limit"),
+    ]
+    return out[:count]
